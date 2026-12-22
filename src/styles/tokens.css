@@ -1,30 +1,38 @@
 :root {
-  /* Palette: Mediterranean Nocturne & Mallorcan Limestone */
+  /* Base Palette: Mediterranean Nocturne & Mallorcan Limestone */
   --bg-obsidian: #0b0a09;
   --bg-surface: #141210;
   --bg-elevated: #1e1a17;
   --bg-limestone: #f3ece1;
   --bg-limestone-soft: #e9dfd0;
 
+  /* Dynamic Album-Color Alchemy Tokens (morphed live per selected Rels B era) */
+  --era-bg: #0b0d18;
+  --era-surface: #131626;
+  --era-accent: #f46c22;
+  --era-secondary: #ffb067;
+  --era-ink-on-accent: #120d0a;
+  --era-glow: rgba(244, 108, 34, 0.28);
+
   /* Ink */
   --ink-primary: #f6f0e6;
-  --ink-secondary: #b9ada2;
-  --ink-muted: #8b8075;
+  --ink-secondary: #c2b7ac;
+  --ink-muted: #8f8479;
   --ink-dark: #14110f;
   --ink-dark-secondary: #4a423b;
   --ink-dark-muted: #6c6158;
 
-  /* Accents */
-  --accent-amber: #e89a3c;
-  --accent-amber-soft: rgba(232, 154, 60, 0.16);
-  --accent-terracotta: #c85a32;
-  --accent-sea: #3a7588;
-  --accent-olive: #7b865c;
+  /* Accents (synced dynamically to active album world) */
+  --accent-amber: var(--era-accent);
+  --accent-amber-soft: var(--era-glow);
+  --accent-terracotta: var(--era-secondary);
+  --accent-sea: #56b4c8;
+  --accent-olive: #7bc462;
 
   /* Borders & Surfaces */
-  --border-subtle: rgba(246, 240, 230, 0.12);
-  --border-strong: rgba(246, 240, 230, 0.24);
-  --border-warm: rgba(232, 154, 60, 0.42);
+  --border-subtle: rgba(246, 240, 230, 0.13);
+  --border-strong: rgba(246, 240, 230, 0.26);
+  --border-warm: color-mix(in srgb, var(--era-accent) 52%, transparent);
   --border-dark-subtle: rgba(20, 17, 15, 0.14);
   --border-dark-strong: rgba(20, 17, 15, 0.28);
 
@@ -49,7 +57,7 @@
   --dur-slow: 820ms;
 
   /* Shadows */
-  --shadow-stage: 0 28px 70px rgba(0, 0, 0, 0.55);
-  --shadow-vinyl: 0 22px 48px rgba(0, 0, 0, 0.6);
-  --shadow-paper: 0 20px 48px rgba(20, 17, 15, 0.12);
+  --shadow-stage: 0 32px 80px rgba(0, 0, 0, 0.58);
+  --shadow-vinyl: 0 24px 54px rgba(0, 0, 0, 0.65);
+  --shadow-paper: 0 22px 50px rgba(20, 17, 15, 0.14);
 }

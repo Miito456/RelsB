@@ -1,11 +1,11 @@
-/* hallmark v2.0.0 | genre: atmospheric | theme: mediterranean-nocturne (custom) | signature: interactive-vinyl-vault-and-narrative-timeline */
-/* critique: Obsidian nocturnal stage paired with Mallorcan limestone editorial chapter, Syne + Instrument Serif + Plus Jakarta Sans, Lenis + GSAP + Framer Motion choreography */
+/* hallmark v2.0.0 | genre: atmospheric | theme: album-color-alchemy (custom) | signature: dynamic-album-palette-morphing-and-official-vinyl-vault */
+/* critique: Official Rels B discography media driving live site-wide color transitions inspired by daddyyankee.com/es, paired with Lenis + GSAP + Framer Motion 3D tilt and real audio previews */
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
 @layer base {
   html {
-    background-color: var(--bg-obsidian);
+    background-color: var(--era-bg);
     color: var(--ink-primary);
     font-family: var(--font-body);
     overflow-x: clip;
@@ -17,18 +17,21 @@
 
   body {
     margin: 0;
-    background-color: var(--bg-obsidian);
+    background-color: var(--era-bg);
     color: var(--ink-primary);
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
     overflow-x: clip;
-    caret-color: var(--accent-amber);
+    caret-color: var(--era-accent);
+    transition-property: background-color, color;
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-expo);
   }
 
   ::selection {
-    background-color: var(--accent-amber);
-    color: var(--ink-dark);
+    background-color: var(--era-accent);
+    color: var(--era-ink-on-accent);
   }
 
   h1,
@@ -52,7 +55,7 @@
   a:focus-visible,
   button:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--accent-amber);
+    outline: 2px solid var(--era-accent);
     outline-offset: 3px;
     transition: none;
   }
@@ -64,17 +67,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-obsidian);
+  background: var(--era-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-elevated);
+  background: var(--era-surface);
   border-radius: var(--radius-pill);
-  border: 2px solid var(--bg-obsidian);
+  border: 2px solid var(--era-bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-amber);
+  background: var(--era-accent);
 }
 
 /* Layout container */
@@ -98,19 +101,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Smooth album-color morphing surfaces (never transition: all) */
+.era-morph {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 680ms;
+  transition-timing-function: var(--ease-expo);
+}
+
 /* Subtle analog film grain overlay */
 .film-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Interactive transitions (never transition: all) */
 .interactive-lift {
-  transition-property: transform, background-color, border-color, color, opacity;
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease-expo);
 }
@@ -134,12 +144,28 @@
 }
 
 .vinyl-spinning {
-  animation: vinyl-rotate 14s linear infinite;
+  animation: vinyl-rotate 11s linear infinite;
 }
 
 .vinyl-paused {
-  animation: vinyl-rotate 14s linear infinite;
+  animation: vinyl-rotate 11s linear infinite;
   animation-play-state: paused;
+}
+
+/* Ambient floating stage light drift */
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.08);
+  }
+}
+
+.ambient-orb {
+  will-change: transform;
+  animation: orb-drift 12s ease-in-out infinite;
 }
 
 /* Continuous kinetic marquee */
@@ -156,23 +182,34 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
+/* 3D Perspective helper for tilt sleeves */
+.perspective-stage {
+  perspective: 1100px;
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .vinyl-spinning,
-  .marquee-track {
+  .marquee-track,
+  .ambient-orb {
     animation: none;
   }
 
   .interactive-lift:hover,
   .interactive-lift:active {
     transform: none;
+  }
+
+  body,
+  .era-morph {
+    transition-duration: 0ms;
   }
 
   html {

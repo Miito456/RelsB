@@ -1,28 +1,71 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ambientEngine, type SonicMood } from './utils/ambientAudio';
-import type { Lang } from './data/artistData';
+import { officialAudio, type PlayerSnapshot } from './utils/audioPlayer';
+import type { SonicMood } from './utils/ambientAudio';
+import {
+  DISCOGRAPHY,
+  HERO_ERA_IDS,
+  type AlbumItem,
+  type EssentialTrack,
+  type Lang,
+} from './data/artistData';
+import { IntroCurtain } from './components/IntroCurtain';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeBand } from './components/MarqueeBand';
+import { PostcardGallerySection } from './components/PostcardGallerySection';
 import { BiographySection } from './components/BiographySection';
 import { TimelineSection } from './components/TimelineSection';
 import { DiscographySection } from './components/DiscographySection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
 import { TourSection } from './components/TourSection';
 import { Footer } from './components/Footer';
+import { FloatingDock } from './components/FloatingDock';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTION_IDS = ['origenes', 'trayectoria', 'discografia', 'colaboraciones', 'directo'];
+const SECTION_IDS = [
+  'postales',
+  'origenes',
+  'trayectoria',
+  'discografia',
+  'colaboraciones',
+  'directo',
+];
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('es');
-  const [activeMood, setActiveMood] = useState<SonicMood>('bossa');
-  const [isSoundPlaying, setIsSoundPlaying] = useState(false);
-  const [activeSection, setActiveSection] = useState('origenes');
+  // Open on "a new star (1 9 9 3)" iconic tangerine-indigo sunset portrait
+  const [activeAlbumId, setActiveAlbumId] = useState<string>('a-new-star-1993');
+  const [activeSection, setActiveSection] = useState<string>('postales');
+  const [player, setPlayer] = useState<PlayerSnapshot>(() => officialAudio.getSnapshot());
+
+  const activeAlbum = useMemo(() => {
+    return DISCOGRAPHY.find((a) => a.id === activeAlbumId) ?? DISCOGRAPHY[0];
+  }, [activeAlbumId]);
+
+  // Apply live Album-Color Alchemy tokens onto :root whenever activeAlbum changes
+  useEffect(() => {
+    const root = document.documentElement;
+    const { theme } = activeAlbum;
+    root.style.setProperty('--era-bg', theme.bg);
+    root.style.setProperty('--era-surface', theme.surface);
+    root.style.setProperty('--era-accent', theme.accent);
+    root.style.setProperty('--era-secondary', theme.secondary);
+    root.style.setProperty('--era-ink-on-accent', theme.inkOnAccent);
+    root.style.setProperty('--era-glow', theme.glow);
+  }, [activeAlbum]);
+
+  // Subscribe to official audio player snapshots
+  useEffect(() => {
+    const unsubscribe = officialAudio.subscribe(setPlayer);
+    return () => {
+      unsubscribe();
+      officialAudio.stop();
+    };
+  }, []);
 
   // Initialize Lenis smooth scroll synced with GSAP ScrollTrigger
   useEffect(() => {
@@ -61,7 +104,7 @@ export default function App() {
         }
       },
       {
-        rootMargin: '-25% 0px -50% 0px',
+        rootMargin: '-22% 0px -52% 0px',
         threshold: [0.1, 0.35, 0.6],
       }
     );
@@ -74,82 +117,138 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Clean up audio on unmount
-  useEffect(() => {
-    return () => {
-      ambientEngine.stop();
-    };
+  const handleSelectAlbum = useCallback((album: AlbumItem) => {
+    setActiveAlbumId(album.id);
   }, []);
 
-  const handleToggleSound = useCallback(() => {
-    if (isSoundPlaying) {
-      ambientEngine.stop();
-      setIsSoundPlaying(false);
+  const handlePlayAlbum = useCallback((album: AlbumItem) => {
+    setActiveAlbumId(album.id);
+    officialAudio.playTrack({
+      id: album.id,
+      title: album.previewTrack ?? album.title,
+      subtitle: `${album.title} (${album.year})`,
+      coverImage: album.coverImage,
+      previewUrl: album.previewUrl,
+      mood: album.mood,
+    });
+  }, []);
+
+  const handlePlayEssentialTrack = useCallback((track: EssentialTrack) => {
+    officialAudio.playTrack({
+      id: track.id,
+      title: track.title,
+      subtitle: `${track.project} (${track.year})`,
+      coverImage: track.coverImage,
+      previewUrl: track.previewUrl,
+      mood: track.mood,
+    });
+  }, []);
+
+  const handleSelectMood = useCallback(
+    (mood: SonicMood) => {
+      const match = DISCOGRAPHY.find((a) => a.mood === mood) ?? activeAlbum;
+      officialAudio.playAmbientMood(mood, match.moodLabel[lang], match.coverImage);
+    },
+    [activeAlbum, lang]
+  );
+
+  const handleToggleGlobalSound = useCallback(() => {
+    if (player.isPlaying) {
+      officialAudio.stop();
     } else {
-      ambientEngine.start(activeMood);
-      setIsSoundPlaying(true);
+      handlePlayAlbum(activeAlbum);
     }
-  }, [isSoundPlaying, activeMood]);
-
-  const handlePlayMood = useCallback((mood: SonicMood) => {
-    setActiveMood(mood);
-    ambientEngine.start(mood);
-    setIsSoundPlaying(true);
-  }, []);
+  }, [player.isPlaying, activeAlbum, handlePlayAlbum]);
 
   const handleStopSound = useCallback(() => {
-    ambientEngine.stop();
-    setIsSoundPlaying(false);
+    officialAudio.stop();
   }, []);
+
+  const handleCycleAlbumColor = useCallback(() => {
+    const idx = HERO_ERA_IDS.indexOf(activeAlbum.id as (typeof HERO_ERA_IDS)[number]);
+    const nextId = HERO_ERA_IDS[(idx + 1) % HERO_ERA_IDS.length];
+    setActiveAlbumId(nextId);
+  }, [activeAlbum.id]);
 
   const handleToggleLang = useCallback(() => {
     setLang((prev) => (prev === 'es' ? 'en' : 'es'));
   }, []);
 
+  const activeMood: SonicMood = player.track?.mood ?? activeAlbum.mood;
+
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-obsidian)' }}>
+    <div className="relative min-h-screen era-morph" style={{ backgroundColor: 'var(--era-bg)' }}>
       <div aria-hidden="true" className="film-grain" />
+      <IntroCurtain />
 
       <Navbar
         lang={lang}
         onToggleLang={handleToggleLang}
-        isSoundPlaying={isSoundPlaying}
-        onToggleSound={handleToggleSound}
+        isSoundPlaying={player.isPlaying}
+        onToggleSound={handleToggleGlobalSound}
         activeSection={activeSection}
+        activeAlbumTitle={activeAlbum.title}
       />
 
       <main>
         <HeroSection
           lang={lang}
-          isSoundPlaying={isSoundPlaying}
-          onToggleSound={handleToggleSound}
+          activeAlbum={activeAlbum}
+          onSelectAlbum={handleSelectAlbum}
+          isCurrentAlbumPlaying={player.isPlaying && player.track?.id === activeAlbum.id}
+          onToggleAlbumPreview={handlePlayAlbum}
         />
 
         <MarqueeBand />
 
+        <PostcardGallerySection
+          lang={lang}
+          activeAlbum={activeAlbum}
+          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+          onActivateAlbum={handlePlayAlbum}
+        />
+
         <BiographySection
           lang={lang}
           activeMood={activeMood}
-          isSoundPlaying={isSoundPlaying}
-          onSelectMood={handlePlayMood}
+          isSoundPlaying={player.isPlaying}
+          onSelectMood={handleSelectMood}
         />
 
-        <TimelineSection lang={lang} />
+        <TimelineSection
+          lang={lang}
+          activeAlbumId={activeAlbum.id}
+          onApplyEraAlbum={(albumId) => setActiveAlbumId(albumId)}
+        />
 
         <DiscographySection
           lang={lang}
-          activeMood={activeMood}
-          isSoundPlaying={isSoundPlaying}
-          onPlayAlbumMood={handlePlayMood}
+          selectedAlbumId={activeAlbum.id}
+          onSelectAlbum={handleSelectAlbum}
+          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+          onPlayAlbum={handlePlayAlbum}
           onStopSound={handleStopSound}
         />
 
-        <CollaboratorsSection lang={lang} />
+        <CollaboratorsSection
+          lang={lang}
+          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+          playProgress={player.progress}
+          onPlayTrack={handlePlayEssentialTrack}
+        />
 
         <TourSection lang={lang} />
       </main>
 
       <Footer lang={lang} />
+
+      <FloatingDock
+        lang={lang}
+        activeAlbum={activeAlbum}
+        player={player}
+        onTogglePlay={handleToggleGlobalSound}
+        onCycleAlbumColor={handleCycleAlbumColor}
+      />
     </div>
   );
 }

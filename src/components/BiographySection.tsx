@@ -76,17 +76,23 @@ export function BiographySection({
   const [selectedPillarId, setSelectedPillarId] = useState(SONIC_PILLARS[0].id);
 
   const shouldReduceMotion = useReducedMotion();
-  const portraitFrameRef = useRef<HTMLDivElement>(null);
+  const collageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: portraitFrameRef,
+    target: collageRef,
     offset: ['start end', 'end start'],
   });
 
-  const portraitY = useTransform(
+  const primaryY = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? ['0%', '0%'] : ['-6%', '6%']
+  );
+
+  const secondaryY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [26, -32]
   );
 
   const activeQuote = ARTIST_QUOTES[quoteIndex] ?? ARTIST_QUOTES[0];
@@ -165,7 +171,10 @@ export function BiographySection({
                 <div className="flex items-center gap-2">
                   <Quote
                     className="w-4 h-4 shrink-0"
-                    style={{ color: 'var(--accent-terracotta)' }}
+                    style={{
+                      color:
+                        'color-mix(in srgb, var(--era-accent) 62%, var(--ink-dark))',
+                    }}
                     aria-hidden="true"
                   />
                   <span
@@ -281,32 +290,91 @@ export function BiographySection({
             </div>
           </div>
 
-          {/* Right Column: Parallax Editorial Portrait + Verified Origin Ledger */}
+          {/* Right Column: Layered Multi-Speed Parallax Official Photography Collage + Origin Ledger */}
           <div className="min-w-0 flex flex-col gap-8">
-            <figure className="m-0 flex flex-col gap-3">
+            <figure className="m-0 flex flex-col gap-4">
               <div
-                ref={portraitFrameRef}
-                className="relative overflow-hidden aspect-[4/5] w-full border"
-                style={{
-                  borderRadius: 'var(--radius-lg)',
-                  borderColor: 'var(--border-dark-subtle)',
-                  backgroundColor: 'var(--bg-limestone-soft)',
-                  boxShadow: 'var(--shadow-paper)',
-                }}
+                ref={collageRef}
+                className="relative pb-8 sm:pb-10"
               >
-                <motion.div
-                  style={{ y: portraitY }}
-                  className="w-full h-full will-change-transform"
+                {/* Primary Sunlit Mallorca Official Portrait */}
+                <div
+                  className="relative overflow-hidden aspect-[4/5] w-full border"
+                  style={{
+                    borderRadius: 'var(--radius-lg)',
+                    borderColor: 'var(--border-dark-subtle)',
+                    backgroundColor: 'var(--bg-limestone-soft)',
+                    boxShadow: 'var(--shadow-paper)',
+                  }}
                 >
-                  <img
-                    src="/images/mallorca-origins.jpg"
-                    alt={
-                      lang === 'es'
-                        ? 'Retrato editorial evocando los orígenes de Rels B en Palma de Mallorca'
-                        : 'Editorial portrait evoking Rels B origins in Palma de Mallorca'
+                  <motion.div
+                    style={{ y: primaryY }}
+                    className="w-full h-full will-change-transform"
+                  >
+                    <img
+                      src="/images/albums/fill-de-la-mar.jpg"
+                      alt={
+                        lang === 'es'
+                          ? 'Retrato oficial de Rels B bajo el sol de Mallorca para fill de la mar'
+                          : 'Official sunlit Mallorca portrait of Rels B for fill de la mar'
+                      }
+                      className="w-full h-full object-cover object-center scale-110"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Floating Counter-Parallax Archival Polaroid Contact Sheet Inset */}
+                <motion.div
+                  style={{ y: secondaryY }}
+                  className="absolute bottom-0 left-3 sm:-left-6 z-10 w-[44%] sm:w-[45%] max-w-[224px] will-change-transform"
+                >
+                  <motion.div
+                    initial={false}
+                    animate={{ rotate: shouldReduceMotion ? 0 : -2 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { rotate: 0, y: -4 }
                     }
-                    className="w-full h-full object-cover object-center scale-110"
-                  />
+                    transition={{ duration: 0.45, ease: EASE_EXPO }}
+                    className="p-2 pb-3 sm:p-2.5 sm:pb-3.5 border"
+                    style={{
+                      backgroundColor: 'var(--bg-limestone)',
+                      borderColor: 'var(--border-dark-strong)',
+                      borderRadius: 'var(--radius-md)',
+                      boxShadow: 'var(--shadow-paper)',
+                    }}
+                  >
+                    <div
+                      className="overflow-hidden aspect-square w-full"
+                      style={{
+                        borderRadius: 'var(--radius-sm)',
+                        backgroundColor: 'var(--bg-obsidian)',
+                      }}
+                    >
+                      <img
+                        src="/images/albums/nostalgia-ep.jpg"
+                        alt={
+                          lang === 'es'
+                            ? 'Hoja de contactos oficial de nostalgia EP con momentos de estudio y directo de Rels B'
+                            : 'Official nostalgia EP contact sheet showing Rels B studio and live moments'
+                        }
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+                    <div className="mt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                      <span
+                        className="font-serif-editorial text-sm sm:text-base leading-none"
+                        style={{ color: 'var(--ink-dark)' }}
+                      >
+                        nostalgia EP
+                      </span>
+                      <span
+                        className="text-xs tabular-nums"
+                        style={{ color: 'var(--ink-dark-muted)' }}
+                      >
+                        2024
+                      </span>
+                    </div>
+                  </motion.div>
                 </motion.div>
               </div>
 
@@ -318,7 +386,7 @@ export function BiographySection({
                   <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Son Gotleu, Palma de Mallorca</span>
                 </span>
-                <span className="tabular-nums font-medium">1993</span>
+                <span className="tabular-nums font-medium">1993 — 2026</span>
               </figcaption>
             </figure>
 
@@ -393,15 +461,17 @@ export function BiographySection({
               type="button"
               onClick={() => onSelectMood(activePillar.mood)}
               aria-pressed={isPillarMoodPlaying}
-              className="inline-flex items-center justify-center gap-2.5 self-start lg:self-auto rounded-full px-5 py-3 text-sm font-semibold border cursor-pointer interactive-lift shrink-0"
+              className="inline-flex items-center justify-center gap-2.5 self-start lg:self-auto rounded-full px-5 py-3 text-sm font-semibold border cursor-pointer interactive-lift era-morph shrink-0"
               style={{
                 backgroundColor: isPillarMoodPlaying
-                  ? 'var(--accent-terracotta)'
+                  ? 'var(--era-accent)'
                   : 'var(--ink-dark)',
                 borderColor: isPillarMoodPlaying
-                  ? 'var(--accent-terracotta)'
+                  ? 'var(--era-accent)'
                   : 'var(--ink-dark)',
-                color: 'var(--ink-primary)',
+                color: isPillarMoodPlaying
+                  ? 'var(--era-ink-on-accent)'
+                  : 'var(--ink-primary)',
               }}
             >
               {isPillarMoodPlaying ? (
@@ -457,7 +527,7 @@ export function BiographySection({
                       className="text-xs font-semibold tabular-nums"
                       style={{
                         color: isSelected
-                          ? 'var(--accent-amber)'
+                          ? 'var(--era-accent)'
                           : 'var(--ink-dark-muted)',
                       }}
                     >
@@ -468,8 +538,8 @@ export function BiographySection({
                         className="w-3.5 h-3.5 shrink-0"
                         style={{
                           color: isSelected
-                            ? 'var(--accent-amber)'
-                            : 'var(--accent-terracotta)',
+                            ? 'var(--era-accent)'
+                            : 'color-mix(in srgb, var(--era-accent) 68%, var(--ink-dark))',
                         }}
                         aria-hidden="true"
                       />
@@ -536,13 +606,17 @@ export function BiographySection({
                     >
                       <motion.div
                         key={`scale-${activePillar.id}`}
-                        initial={{ scaleX: shouldReduceMotion ? activePillar.intensity / 100 : 0 }}
+                        initial={{
+                          scaleX: shouldReduceMotion
+                            ? activePillar.intensity / 100
+                            : 0,
+                        }}
                         animate={{ scaleX: activePillar.intensity / 100 }}
                         transition={{ duration: 0.65, ease: EASE_EXPO }}
-                        className="h-full w-full origin-left rounded-full will-change-transform"
+                        className="h-full w-full origin-left rounded-full will-change-transform era-morph"
                         style={{
                           backgroundColor: isPillarMoodPlaying
-                            ? 'var(--accent-terracotta)'
+                            ? 'color-mix(in srgb, var(--era-accent) 72%, var(--ink-dark))'
                             : 'var(--ink-dark)',
                         }}
                       />
@@ -555,7 +629,10 @@ export function BiographySection({
                   <div className="flex items-center gap-2">
                     <Music2
                       className="w-4 h-4 shrink-0"
-                      style={{ color: 'var(--accent-terracotta)' }}
+                      style={{
+                        color:
+                          'color-mix(in srgb, var(--era-accent) 62%, var(--ink-dark))',
+                      }}
                       aria-hidden="true"
                     />
                     <span

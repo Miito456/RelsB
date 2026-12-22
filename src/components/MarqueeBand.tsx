@@ -7,9 +7,9 @@ export function MarqueeBand() {
   return (
     <div
       aria-label="Hitos y proyectos de Rels B"
-      className="relative py-5 border-y overflow-hidden select-none"
+      className="relative py-5 border-y overflow-hidden select-none era-morph"
       style={{
-        backgroundColor: 'var(--bg-surface)',
+        backgroundColor: 'var(--era-surface)',
         borderColor: 'var(--border-subtle)',
       }}
     >
@@ -21,8 +21,8 @@ export function MarqueeBand() {
             </span>
             <Disc
               aria-hidden="true"
-              className="w-4 h-4 shrink-0"
-              style={{ color: 'var(--accent-amber)' }}
+              className="w-4 h-4 shrink-0 era-morph"
+              style={{ color: 'var(--era-accent)' }}
             />
           </div>
         ))}

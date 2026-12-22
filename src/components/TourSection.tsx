@@ -56,13 +56,16 @@ export function TourSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="directo"
-      className="relative bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] py-24 lg:py-32"
+      className="relative bg-[var(--era-surface)] era-morph border-t border-[var(--border-subtle)] py-24 lg:py-32"
     >
       <div className="site-container">
         {/* Wide Full-Width Cinematic Stadium Banner */}
         <div
           ref={bannerRef}
-          className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] flex items-end bg-[var(--bg-obsidian)]"
+          className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] flex items-end bg-[var(--era-bg)] era-morph"
+          style={{
+            boxShadow: '0 28px 72px var(--era-glow), var(--shadow-stage)',
+          }}
         >
           <motion.div
             style={{ scale: imageScale, y: imageY }}
@@ -79,13 +82,13 @@ export function TourSection({ lang }: { lang: Lang }) {
             />
           </motion.div>
 
-          {/* Dark warm gradient scrim */}
+          {/* Dark era-harmonized gradient scrim */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'linear-gradient(to top, var(--bg-obsidian) 0%, color-mix(in srgb, var(--bg-obsidian) 82%, transparent) 38%, color-mix(in srgb, var(--bg-surface) 32%, transparent) 72%, color-mix(in srgb, var(--bg-obsidian) 26%, transparent) 100%)',
+                'linear-gradient(to top, var(--era-bg) 0%, color-mix(in srgb, var(--era-bg) 82%, transparent) 38%, color-mix(in srgb, var(--era-surface) 32%, transparent) 72%, color-mix(in srgb, var(--era-bg) 28%, transparent) 100%)',
             }}
           />
           <div
@@ -93,13 +96,13 @@ export function TourSection({ lang }: { lang: Lang }) {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse at 18% 92%, color-mix(in srgb, var(--accent-amber) 18%, transparent), transparent 58%)',
+                'radial-gradient(ellipse at 18% 92%, color-mix(in srgb, var(--era-accent) 26%, transparent), transparent 58%), radial-gradient(ellipse at 86% 18%, color-mix(in srgb, var(--era-secondary) 16%, transparent), transparent 52%)',
             }}
           />
 
           {/* Overlay Headline & Intro */}
           <div className="relative z-10 w-full p-7 sm:p-10 lg:p-14 max-w-3xl">
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.03] text-[var(--ink-primary)]">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.03] text-[var(--ink-primary)] min-w-0 break-words">
               {UI_COPY.tour.heading[lang]}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
@@ -115,7 +118,7 @@ export function TourSection({ lang }: { lang: Lang }) {
             aria-label={
               lang === 'es' ? 'Filtrar hitos de gira por región' : 'Filter tour milestones by region'
             }
-            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[var(--radius-pill)] bg-[var(--bg-obsidian)] border border-[var(--border-subtle)] self-start"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[var(--radius-pill)] bg-[var(--era-bg)] era-morph border border-[var(--border-subtle)] self-start"
           >
             {regionTabs.map((tab) => {
               const active = regionFilter === tab.id;
@@ -128,7 +131,7 @@ export function TourSection({ lang }: { lang: Lang }) {
                   onClick={() => setRegionFilter(tab.id)}
                   className={`relative px-4 py-2 text-sm font-medium rounded-[var(--radius-pill)] transition-colors duration-200 cursor-pointer ${
                     active
-                      ? 'text-[var(--ink-dark)]'
+                      ? 'text-[var(--era-ink-on-accent)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -140,7 +143,7 @@ export function TourSection({ lang }: { lang: Lang }) {
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 420, damping: 34 }
                       }
-                      className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--accent-amber)]"
+                      className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--era-accent)] era-morph"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -175,12 +178,15 @@ export function TourSection({ lang }: { lang: Lang }) {
                   duration: prefersReducedMotion ? 0 : 0.28,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.25fr)_minmax(0,1.5fr)] gap-4 lg:gap-8 items-start py-6 sm:py-7 px-2 sm:px-4 border-b border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] transition-colors duration-200"
+                className="group grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.25fr)_minmax(0,1.5fr)] gap-4 lg:gap-8 items-start py-6 sm:py-7 px-2 sm:px-4 border-b border-[var(--border-subtle)] hover:bg-[color-mix(in_srgb,var(--era-accent)_9%,var(--era-bg))] hover:border-[color-mix(in_srgb,var(--era-accent)_38%,transparent)] transition-colors duration-200"
               >
                 {/* Date & Tour Name */}
                 <div className="min-w-0">
                   <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
-                    <Calendar className="w-4 h-4 text-[var(--accent-amber)] shrink-0" />
+                    <Calendar
+                      className="w-4 h-4 text-[var(--era-accent)] era-morph shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{milestone.dateLabel[lang]}</span>
                   </div>
                   <p className="mt-1.5 text-sm text-[var(--ink-muted)] pl-6 leading-snug">
@@ -190,11 +196,14 @@ export function TourSection({ lang }: { lang: Lang }) {
 
                 {/* Venue & City / Country */}
                 <div className="min-w-0">
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] group-hover:text-[var(--era-accent)] transition-colors duration-200 leading-snug min-w-0 break-words">
                     {milestone.venue}
                   </h3>
                   <div className="mt-1.5 inline-flex items-center gap-2 text-sm text-[var(--ink-secondary)]">
-                    <MapPin className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
+                    <MapPin
+                      className="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--era-accent)] transition-colors duration-200 shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>
                       {milestone.city}, {milestone.country}
                     </span>

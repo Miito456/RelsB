@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Bookmark, Disc3 } from 'lucide-react';
+import { Bookmark, Check, Disc3, Palette } from 'lucide-react';
 import { CAREER_ERAS, UI_COPY, type Lang } from '../data/artistData';
+
+export interface TimelineSectionProps {
+  lang: Lang;
+  activeAlbumId: string;
+  onApplyEraAlbum: (albumId: string) => void;
+}
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function TimelineSection({ lang }: { lang: Lang }) {
+export function TimelineSection({
+  lang,
+  activeAlbumId,
+  onApplyEraAlbum,
+}: TimelineSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
@@ -83,17 +93,41 @@ export function TimelineSection({ lang }: { lang: Lang }) {
 
   const activeEra = CAREER_ERAS[activeIndex] ?? CAREER_ERAS[0];
   const progressRatio = (activeIndex + 1) / CAREER_ERAS.length;
+  const isActiveEraApplied = activeAlbumId === activeEra.albumId;
 
   return (
     <section
       id="trayectoria"
-      className="py-24 lg:py-36"
+      className="relative overflow-x-clip py-24 lg:py-36 era-morph"
       style={{
-        backgroundColor: 'var(--bg-obsidian)',
+        backgroundColor: 'var(--era-bg)',
         color: 'var(--ink-primary)',
       }}
     >
-      <div className="site-container">
+      {/* Dynamic Era-Color Atmospheric Radial Backdrop Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={activeEra.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.72,
+              ease: EASE_EXPO,
+            }}
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(ellipse 68% 54% at 18% 28%, ${activeEra.theme.glow}, transparent 68%), radial-gradient(ellipse 56% 46% at 84% 72%, color-mix(in srgb, ${activeEra.theme.secondary} 14%, transparent), transparent 70%)`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
+      <div className="site-container relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl">
           <motion.h2
@@ -141,10 +175,10 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                         shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }
                       }
                       transition={{ duration: 0.35, ease: EASE_EXPO }}
-                      className="font-display font-extrabold tabular-nums tracking-[-0.04em] leading-none block"
+                      className="font-display font-extrabold tabular-nums tracking-[-0.04em] leading-none block era-morph"
                       style={{
                         fontSize: 'clamp(2.75rem, 5.4vw, 4.75rem)',
-                        color: 'var(--accent-amber)',
+                        color: activeEra.theme.accent,
                       }}
                     >
                       {activeEra.years}
@@ -185,16 +219,16 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                     type="button"
                     aria-current={isSelected ? 'step' : undefined}
                     onClick={() => handleJumpToEra(idx)}
-                    className="rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums border cursor-pointer interactive-lift"
+                    className="rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums border cursor-pointer interactive-lift era-morph"
                     style={{
                       backgroundColor: isSelected
-                        ? 'var(--accent-amber)'
-                        : 'var(--bg-surface)',
+                        ? era.theme.accent
+                        : 'var(--era-surface)',
                       borderColor: isSelected
-                        ? 'var(--accent-amber)'
+                        ? era.theme.accent
                         : 'var(--border-subtle)',
                       color: isSelected
-                        ? 'var(--ink-dark)'
+                        ? era.theme.inkOnAccent
                         : 'var(--ink-secondary)',
                     }}
                   >
@@ -204,14 +238,14 @@ export function TimelineSection({ lang }: { lang: Lang }) {
               })}
             </nav>
 
-            {/* Framed Editorial Photograph with Cross-fade */}
+            {/* Square Archival Official Photograph Frame with Era-Color Border Morph */}
             <div
-              className="relative w-full aspect-[4/3] overflow-hidden border"
+              className="relative w-full aspect-square overflow-hidden border era-morph"
               style={{
                 borderRadius: 'var(--radius-lg)',
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-surface)',
-                boxShadow: 'var(--shadow-stage)',
+                borderColor: `color-mix(in srgb, ${activeEra.theme.accent} 62%, transparent)`,
+                backgroundColor: 'var(--era-surface)',
+                boxShadow: `0 26px 70px ${activeEra.theme.glow}, var(--shadow-stage)`,
               }}
             >
               <AnimatePresence mode="wait">
@@ -240,13 +274,37 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                     aria-hidden="true"
                     className="absolute inset-0"
                     style={{
-                      background:
-                        'linear-gradient(180deg, rgba(11,10,9,0.08) 0%, rgba(11,10,9,0.22) 52%, rgba(11,10,9,0.88) 100%)',
+                      background: `linear-gradient(180deg, color-mix(in srgb, ${activeEra.theme.bg} 8%, transparent) 0%, color-mix(in srgb, ${activeEra.theme.bg} 24%, transparent) 55%, color-mix(in srgb, ${activeEra.theme.bg} 90%, transparent) 100%)`,
                     }}
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 rounded-[4px] border shrink-0"
+                        style={{
+                          backgroundColor: activeEra.theme.accent,
+                          borderColor: 'var(--border-strong)',
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 rounded-[4px] border shrink-0"
+                        style={{
+                          backgroundColor: activeEra.theme.secondary,
+                          borderColor: 'var(--border-strong)',
+                        }}
+                      />
+                      <span
+                        className="text-xs font-medium"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        {activeEra.theme.paletteName[lang]}
+                      </span>
+                    </div>
+
                     <p
-                      className="font-display font-bold text-base sm:text-lg leading-snug m-0"
+                      className="font-display font-bold text-base sm:text-lg leading-snug m-0 min-w-0 break-words"
                       style={{ color: 'var(--ink-primary)' }}
                     >
                       {activeEra.headline[lang]}
@@ -254,6 +312,46 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                   </div>
                 </motion.div>
               </AnimatePresence>
+            </div>
+
+            {/* Apply Era Album Palette Action */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                aria-pressed={isActiveEraApplied}
+                onClick={() => onApplyEraAlbum(activeEra.albumId)}
+                className="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold border cursor-pointer interactive-lift era-morph"
+                style={{
+                  backgroundColor: isActiveEraApplied
+                    ? activeEra.theme.accent
+                    : 'var(--era-surface)',
+                  borderColor: isActiveEraApplied
+                    ? activeEra.theme.accent
+                    : `color-mix(in srgb, ${activeEra.theme.accent} 58%, transparent)`,
+                  color: isActiveEraApplied
+                    ? activeEra.theme.inkOnAccent
+                    : 'var(--ink-primary)',
+                }}
+              >
+                {isActiveEraApplied ? (
+                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Palette
+                    className="w-4 h-4 shrink-0"
+                    style={{ color: activeEra.theme.accent }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>
+                  {isActiveEraApplied
+                    ? lang === 'es'
+                      ? 'Colores de esta era activos'
+                      : 'Era colors active'
+                    : lang === 'es'
+                      ? 'Activar colores de esta era'
+                      : 'Apply era colors'}
+                </span>
+              </button>
             </div>
 
             {/* Chapter Progress Indicator (scaleX only) */}
@@ -269,8 +367,8 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                     duration: shouldReduceMotion ? 0 : 0.45,
                     ease: EASE_EXPO,
                   }}
-                  className="h-full w-full origin-left rounded-full will-change-transform"
-                  style={{ backgroundColor: 'var(--accent-amber)' }}
+                  className="h-full w-full origin-left rounded-full will-change-transform era-morph"
+                  style={{ backgroundColor: activeEra.theme.accent }}
                 />
               </div>
               <div
@@ -300,29 +398,54 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.6, ease: EASE_EXPO }}
                   onClick={() => setActiveIndex(index)}
-                  className="p-6 sm:p-8 lg:p-10 border transition-colors cursor-pointer"
+                  className="p-6 sm:p-8 lg:p-10 border era-morph cursor-pointer"
                   style={{
                     borderRadius: 'var(--radius-lg)',
                     backgroundColor: isActive
-                      ? 'var(--bg-surface)'
-                      : 'var(--bg-obsidian)',
+                      ? 'var(--era-surface)'
+                      : 'var(--era-bg)',
                     borderColor: isActive
-                      ? 'var(--border-warm)'
+                      ? era.theme.accent
                       : 'var(--border-subtle)',
+                    boxShadow: isActive
+                      ? `0 20px 54px ${era.theme.glow}`
+                      : 'none',
                   }}
                 >
-                  {/* Chapter Years & Era Label */}
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <span
-                      className="font-display font-bold text-lg sm:text-xl tabular-nums"
-                      style={{
-                        color: isActive
-                          ? 'var(--accent-amber)'
-                          : 'var(--ink-muted)',
-                      }}
-                    >
-                      {era.years}
-                    </span>
+                  {/* Chapter Years, Palette Swatches & Era Label */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-display font-bold text-lg sm:text-xl tabular-nums era-morph"
+                        style={{
+                          color: isActive
+                            ? era.theme.accent
+                            : 'var(--ink-muted)',
+                        }}
+                      >
+                        {era.years}
+                      </span>
+
+                      <div
+                        className="inline-flex items-center gap-1.5"
+                        aria-hidden="true"
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-[4px] border"
+                          style={{
+                            backgroundColor: era.theme.accent,
+                            borderColor: 'var(--border-strong)',
+                          }}
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-[4px] border"
+                          style={{
+                            backgroundColor: era.theme.secondary,
+                            borderColor: 'var(--border-strong)',
+                          }}
+                        />
+                      </div>
+                    </div>
 
                     <button
                       type="button"
@@ -360,18 +483,18 @@ export function TimelineSection({ lang }: { lang: Lang }) {
 
                   {/* Verified Milestone */}
                   <div
-                    className="mt-6 pt-5 border-t flex items-start gap-3 transition-colors"
+                    className="mt-6 pt-5 border-t flex items-start gap-3 era-morph"
                     style={{
                       borderColor: isActive
-                        ? 'var(--border-warm)'
+                        ? `color-mix(in srgb, ${era.theme.accent} 45%, transparent)`
                         : 'var(--border-subtle)',
                     }}
                   >
                     <Bookmark
-                      className="w-4 h-4 shrink-0 mt-1"
+                      className="w-4 h-4 shrink-0 mt-1 era-morph"
                       style={{
                         color: isActive
-                          ? 'var(--accent-amber)'
+                          ? era.theme.accent
                           : 'var(--ink-muted)',
                       }}
                       aria-hidden="true"
@@ -403,13 +526,13 @@ export function TimelineSection({ lang }: { lang: Lang }) {
                       {era.keyReleases.map((release) => (
                         <li
                           key={release}
-                          className="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium border transition-colors"
+                          className="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium border era-morph"
                           style={{
                             backgroundColor: isActive
-                              ? 'var(--bg-elevated)'
-                              : 'var(--bg-surface)',
+                              ? 'var(--era-bg)'
+                              : 'var(--era-surface)',
                             borderColor: isActive
-                              ? 'var(--border-strong)'
+                              ? `color-mix(in srgb, ${era.theme.accent} 42%, transparent)`
                               : 'var(--border-subtle)',
                             color: isActive
                               ? 'var(--ink-primary)'

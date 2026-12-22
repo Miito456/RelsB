@@ -6,6 +6,7 @@ interface FooterProps {
 }
 
 const CHAPTERS = [
+  { id: 'postales', key: 'postcards' as const },
   { id: 'origenes', key: 'origins' as const },
   { id: 'trayectoria', key: 'timeline' as const },
   { id: 'discografia', key: 'discography' as const },
@@ -21,9 +22,9 @@ export function Footer({ lang }: FooterProps) {
 
   return (
     <footer
-      className="border-t pt-20 pb-12"
+      className="border-t pt-20 pb-24 sm:pb-14 era-morph"
       style={{
-        backgroundColor: 'var(--bg-obsidian)',
+        backgroundColor: 'var(--era-bg)',
         borderColor: 'var(--border-subtle)',
       }}
     >
@@ -53,7 +54,7 @@ export function Footer({ lang }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => scrollTo(ch.id)}
-                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--accent-amber)] transition-colors duration-200 cursor-pointer"
+                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--era-accent)] transition-colors duration-200 cursor-pointer"
                   >
                     {UI_COPY.nav[ch.key][lang]}
                   </button>
@@ -73,21 +74,21 @@ export function Footer({ lang }: FooterProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl px-4 py-3.5 border interactive-lift"
+                  className="group flex items-center justify-between rounded-xl px-4 py-3.5 border interactive-lift era-morph"
                   style={{
-                    backgroundColor: 'var(--bg-surface)',
+                    backgroundColor: 'var(--era-surface)',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >
                   <div className="min-w-0">
-                    <span className="block text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-amber)] transition-colors duration-200">
+                    <span className="block text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--era-accent)] transition-colors duration-200">
                       {link.label}
                     </span>
                     <span className="block text-xs text-[var(--ink-muted)] truncate">
                       {link.handle}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--ink-secondary)] group-hover:text-[var(--accent-amber)] transition-colors duration-200" />
+                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--ink-secondary)] group-hover:text-[var(--era-accent)] transition-colors duration-200" />
                 </a>
               ))}
             </div>

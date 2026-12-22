@@ -1,18 +1,31 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Mic2, Music2, Sliders } from 'lucide-react';
+import { ArrowUpRight, Mic2, Music2, Pause, Play, Sliders } from 'lucide-react';
 import {
   COLLABORATORS,
   ESSENTIAL_TRACKS,
   UI_COPY,
   type CollaboratorItem,
+  type EssentialTrack,
   type Lang,
 } from '../data/artistData';
 
+export interface CollaboratorsSectionProps {
+  lang: Lang;
+  playingTrackId: string | null;
+  playProgress: number;
+  onPlayTrack: (track: EssentialTrack) => void;
+}
+
 type CategoryFilter = 'all' | CollaboratorItem['category'];
 
-export function CollaboratorsSection({ lang }: { lang: Lang }) {
-  const prefersReducedMotion = useReducedMotion();
+export function CollaboratorsSection({
+  lang,
+  playingTrackId,
+  playProgress,
+  onPlayTrack,
+}: CollaboratorsSectionProps) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = useMemo(
@@ -34,10 +47,12 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
     return cat === 'Producción' ? 'Production' : 'Vocals';
   };
 
+  const clampedProgress = Math.min(1, Math.max(0, playProgress));
+
   return (
     <section
       id="colaboraciones"
-      className="relative bg-[var(--bg-obsidian)] py-24 lg:py-32"
+      className="relative bg-[var(--era-bg)] era-morph py-24 lg:py-32"
     >
       <div className="site-container">
         {/* Part A: El círculo creativo de Flakk */}
@@ -58,7 +73,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                 ? 'Filtrar colaboradores por categoría'
                 : 'Filter collaborators by category'
             }
-            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[var(--radius-pill)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[var(--radius-pill)] bg-[var(--era-surface)] era-morph border border-[var(--border-subtle)] self-start lg:self-auto"
           >
             {categoryTabs.map((tab) => {
               const active = categoryFilter === tab.id;
@@ -71,7 +86,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                   onClick={() => setCategoryFilter(tab.id)}
                   className={`relative px-4 py-2 text-sm font-medium rounded-[var(--radius-pill)] transition-colors duration-200 cursor-pointer ${
                     active
-                      ? 'text-[var(--ink-dark)]'
+                      ? 'text-[var(--era-ink-on-accent)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -83,7 +98,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 420, damping: 34 }
                       }
-                      className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--accent-amber)]"
+                      className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--era-accent)] era-morph"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -103,8 +118,11 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col justify-between p-6 sm:p-7 rounded-[var(--radius-md)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-warm)] transition-colors duration-300"
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.28,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col justify-between p-6 sm:p-7 rounded-[var(--radius-md)] bg-[var(--era-surface)] era-morph border border-[var(--border-subtle)] hover:border-[var(--border-warm)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -113,15 +131,15 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                     </h3>
                     <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] mt-1">
                       {collab.category === 'Producción' ? (
-                        <Sliders className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
+                        <Sliders className="w-3.5 h-3.5 text-[var(--era-accent)]" />
                       ) : (
-                        <Mic2 className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
+                        <Mic2 className="w-3.5 h-3.5 text-[var(--era-accent)]" />
                       )}
                       <span>{localizeCategory(collab.category)}</span>
                     </span>
                   </div>
 
-                  <p className="mt-2 font-serif-editorial text-lg text-[var(--accent-amber)] leading-snug">
+                  <p className="mt-2 font-serif-editorial text-lg text-[var(--era-accent)] leading-snug">
                     {collab.role[lang]}
                   </p>
 
@@ -146,7 +164,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
           </AnimatePresence>
         </div>
 
-        {/* Part B: Himnos esenciales — Editorial Ledger */}
+        {/* Part B: Himnos esenciales — Interactive Preview Ledger */}
         <div className="mt-20 lg:mt-28 pt-16 border-t border-[var(--border-subtle)]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)]">
@@ -160,6 +178,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
           <div className="border-t border-[var(--border-subtle)]">
             {ESSENTIAL_TRACKS.map((track, idx) => {
               const indexLabel = String(idx + 1).padStart(2, '0');
+              const isPlaying = playingTrackId === track.id;
               const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(
                 `Rels B ${track.title}`,
               )}`;
@@ -167,21 +186,78 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
               return (
                 <div
                   key={track.id}
-                  className="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] lg:grid-cols-[3.25rem_minmax(0,1.25fr)_4.5rem_minmax(0,0.95fr)_minmax(0,1.65fr)_auto] gap-x-5 gap-y-2 items-center py-5 px-2 sm:px-4 border-b border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] transition-colors duration-200"
+                  className={`relative group grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[2.5rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 px-2 sm:px-4 border-b border-[var(--border-subtle)] era-morph ${
+                    isPlaying
+                      ? 'bg-[var(--era-surface)]'
+                      : 'hover:bg-[var(--era-surface)]'
+                  }`}
                 >
-                  {/* 01..06 index */}
-                  <span className="tabular-nums font-display text-sm font-semibold text-[var(--ink-muted)]">
+                  {/* 01..06 index (desktop) */}
+                  <span
+                    className="hidden lg:block tabular-nums font-display text-sm font-semibold"
+                    style={{ color: isPlaying ? track.accentColor : 'var(--ink-muted)' }}
+                  >
                     {indexLabel}
                   </span>
 
+                  {/* Official single cover artwork (mobile groups cover + play cleanly) */}
+                  <div className="flex items-center gap-3 lg:contents">
+                    <img
+                      src={track.coverImage}
+                      alt={`${track.title} — Rels B`}
+                      loading="lazy"
+                      className="w-12 h-12 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]"
+                    />
+
+                    {/* Interactive Play / Pause 30-second official preview button */}
+                    <button
+                      type="button"
+                      onClick={() => onPlayTrack(track)}
+                      aria-pressed={isPlaying}
+                      aria-label={
+                        isPlaying
+                          ? lang === 'es'
+                            ? `Pausar preview de ${track.title}`
+                            : `Pause preview of ${track.title}`
+                          : lang === 'es'
+                            ? `Reproducir preview oficial de ${track.title}`
+                            : `Play official preview of ${track.title}`
+                      }
+                      className={`w-10 h-10 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer ${
+                        isPlaying
+                          ? 'border-transparent text-[var(--ink-dark)]'
+                          : 'bg-[var(--era-bg)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--border-warm)]'
+                      }`}
+                      style={
+                        isPlaying
+                          ? { backgroundColor: track.accentColor }
+                          : undefined
+                      }
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <Play className="w-4 h-4 shrink-0 translate-x-[1px]" />
+                      )}
+                    </button>
+                  </div>
+
                   {/* Track title & optional featuring */}
                   <div className="min-w-0">
-                    <p className="font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug">
-                      {track.title}
-                    </p>
+                    <div className="flex items-baseline gap-2">
+                      <span className="lg:hidden tabular-nums font-display text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                        {indexLabel}
+                      </span>
+                      <p className="font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug truncate">
+                        {track.title}
+                      </p>
+                    </div>
                     {track.featuring && (
-                      <p className="text-xs sm:text-sm text-[var(--accent-amber)] mt-0.5">
-                        ft. {track.featuring}
+                      <p
+                        className="text-xs sm:text-sm mt-0.5 truncate"
+                        style={{ color: isPlaying ? track.accentColor : 'var(--era-accent)' }}
+                      >
+                        {track.featuring}
                       </p>
                     )}
                     {/* Compact mobile metadata */}
@@ -202,7 +278,7 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                   </span>
 
                   {/* Editorial note */}
-                  <p className="col-start-2 col-end-3 lg:col-auto text-sm text-[var(--ink-muted)] leading-relaxed">
+                  <p className="col-span-3 lg:col-span-1 text-sm text-[var(--ink-muted)] leading-relaxed">
                     {track.note[lang]}
                   </p>
 
@@ -216,10 +292,26 @@ export function CollaboratorsSection({ lang }: { lang: Lang }) {
                         ? `Buscar ${track.title} en Spotify`
                         : `Search ${track.title} on Spotify`
                     }
-                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-10 h-10 rounded-full border border-[var(--border-subtle)] group-hover:border-[var(--border-warm)] text-[var(--ink-secondary)] hover:text-[var(--accent-amber)] inline-flex items-center justify-center transition-colors duration-200"
+                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-10 h-10 rounded-full border border-[var(--border-subtle)] group-hover:border-[var(--border-warm)] text-[var(--ink-secondary)] hover:text-[var(--era-accent)] inline-flex items-center justify-center transition-colors duration-200"
                   >
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
+
+                  {/* Sleek thin bottom progress bar while active track is playing */}
+                  {isPlaying && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--border-subtle)] overflow-hidden"
+                    >
+                      <div
+                        className="h-full w-full origin-left transition-transform duration-150 ease-linear"
+                        style={{
+                          backgroundColor: track.accentColor,
+                          transform: `scaleX(${clampedProgress})`,
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}
