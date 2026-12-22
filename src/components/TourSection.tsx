@@ -1,0 +1,215 @@
+import { useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
+import { Calendar, MapPin } from 'lucide-react';
+import {
+  TOUR_MILESTONES,
+  UI_COPY,
+  type Lang,
+  type TourMilestone,
+} from '../data/artistData';
+
+type RegionFilter = 'all' | TourMilestone['region'];
+
+export function TourSection({ lang }: { lang: Lang }) {
+  const prefersReducedMotion = useReducedMotion();
+  const bannerRef = useRef<HTMLDivElement | null>(null);
+  const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
+
+  const { scrollYProgress } = useScroll({
+    target: bannerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const imageScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1.12, 1.0],
+  );
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? ['0%', '0%'] : ['-5%', '5%'],
+  );
+
+  const regionTabs: { id: RegionFilter; label: string }[] = useMemo(
+    () => [
+      { id: 'all', label: lang === 'es' ? 'Todas' : 'All' },
+      { id: 'España', label: lang === 'es' ? 'España' : 'Spain' },
+      { id: 'México', label: lang === 'es' ? 'México' : 'Mexico' },
+      { id: 'Latinoamérica', label: lang === 'es' ? 'Latinoamérica' : 'Latin America' },
+      { id: 'Internacional', label: lang === 'es' ? 'Internacional' : 'International' },
+    ],
+    [lang],
+  );
+
+  const filteredMilestones = useMemo(() => {
+    if (regionFilter === 'all') return TOUR_MILESTONES;
+    return TOUR_MILESTONES.filter((item) => item.region === regionFilter);
+  }, [regionFilter]);
+
+  return (
+    <section
+      id="directo"
+      className="relative bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] py-24 lg:py-32"
+    >
+      <div className="site-container">
+        {/* Wide Full-Width Cinematic Stadium Banner */}
+        <div
+          ref={bannerRef}
+          className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] flex items-end bg-[var(--bg-obsidian)]"
+        >
+          <motion.div
+            style={{ scale: imageScale, y: imageY }}
+            className="absolute inset-0 will-change-transform"
+          >
+            <img
+              src="/images/stadium-tour.jpg"
+              alt={
+                lang === 'es'
+                  ? 'Rels B en directo frente a un estadio lleno'
+                  : 'Rels B performing live in front of a sold-out stadium'
+              }
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+
+          {/* Dark warm gradient scrim */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(to top, var(--bg-obsidian) 0%, color-mix(in srgb, var(--bg-obsidian) 82%, transparent) 38%, color-mix(in srgb, var(--bg-surface) 32%, transparent) 72%, color-mix(in srgb, var(--bg-obsidian) 26%, transparent) 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse at 18% 92%, color-mix(in srgb, var(--accent-amber) 18%, transparent), transparent 58%)',
+            }}
+          />
+
+          {/* Overlay Headline & Intro */}
+          <div className="relative z-10 w-full p-7 sm:p-10 lg:p-14 max-w-3xl">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.03] text-[var(--ink-primary)]">
+              {UI_COPY.tour.heading[lang]}
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
+              {UI_COPY.tour.intro[lang]}
+            </p>
+          </div>
+        </div>
+
+        {/* Interactive Region Filter Pills */}
+        <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label={
+              lang === 'es' ? 'Filtrar hitos de gira por región' : 'Filter tour milestones by region'
+            }
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[var(--radius-pill)] bg-[var(--bg-obsidian)] border border-[var(--border-subtle)] self-start"
+          >
+            {regionTabs.map((tab) => {
+              const active = regionFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setRegionFilter(tab.id)}
+                  className={`relative px-4 py-2 text-sm font-medium rounded-[var(--radius-pill)] transition-colors duration-200 cursor-pointer ${
+                    active
+                      ? 'text-[var(--ink-dark)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="tour-region-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 34 }
+                      }
+                      className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--accent-amber)]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="tabular-nums text-sm text-[var(--ink-muted)]">
+            {filteredMilestones.length}{' '}
+            {lang === 'es'
+              ? filteredMilestones.length === 1
+                ? 'hito histórico'
+                : 'hitos históricos'
+              : filteredMilestones.length === 1
+                ? 'historic stop'
+                : 'historic stops'}
+          </span>
+        </div>
+
+        {/* Architectural Concert Itinerary Ledger */}
+        <div className="mt-7 border-t border-[var(--border-subtle)]">
+          <AnimatePresence mode="popLayout">
+            {filteredMilestones.map((milestone) => (
+              <motion.article
+                key={milestone.id}
+                layout={!prefersReducedMotion}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.28,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.25fr)_minmax(0,1.5fr)] gap-4 lg:gap-8 items-start py-6 sm:py-7 px-2 sm:px-4 border-b border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] transition-colors duration-200"
+              >
+                {/* Date & Tour Name */}
+                <div className="min-w-0">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <Calendar className="w-4 h-4 text-[var(--accent-amber)] shrink-0" />
+                    <span>{milestone.dateLabel[lang]}</span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-[var(--ink-muted)] pl-6 leading-snug">
+                    {milestone.tourName}
+                  </p>
+                </div>
+
+                {/* Venue & City / Country */}
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+                    {milestone.venue}
+                  </h3>
+                  <div className="mt-1.5 inline-flex items-center gap-2 text-sm text-[var(--ink-secondary)]">
+                    <MapPin className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
+                    <span>
+                      {milestone.city}, {milestone.country}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Verified Milestone Highlight */}
+                <p className="min-w-0 text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+                  {milestone.highlight[lang]}
+                </p>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}

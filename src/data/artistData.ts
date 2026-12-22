@@ -1,0 +1,987 @@
+import type { SonicMood } from '../utils/ambientAudio';
+
+export type Lang = 'es' | 'en';
+
+export interface LocalizedText {
+  es: string;
+  en: string;
+}
+
+export interface AlbumItem {
+  id: string;
+  title: string;
+  year: number;
+  releaseDate: LocalizedText;
+  type: 'LP' | 'EP' | 'Mixtape' | 'Compilación';
+  label: string;
+  eraGroup: '2024–2026' | '2019–2023' | '2014–2018';
+  accentVar: string;
+  mood: SonicMood;
+  moodLabel: LocalizedText;
+  coverImage: string;
+  summary: LocalizedText;
+  keyTracks: string[];
+  collaborators: string[];
+  spotifyQuery: string;
+  youtubeQuery: string;
+}
+
+export interface CareerEra {
+  id: string;
+  years: string;
+  title: LocalizedText;
+  headline: LocalizedText;
+  story: LocalizedText;
+  milestone: LocalizedText;
+  keyReleases: string[];
+  image: string;
+}
+
+export interface SonicPillar {
+  id: string;
+  name: LocalizedText;
+  mood: SonicMood;
+  description: LocalizedText;
+  signatureTracks: string[];
+  intensity: number;
+}
+
+export interface EssentialTrack {
+  id: string;
+  title: string;
+  year: number;
+  project: string;
+  featuring?: string;
+  note: LocalizedText;
+}
+
+export interface CollaboratorItem {
+  id: string;
+  name: string;
+  role: LocalizedText;
+  category: 'Voces' | 'Producción';
+  featuredTracks: string[];
+  note: LocalizedText;
+}
+
+export interface TourMilestone {
+  id: string;
+  venue: string;
+  city: string;
+  country: string;
+  region: 'España' | 'México' | 'Latinoamérica' | 'Internacional';
+  dateLabel: LocalizedText;
+  tourName: string;
+  highlight: LocalizedText;
+}
+
+export interface ArtistQuote {
+  id: string;
+  text: LocalizedText;
+  source: LocalizedText;
+}
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  handle: string;
+  url: string;
+}
+
+export const UI_COPY = {
+  nav: {
+    origins: { es: 'Orígenes', en: 'Origins' },
+    timeline: { es: 'Trayectoria', en: 'Timeline' },
+    discography: { es: 'Discografía', en: 'Discography' },
+    collaborators: { es: 'Colaboraciones', en: 'Collaborations' },
+    live: { es: 'En directo', en: 'Live' },
+    soundOn: { es: 'Ambiente activo', en: 'Ambient on' },
+    soundOff: { es: 'Escuchar vibra', en: 'Play mood' },
+  },
+  hero: {
+    subtitle: {
+      es: 'De Son Gotleu en Palma de Mallorca a agotar seis noches en el Palacio de los Deportes y estadios ante más de 60.000 personas: el archivo vivo de Daniel Heredia Vidal.',
+      en: 'From Son Gotleu in Palma de Mallorca to six sold-out Palacio de los Deportes nights and 60,000-seat stadiums: the living archive of Daniel Heredia Vidal.',
+    },
+    ctaPrimary: { es: 'Explorar discografía', en: 'Explore discography' },
+    ctaSecondary: { es: 'Recorrer la historia', en: 'Explore timeline' },
+    scrollCue: { es: 'Desliza para entrar', en: 'Scroll to enter' },
+    location: { es: 'Palma de Mallorca, 1993', en: 'Palma de Mallorca, 1993' },
+  },
+  biography: {
+    heading: {
+      es: 'Daniel Heredia: del cuarto de beats a la voz del Mediterráneo',
+      en: 'Daniel Heredia: from bedroom beatmaker to the Mediterranean voice',
+    },
+    lead: {
+      es: 'Nacido el 18 de octubre de 1993 en Palma de Mallorca, Daniel Heredia Vidal —Rels B, Skinny Flakk— creció en Son Gotleu y se independizó muy joven trabajando como camarero y albañil mientras producía instrumentales bajo el nombre de Rels Beats.',
+      en: 'Born on October 18, 1993 in Palma de Mallorca, Daniel Heredia Vidal—Rels B, Skinny Flakk—grew up in Son Gotleu, left home young, and worked as a waiter and bricklayer while crafting instrumentals as Rels Beats.',
+    },
+    body: {
+      es: 'Tras forjar un fenómeno independiente junto a Itchy & Buco Sounds y pasar brevemente por Sony Music, recuperó el control absoluto con Flakk Team y una alianza estratégica junto a Dale Play Records. Hoy supera los 14.500 millones de reproducciones en Spotify —más del 80% fuera de España— y en 2026 firmó dos discos el mismo año: «love love FLAKK» y «fill de la mar».',
+      en: 'After sparking an independent movement alongside Itchy & Buco Sounds and a brief Sony Music chapter, he reclaimed full creative autonomy through Flakk Team and a strategic alliance with Dale Play Records. Today he surpasses 14.5 billion Spotify streams—over 80% outside Spain—and delivered two landmark 2026 albums: "love love FLAKK" and "fill de la mar".',
+    },
+    dnaHeading: {
+      es: 'ADN sonoro',
+      en: 'Sonic DNA',
+    },
+    dnaSub: {
+      es: 'Selecciona cada pilar para escuchar su pulso armónico sintetizado y recorrer sus canciones clave.',
+      en: 'Select each pillar to preview its synthesized harmonic mood and explore its signature songs.',
+    },
+  },
+  timeline: {
+    heading: {
+      es: 'Cuatro capítulos de una trayectoria sin freno',
+      en: 'Four chapters of relentless evolution',
+    },
+    intro: {
+      es: 'Cada etapa de Skinny Flakk documenta un cambio de escala sin perder el pulso humano: de la maqueta balear a las noches de estadio.',
+      en: 'Each Skinny Flakk chapter captures a leap in scale without losing human warmth—from Balearic tapes to stadium nights.',
+    },
+  },
+  discography: {
+    heading: {
+      es: 'Archivo discográfico completo',
+      en: 'Complete discography vault',
+    },
+    intro: {
+      es: 'Catorce referencias esenciales entre 2014 y 2026. Elige cualquier proyecto para girar el vinilo, activar su atmósfera armónica y explorar sus créditos.',
+      en: 'Fourteen essential releases spanning 2014 to 2026. Pick any project to spin the vinyl, activate its harmonic mood, and explore credits.',
+    },
+    listenMood: { es: 'Activar atmósfera del disco', en: 'Play album atmosphere' },
+    stopMood: { es: 'Detener atmósfera', en: 'Pause atmosphere' },
+    keyTracksLabel: { es: 'Temas clave', en: 'Key tracks' },
+    collabsLabel: { es: 'Sello y créditos', en: 'Label and credits' },
+    openSpotify: { es: 'Buscar en Spotify', en: 'Find on Spotify' },
+    openYoutube: { es: 'Ver en YouTube', en: 'Watch on YouTube' },
+  },
+  collaborators: {
+    heading: {
+      es: 'El círculo creativo de Flakk',
+      en: 'The Flakk creative circle',
+    },
+    intro: {
+      es: 'Productores que moldearon su sonido desde Mallorca, voces internacionales y los sencillos que definieron una década.',
+      en: 'Producers who shaped his sound from Mallorca, international vocalists, and the singles that defined a decade.',
+    },
+    essentialsHeading: {
+      es: 'Himnos esenciales',
+      en: 'Essential anthems',
+    },
+  },
+  tour: {
+    heading: {
+      es: 'Noches históricas en directo',
+      en: 'Historic nights on stage',
+    },
+    intro: {
+      es: 'Del hito de 65.000 personas en el Foro Sol de Ciudad de México al «A New Star World Tour» (2025–2026), con seis noches en el Palacio de los Deportes y clausura en el Riyadh Air Metropolitano.',
+      en: 'From 65,000 fans at Mexico City\'s Foro Sol to the "A New Star World Tour" (2025–2026), including six nights at Palacio de los Deportes and a finale at Riyadh Air Metropolitano.',
+    },
+  },
+  footer: {
+    tagline: {
+      es: 'Archivo editorial interactivo dedicado a la obra, historia y universo sonoro de Daniel Heredia Vidal (Rels B / Skinny Flakk).',
+      en: 'Interactive editorial archive dedicated to the music, story, and sonic universe of Daniel Heredia Vidal (Rels B / Skinny Flakk).',
+    },
+    channels: { es: 'Escucha y canales oficiales', en: 'Official streaming and channels' },
+    navigate: { es: 'Capítulos', en: 'Chapters' },
+    credits: {
+      es: 'Proyecto interactivo construido con React, TypeScript, Tailwind CSS, Framer Motion, GSAP y Lenis.',
+      en: 'Interactive project built with React, TypeScript, Tailwind CSS, Framer Motion, GSAP, and Lenis.',
+    },
+  },
+};
+
+export const MARQUEE_ITEMS: string[] = [
+  'Palma de Mallorca',
+  'Daniel Heredia Vidal',
+  'fill de la mar (2026)',
+  'love love FLAKK (2026)',
+  "afroLOVA 25'",
+  'a new star (1 9 9 3)',
+  'Foro Sol CDMX',
+  'Riyadh Air Metropolitano',
+  'Skinny Flakk',
+  'Estadi Mallorca Son Moix',
+  'Flakk Team',
+  "Boys Don't Cry",
+];
+
+export const ARTIST_QUOTES: ArtistQuote[] = [
+  {
+    id: 'quote-mama',
+    text: {
+      es: '«Mamá, lo conseguimos. Te quiero.»',
+      en: '“Mom, we made it. I love you.”',
+    },
+    source: {
+      es: 'Dedicatoria en vivo ante 65.000 personas en el Foro Sol (El País)',
+      en: 'Live dedication before 65,000 fans at Foro Sol (El País)',
+    },
+  },
+  {
+    id: 'quote-dreams',
+    text: {
+      es: '«Todo esto supera mis sueños porque yo no quería nada de esto. Cuando empecé, solo soñaba con llenar una sala en Madrid. Todo lo que vino después es agregado y regalado por la vida.»',
+      en: '“All of this goes beyond my dreams because I never asked for this scale. When I started, I only dreamed of selling out one venue in Madrid. Everything after that has been a gift from life.”',
+    },
+    source: {
+      es: 'Entrevista en El País',
+      en: 'Interview in El País',
+    },
+  },
+  {
+    id: 'quote-freedom',
+    text: {
+      es: '«Estoy en un punto de mi carrera donde quiero hacer solo lo que me guste sin pensar en resultados.»',
+      en: '“I am at a point in my career where I only want to make what moves me without thinking about numbers.”',
+    },
+    source: {
+      es: 'Entrevista en Forbes España',
+      en: 'Interview in Forbes España',
+    },
+  },
+];
+
+export const SONIC_PILLARS: SonicPillar[] = [
+  {
+    id: 'rnb',
+    name: { es: 'R&B y Neo-Soul melódico', en: 'Melodic R&B and Neo-Soul' },
+    mood: 'romantic',
+    description: {
+      es: 'Timbre cálido, cadencia relajada y escritura honesta sobre deseo, calma y desamor. El eje de clásicos como «A Mí» (más de 1.100M de escuchas) y «cómo dormiste?».',
+      en: 'Warm timbre, unhurried cadence, and candid writing on longing and calm—the core behind anthems like "A Mí" (over 1.1B streams) and "cómo dormiste?".',
+    },
+    signatureTracks: ['A Mí', 'cómo dormiste?', 'lo que hay x aquí', 'EL CIELO'],
+    intensity: 96,
+  },
+  {
+    id: 'afro',
+    name: { es: 'Afrobeats, Amapiano y pulso caribeño', en: 'Afrobeats, Amapiano, and Caribbean groove' },
+    mood: 'afro',
+    description: {
+      es: 'Percusión orgánica, bajos solares y sensualidad nocturna que dio origen al sello «AfroLOVA», consolidado en 2023 y expandido en «afroLOVA 25\'».',
+      en: 'Organic percussion, sunlit basslines, and coastal warmth that birthed the "AfroLOVA" sound in 2023 and expanded it across "afroLOVA 25\'".',
+    },
+    signatureTracks: ['TU VAS SIN (fav)', 'Carita Angelikal', 'Un rodeoooo', 'Sin gato (MIAU!)'],
+    intensity: 92,
+  },
+  {
+    id: 'boombap',
+    name: { es: 'Hip-Hop 90s y escuela de beatmaker', en: '90s Hip-Hop and beatmaker craft' },
+    mood: 'boomBap',
+    description: {
+      es: 'Su origen como productor (Rels Beats) y su alianza fundacional con Itchy & Buco Sounds: cajas secas, samples cálidos y barras limpias sin artificio.',
+      en: 'His origin behind the boards as Rels Beats and foundational partnership with Itchy & Buco Sounds—crisp drums, warm chops, and effortless bars.',
+    },
+    signatureTracks: ['Tienes el Don', 'Buenos Genes', 'Mary Jane', 'CLASE G'],
+    intensity: 85,
+  },
+  {
+    id: 'bossa',
+    name: { es: 'Bossa Nova, Lo-Fi y calma balear', en: 'Bossa Nova, Lo-Fi, and Balearic calm' },
+    mood: 'bossa',
+    description: {
+      es: 'La vertiente más orgánica e insular, nacida en «LA ISLA LP» y culminada en «fill de la mar» (septiembre de 2026) con guitarras acústicas y armonías brasileñas.',
+      en: 'His most organic island voice, seeded on "LA ISLA LP" and fulfilled on "fill de la mar" (September 2026) with acoustic guitars and Brazilian harmony.',
+    },
+    signatureTracks: ['un poema de mar', 'esperanza', 'Un Verano en Mallorca', '4 julio madrid'],
+    intensity: 90,
+  },
+];
+
+export const CAREER_ERAS: CareerEra[] = [
+  {
+    id: 'era-origins',
+    years: '2014–2018',
+    title: { es: 'Raíces e independencia', en: 'Roots and independence' },
+    headline: {
+      es: 'De beatmaker en Son Gotleu a referente independiente',
+      en: 'From Son Gotleu beatmaker to independent benchmark',
+    },
+    story: {
+      es: 'Arrancó como productor (Rels Beats) antes de lanzar «Change or Die» (2014). Al unirse al dúo mallorquín Itchy & Buco Sounds dio forma a «Player Hater» (2015), «Boys Don\'t Cry» (2016), «Inéditos» (2017) y «Flakk Daniel\'s LP» (2018), construyendo una legión fiel desde YouTube en España y Latinoamérica sin respaldo de multinacionales.',
+      en: 'Starting behind the boards as Rels Beats before releasing "Change or Die" (2014), he teamed up with Mallorcan duo Itchy & Buco Sounds for "Player Hater" (2015), "Boys Don\'t Cry" (2016), "Inéditos" (2017), and "Flakk Daniel\'s LP" (2018), building a transatlantic following on YouTube entirely independently.',
+    },
+    milestone: {
+      es: '«Tienes el Don», «Lejos de Ti» y «Buenos Genes» junto a Dellafuente lo proyectan fuera de España.',
+      en: '"Tienes el Don", "Lejos de Ti", and "Buenos Genes" with Dellafuente carry his voice across the Atlantic.',
+    },
+    keyReleases: ['Change or Die', 'Player Hater', "Boys Don't Cry", "Flakk Daniel's LP"],
+    image: '/images/mallorca-origins.jpg',
+  },
+  {
+    id: 'era-expansion',
+    years: '2019–2021',
+    title: { es: 'Salto global y vuelta a la libertad', en: 'Global leap and reclaiming freedom' },
+    headline: {
+      es: '«A Mí», Sony Music y el manifiesto independiente de «CLASE G»',
+      en: '"A Mí", Sony Music, and the independent manifesto of "CLASE G"',
+    },
+    story: {
+      es: 'En febrero de 2019 estrena «A Mí», su himno definitivo (hoy por encima de 1.100 millones de streams en Spotify). Durante su contrato con Sony Music publica «Happy Birthday Flakko» (2019) y «LA ISLA LP» (2020), hasta anunciar en abril de 2021 su salida de la multinacional con «CLASE G» para volver a dirigir su obra a su propio ritmo.',
+      en: 'In February 2019 he released "A Mí", his defining anthem (now past 1.1 billion Spotify streams). During his Sony Music chapter he issued "Happy Birthday Flakko" (2019) and "LA ISLA LP" (2020), before leaving the major label in April 2021 with "CLASE G" to regain creative freedom.',
+    },
+    milestone: {
+      es: 'Más del 80% de sus oyentes globales pasan a concentrarse fuera de España, liderados por México y Argentina.',
+      en: 'Over 80% of his global listenership expands outside Spain, led by Mexico and Argentina.',
+    },
+    keyReleases: ['Happy Birthday Flakko', 'LA ISLA LP', 'A Mí', 'CLASE G'],
+    image: '/images/studio-vinyl.jpg',
+  },
+  {
+    id: 'era-stadiums',
+    years: '2022–2025',
+    title: { es: 'Estadios, AfroLOVA y #1 global', en: 'Stadiums, AfroLOVA, and Global #1' },
+    headline: {
+      es: '65.000 voces en el Foro Sol y la conquista mundial',
+      en: '65,000 voices at Foro Sol and a worldwide arena tour',
+    },
+    story: {
+      es: 'Bajo Flakk Team y en alianza estratégica con Dale Play Records, encadena «SMILE BIX :)» (2022), el histórico sold out en el Foro Sol de CDMX (6 de mayo de 2023), el giro afrocaribeño de «AfroLOVA\' 23», el debut #1 global en Spotify con «a new star (1 9 9 3)» (2024), «nostalgia EP» y «afroLOVA 25\'» (2025).',
+      en: 'Operating under Flakk Team with Dale Play Records, he stacked "SMILE BIX :)" (2022), a historic 65,000-fan Foro Sol sellout (May 6, 2023), the afro-fusion wave of "AfroLOVA\' 23", a Spotify Global #1 debut with "a new star (1 9 9 3)" (2024), "nostalgia EP", and "afroLOVA 25\'" (2025).',
+    },
+    milestone: {
+      es: 'Seis fechas consecutivas agotadas en el Palacio de los Deportes de CDMX (+100.000 asistentes) y estadio lleno en Mallorca.',
+      en: 'Six consecutive sold-out nights at Mexico City\'s Palacio de los Deportes (100,000+ fans) plus a hometown stadium in Mallorca.',
+    },
+    keyReleases: ['SMILE BIX :)', "AfroLOVA' 23", 'a new star (1 9 9 3)', "afroLOVA 25'"],
+    image: '/images/stadium-tour.jpg',
+  },
+  {
+    id: 'era-plenitude',
+    years: '2026',
+    title: { es: 'Plenitud y vuelta al mar', en: 'Mastery and return to the sea' },
+    headline: {
+      es: 'El Metropolitano, Kali Uchis y «fill de la mar»',
+      en: 'The Metropolitano, Kali Uchis, and "fill de la mar"',
+    },
+    story: {
+      es: '2026 concentra la cima creativa de Daniel Heredia: en mayo publica «love love FLAKK» junto a invitados como Kali Uchis («EL CIELO») y DJ Swet; el 4 de julio cierra el «A New Star World Tour» ante más de 60.000 personas en el Estadio Riyadh Air Metropolitano de Madrid; y el 15 de septiembre entrega «fill de la mar», un abrazo acústico y bossa nova a sus raíces.',
+      en: '2026 marks Daniel Heredia\'s creative peak: May brings "love love FLAKK" featuring Kali Uchis ("EL CIELO") and DJ Swet; July 4 closes the "A New Star World Tour" before 60,000+ at Madrid\'s Riyadh Air Metropolitano Stadium; and September 15 unveils "fill de la mar", an acoustic bossa-nova embrace of home.',
+    },
+    milestone: {
+      es: 'Clausura multitudinaria en el Estadio Riyadh Air Metropolitano inmortalizada en la canción «4 julio madrid».',
+      en: 'Monumental finale at Riyadh Air Metropolitano Stadium immortalized on the closing track "4 julio madrid".',
+    },
+    keyReleases: ['love love FLAKK', 'fill de la mar'],
+    image: '/images/visual-star.jpg',
+  },
+];
+
+export const DISCOGRAPHY: AlbumItem[] = [
+  {
+    id: 'fill-de-la-mar',
+    title: 'fill de la mar',
+    year: 2026,
+    releaseDate: { es: '15 de septiembre de 2026', en: 'September 15, 2026' },
+    type: 'LP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2024–2026',
+    accentVar: 'var(--accent-sea)',
+    mood: 'bossa',
+    moodLabel: { es: 'Bossa nova mediterránea y lo-fi marino', en: 'Mediterranean bossa nova and coastal lo-fi' },
+    coverImage: '/images/visual-star.jpg',
+    summary: {
+      es: 'Su título en mallorquín significa «hijo del mar». Publicado por sorpresa apenas cuatro meses después de «love love FLAKK», abraza texturas orgánicas, acústicas, bossa nova y calma balear, cerrando con un tributo a su noche en Madrid.',
+      en: 'Meaning "son of the sea" in Mallorcan and surprise-released just four months after "love love FLAKK", it trades arena urgency for acoustic warmth, bossa nova, and coastal stillness.',
+    },
+    keyTracks: ['un poema de mar', 'esperanza (ft. Amynata)', 'bonita isleña', 'gaviotas de cristal', '4 julio madrid'],
+    collaborators: ['Amynata'],
+    spotifyQuery: 'Rels B fill de la mar',
+    youtubeQuery: 'Rels B fill de la mar',
+  },
+  {
+    id: 'love-love-flakk',
+    title: 'love love FLAKK',
+    year: 2026,
+    releaseDate: { es: '8 de mayo de 2026', en: 'May 8, 2026' },
+    type: 'LP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2024–2026',
+    accentVar: 'var(--accent-terracotta)',
+    mood: 'romantic',
+    moodLabel: { es: 'R&B sedoso, jazz-rap y romanticismo urbano', en: 'Silky R&B, jazz-rap, and romantic soul' },
+    coverImage: '/images/studio-vinyl.jpg',
+    summary: {
+      es: 'Once cortes que suponen un reencuentro maduro con la esencia romántica del Skinny Flakk clásico, entrelazando R&B, afrobeat, destellos de jazz y bossa nova junto a Kali Uchis y DJ Swet.',
+      en: 'Eleven tracks reuniting with classic Skinny Flakk romance across velvety R&B, afrobeat, jazz touches, and bossa nova alongside Kali Uchis and DJ Swet.',
+    },
+    keyTracks: ['EL CIELO (ft. Kali Uchis)', 'UN PLACER CONOCERTE (ft. DJ Swet)', 'EL MUNDO X TI', 'LLEVA AL SOL', 'A 2000 PIES'],
+    collaborators: ['Kali Uchis', 'DJ Swet'],
+    spotifyQuery: 'Rels B love love FLAKK',
+    youtubeQuery: 'Rels B love love FLAKK',
+  },
+  {
+    id: 'afrolova-25',
+    title: "afroLOVA 25'",
+    year: 2025,
+    releaseDate: { es: '20 de junio de 2025', en: 'June 20, 2025' },
+    type: 'LP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2024–2026',
+    accentVar: 'var(--accent-amber)',
+    mood: 'afro',
+    moodLabel: { es: 'Afropop solar, reggae y groove caribeño', en: 'Sunlit afropop, reggae, and Caribbean groove' },
+    coverImage: '/images/hero-stage.jpg',
+    summary: {
+      es: 'Concebido por el propio Rels B como un estado de ánimo de nueve canciones. Expande la saga AfroLOVA integrando afrobeat, reggae y bachata con sencillos virales como «TU VAS SIN (fav)» y «Carita Angelikal».',
+      en: 'Conceived by Rels B as a nine-track summer mood, expanding the AfroLOVA saga with afrobeat, reggae, and bachata led by "TU VAS SIN (fav)" and "Carita Angelikal".',
+    },
+    keyTracks: ['TU VAS SIN (fav)', 'Carita Angelikal (ft. Kapo)', 'LA PROPUESTA (ft. Los Sufridos)', 'UYUNI', 'LovioLOVIO (ft. ThisizLondon)'],
+    collaborators: ['Kapo', 'Los Sufridos', 'ThisizLondon'],
+    spotifyQuery: 'Rels B afroLOVA 25',
+    youtubeQuery: 'Rels B afroLOVA 25',
+  },
+  {
+    id: 'nostalgia-ep',
+    title: 'nostalgia EP',
+    year: 2024,
+    releaseDate: { es: '13 de diciembre de 2024', en: 'December 13, 2024' },
+    type: 'EP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2024–2026',
+    accentVar: 'var(--accent-olive)',
+    mood: 'romantic',
+    moodLabel: { es: 'Nostalgia acústica y R&B otoñal', en: 'Acoustic nostalgia and autumn R&B' },
+    coverImage: '/images/mallorca-origins.jpg',
+    summary: {
+      es: 'Cinco cortes íntimos lanzados para cerrar un 2024 histórico, evocando el invierno balear y regalando guiños directos a sus seguidores más fieles.',
+      en: 'Five intimate cuts closing out a historic 2024, evoking Balearic winter reflection and rewarding longtime fans.',
+    },
+    keyTracks: ['baleárico', 'Te Regalo (ft. J Abecia)', '1000 Millones', 'shortyquetevayabnRMX'],
+    collaborators: ['J Abecia'],
+    spotifyQuery: 'Rels B nostalgia EP',
+    youtubeQuery: 'Rels B nostalgia EP',
+  },
+  {
+    id: 'a-new-star-1993',
+    title: 'a new star (1 9 9 3)',
+    year: 2024,
+    releaseDate: { es: '26 de abril de 2024', en: 'April 26, 2024' },
+    type: 'LP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2024–2026',
+    accentVar: 'var(--accent-amber)',
+    mood: 'starlight',
+    moodLabel: { es: 'R&B cinematográfico y épica de estadio', en: 'Cinematic R&B and stadium scale' },
+    coverImage: '/images/stadium-tour.jpg',
+    summary: {
+      es: 'Debutó en el #1 global de Spotify. Su obra más ambiciosa y autobiográfica, bautizada con su año de nacimiento, viajando del R&B y el afrobeat a los corridos tumbados y la memoria viva de «FORO SOL».',
+      en: 'Debuted at #1 Global on Spotify. His most ambitious autobiographical album, named for his birth year, spanning R&B, afrobeat, corridos tumbados, and the tribute "FORO SOL".',
+    },
+    keyTracks: ['La Vida Sin Ti (ft. Lia Kali)', 'Un Desperdicio (ft. Junior H)', 'caída del cielo <3', 'Pretty GIRL (ft. Tempoe)', 'FORO SOL', '1 de Enero, Puntacana'],
+    collaborators: ['Lia Kali', 'Junior H', 'Tempoe'],
+    spotifyQuery: 'Rels B a new star 1993',
+    youtubeQuery: 'Rels B a new star 1993',
+  },
+  {
+    id: 'afrolova-23',
+    title: "AfroLOVA' 23",
+    year: 2023,
+    releaseDate: { es: '21 de julio de 2023', en: 'July 21, 2023' },
+    type: 'LP',
+    label: 'Dale Play Records / Flakk Team',
+    eraGroup: '2019–2023',
+    accentVar: 'var(--accent-terracotta)',
+    mood: 'afro',
+    moodLabel: { es: 'Afrobeat sensual, amapiano y dancehall', en: 'Sensual afrobeat, amapiano, and dancehall' },
+    coverImage: '/images/hero-stage.jpg',
+    summary: {
+      es: 'Nueve canciones con las que consolidó un vocabulario rítmico propio bautizado como AfroLOVA, dominando el verano de 2023 justo tras su gesta en Ciudad de México.',
+      en: 'Nine summer tracks cementing his own rhythmic dialect—AfroLOVA—immediately following his landmark Mexico City stadium night.',
+    },
+    keyTracks: ["AfroLOVA'", 'Un rodeoooo', 'Sin gato (MIAU!)', '"Un tiempo" jajajajja (ft. Tempoe)', 'SONRÍE <3'],
+    collaborators: ['Tempoe'],
+    spotifyQuery: 'Rels B AfroLOVA 23',
+    youtubeQuery: 'Rels B AfroLOVA 23',
+  },
+  {
+    id: 'smile-bix',
+    title: 'SMILE BIX :)',
+    year: 2022,
+    releaseDate: { es: '25 de marzo de 2022', en: 'March 25, 2022' },
+    type: 'Mixtape',
+    label: 'Flakk Team / Independiente',
+    eraGroup: '2019–2023',
+    accentVar: 'var(--accent-amber)',
+    mood: 'boomBap',
+    moodLabel: { es: 'Trap enérgico, barras y espíritu libre', en: 'Energetic trap, sharp bars, and free spirit' },
+    coverImage: '/images/studio-vinyl.jpg',
+    summary: {
+      es: 'Mixtape sin filtros que celebró su regreso a la independencia creativa tras salir de Sony Music, reuniendo colaboraciones de alto calibre con Eladio Carrión, KHEA, Alemán y Polimá Westcoast.',
+      en: 'An unfiltered mixtape celebrating his return to creative independence after Sony Music, featuring Eladio Carrión, KHEA, Alemán, and Polimá Westcoast.',
+    },
+    keyTracks: ['CLASE G', 'FLEXXX (ft. Eladio Carrión)', 'RICO CUANDO MUERA (ft. KHEA)', 'PEGAO (ft. Snow Tha Product & Alemán)', 'NO ES AMOR (ft. Polimá Westcoast)'],
+    collaborators: ['Eladio Carrión', 'KHEA', 'Alemán', 'Snow Tha Product', 'Polimá Westcoast'],
+    spotifyQuery: 'Rels B SMILE BIX',
+    youtubeQuery: 'Rels B SMILE BIX',
+  },
+  {
+    id: 'la-isla-lp',
+    title: 'LA ISLA LP',
+    year: 2020,
+    releaseDate: { es: '26 de diciembre de 2020', en: 'December 26, 2020' },
+    type: 'LP',
+    label: 'Sony Music España',
+    eraGroup: '2019–2023',
+    accentVar: 'var(--accent-sea)',
+    mood: 'bossa',
+    moodLabel: { es: 'Chill mediterráneo y melancolía insular', en: 'Balearic chill and island melancholy' },
+    coverImage: '/images/mallorca-origins.jpg',
+    summary: {
+      es: 'Lanzado por sorpresa a finales de diciembre de 2020, cierra su etapa multinacional con una postal introspectiva de Mallorca que anticipó su giro hacia sonidos tropicales y afrobeat.',
+      en: 'Surprise-released in late December 2020, closing his major-label tenure with an introspective Mallorca postcard that foreshadowed his tropical and afrobeat evolution.',
+    },
+    keyTracks: ['Un Verano en Mallorca', 'La Última Canción', 'Yo Tengo Un Ángel', 'No Te Imaginas (ft. Morad)', 'Me Olvidé de Los 2'],
+    collaborators: ['Morad', 'Itchy & Buco Sounds'],
+    spotifyQuery: 'Rels B LA ISLA LP',
+    youtubeQuery: 'Rels B LA ISLA LP',
+  },
+  {
+    id: 'happy-birthday-flakko',
+    title: 'Happy Birthday Flakko',
+    year: 2019,
+    releaseDate: { es: '17 de octubre de 2019', en: 'October 17, 2019' },
+    type: 'LP',
+    label: 'Sony Music España',
+    eraGroup: '2019–2023',
+    accentVar: 'var(--accent-terracotta)',
+    mood: 'romantic',
+    moodLabel: { es: 'Pop urbano y R&B melódico', en: 'Urban pop and melodic R&B' },
+    coverImage: '/images/hero-stage.jpg',
+    summary: {
+      es: 'Publicado en la víspera de su 26.º cumpleaños como regalo para sus fans, inaugurando su etapa más romántica y bailable junto a invitados como Don Patricio y Duki.',
+      en: 'Released on the eve of his 26th birthday as a gift to fans, opening his most melodic and danceable chapter alongside Don Patricio and Duki.',
+    },
+    keyTracks: ['¿Cómo Te Va, Querida? (ft. Don Patricio)', 'La Latina', 'Otro Cheke (ft. Duki & The Rudeboyz)', 'Quédate, Te Quiero', 'Sin Mirar Las Señales'],
+    collaborators: ['Don Patricio', 'Duki', 'The Rudeboyz'],
+    spotifyQuery: 'Rels B Happy Birthday Flakko',
+    youtubeQuery: 'Rels B Happy Birthday Flakko',
+  },
+  {
+    id: 'flakk-daniels-lp',
+    title: "Flakk Daniel's LP",
+    year: 2018,
+    releaseDate: { es: '6 de abril de 2018', en: 'April 6, 2018' },
+    type: 'LP',
+    label: 'Independiente',
+    eraGroup: '2014–2018',
+    accentVar: 'var(--accent-amber)',
+    mood: 'romantic',
+    moodLabel: { es: 'R&B atmosférico y rap elegante', en: 'Atmospheric R&B and refined rap' },
+    coverImage: '/images/studio-vinyl.jpg',
+    summary: {
+      es: 'Su consagración independiente antes del salto a las grandes arenas. Equilibra sofisticación R&B con himnos transatlánticos como «Lejos de Ti» y «Buenos Genes».',
+      en: 'His independent breakthrough before arena scale, balancing sleek R&B craft with transatlantic staples like "Lejos de Ti" and "Buenos Genes".',
+    },
+    keyTracks: ['Buenos Genes (con Dellafuente)', 'Lejos de Ti', 'Love It', 'Es Mejor', 'Diles'],
+    collaborators: ['Dellafuente', 'Itchy & Buco Sounds', 'Lex Luthorz'],
+    spotifyQuery: "Rels B Flakk Daniel's LP",
+    youtubeQuery: "Rels B Flakk Daniel's LP",
+  },
+  {
+    id: 'ineditos',
+    title: 'Inéditos',
+    year: 2017,
+    releaseDate: { es: '9 de marzo de 2017', en: 'March 9, 2017' },
+    type: 'Compilación',
+    label: 'Independiente',
+    eraGroup: '2014–2018',
+    accentVar: 'var(--accent-olive)',
+    mood: 'boomBap',
+    moodLabel: { es: 'Hip-hop soleado y sencillos de culto', en: 'Sunlit hip-hop and cult singles' },
+    coverImage: '/images/visual-star.jpg',
+    summary: {
+      es: 'Recopilación de los sencillos sueltos de YouTube que dispararon el fenómeno Skinny Flakk entre 2016 y 2017, reuniendo joyas como «Tienes el Don» y «Low Cost».',
+      en: 'A compilation of loose YouTube singles that ignited the Skinny Flakk phenomenon between 2016 and 2017, gathering gems like "Tienes el Don" and "Low Cost".',
+    },
+    keyTracks: ['Tienes el Don', 'Low Cost', 'Palm Tree', 'Skinnyflakkkkkkk', 'Really On (con Recycled J)'],
+    collaborators: ['Recycled J', 'Itchy & Buco Sounds'],
+    spotifyQuery: 'Rels B Ineditos',
+    youtubeQuery: 'Rels B Ineditos',
+  },
+  {
+    id: 'boys-dont-cry',
+    title: "Boys Don't Cry",
+    year: 2016,
+    releaseDate: { es: '25 de septiembre de 2016', en: 'September 25, 2016' },
+    type: 'LP',
+    label: 'Independiente',
+    eraGroup: '2014–2018',
+    accentVar: 'var(--accent-terracotta)',
+    mood: 'boomBap',
+    moodLabel: { es: 'Rap melódico y neo-soul nostálgico', en: 'Melodic rap and nostalgic neo-soul' },
+    coverImage: '/images/mallorca-origins.jpg',
+    summary: {
+      es: 'El álbum que consolidó a Rels B como figura imprescindible del nuevo sonido urbano en España, mezclando confesiones personales, alma mallorquina y cadencia única.',
+      en: 'The album that established Rels B as an essential Spanish urban voice, weaving personal confession, Mallorcan soul, and unmistakable cadence.',
+    },
+    keyTracks: ['Mamá & Prometida', 'Re-Member', 'Vamos a Mirarnos', 'Fiesta en Keli', 'Agassi (ft. Bejo)'],
+    collaborators: ['Bejo', 'Itchy & Buco Sounds'],
+    spotifyQuery: "Rels B Boys Don't Cry",
+    youtubeQuery: "Rels B Boys Don't Cry",
+  },
+  {
+    id: 'player-hater',
+    title: 'Player Hater',
+    year: 2015,
+    releaseDate: { es: '17 de octubre de 2015', en: 'October 17, 2015' },
+    type: 'EP',
+    label: 'Independiente',
+    eraGroup: '2014–2018',
+    accentVar: 'var(--accent-olive)',
+    mood: 'boomBap',
+    moodLabel: { es: 'Hip-hop nocturno y R&B minimalista', en: 'Nocturnal hip-hop and minimal R&B' },
+    coverImage: '/images/studio-vinyl.jpg',
+    summary: {
+      es: 'Ocho cortes íntegramente producidos por Itchy & Buco Sounds que cristalizaron el primer sello estético de Rels B: elegancia relajada y actitud sobria.',
+      en: 'Eight tracks produced entirely by Itchy & Buco Sounds that crystallized Rels B\'s first sonic signature: relaxed poise and understated groove.',
+    },
+    keyTracks: ['Mary Jane', 'Blue', 'Word Up', 'Stay', 'Big Plan$$$$'],
+    collaborators: ['Itchy & Buco Sounds'],
+    spotifyQuery: 'Rels B Player Hater',
+    youtubeQuery: 'Rels B Player Hater',
+  },
+  {
+    id: 'change-or-die',
+    title: 'Change or Die',
+    year: 2014,
+    releaseDate: { es: '2014', en: '2014' },
+    type: 'EP',
+    label: 'Independiente (era Rels Beats)',
+    eraGroup: '2014–2018',
+    accentVar: 'var(--accent-olive)',
+    mood: 'boomBap',
+    moodLabel: { es: 'Rap lo-fi y boom bap noventero', en: 'Lo-fi rap and 90s boom bap' },
+    coverImage: '/images/mallorca-origins.jpg',
+    summary: {
+      es: 'Su carta de presentación formal al micrófono tras sus años iniciales como productor en Palma de Mallorca. Boom bap crudo que encendió su camino en la escena underground.',
+      en: 'His formal debut behind the mic after early years producing in Palma de Mallorca—raw 90s boom bap that sparked his underground rise.',
+    },
+    keyTracks: ['Intro', 'Rock You', '21 Gramos', 'FishBowl (ft. Cráneo)', 'Change or Die (ft. Nelo)'],
+    collaborators: ['Cráneo', 'Nelo'],
+    spotifyQuery: 'Rels B Change or Die',
+    youtubeQuery: 'Rels B Change or Die',
+  },
+];
+
+export const ESSENTIAL_TRACKS: EssentialTrack[] = [
+  {
+    id: 'a-mi',
+    title: 'A Mí',
+    year: 2019,
+    project: 'Sencillo',
+    note: {
+      es: 'Su himno universal definitivo; supera los 1.100 millones de reproducciones en Spotify.',
+      en: 'His defining universal anthem, surpassing 1.1 billion Spotify streams.',
+    },
+  },
+  {
+    id: 'como-dormiste',
+    title: 'cómo dormiste?',
+    year: 2022,
+    project: 'Sencillo',
+    note: {
+      es: 'Fenómeno hispanoamericano (~766M de streams) con videoclip protagonizado por Lali Espósito.',
+      en: 'Transatlantic phenomenon (~766M streams) featuring Lali Espósito in its video.',
+    },
+  },
+  {
+    id: 'lo-que-hay-x-aqui',
+    title: 'lo que hay x aquí',
+    year: 2023,
+    project: 'Sencillo',
+    note: {
+      es: 'Puente perfecto (~495M de streams) entre su R&B confesional y el pulso afrobeat.',
+      en: 'Seamless bridge (~495M streams) between confessional R&B and afrobeat pulse.',
+    },
+  },
+  {
+    id: 'pa-quererte',
+    title: 'pa quererte',
+    year: 2022,
+    project: 'Sencillo',
+    note: {
+      es: 'Romanticismo urbano producido junto a Edgar Barrera y Harto Rodríguez (~282M de streams).',
+      en: 'Urban romance produced with Edgar Barrera and Harto Rodríguez (~282M streams).',
+    },
+  },
+  {
+    id: 'tu-vas-sin',
+    title: 'TU VAS SIN (fav)',
+    year: 2025,
+    project: "afroLOVA 25'",
+    note: {
+      es: 'Pilar bailable de la saga AfroLOVA y uno de los momentos cumbre de su gira mundial.',
+      en: 'Dancefloor cornerstone of the AfroLOVA saga and a peak moment of his world tour.',
+    },
+  },
+  {
+    id: 'el-cielo',
+    title: 'EL CIELO',
+    year: 2026,
+    project: 'love love FLAKK',
+    featuring: 'Kali Uchis',
+    note: {
+      es: 'Encuentro vocal de alto calibre que llevó su R&B sedoso a una nueva órbita internacional.',
+      en: 'Landmark vocal pairing elevating his velvet R&B to a new global dimension.',
+    },
+  },
+];
+
+export const COLLABORATORS: CollaboratorItem[] = [
+  {
+    id: 'itchy-buco',
+    name: 'Itchy & Buco Sounds',
+    role: { es: 'Arquitectos del sonido Flakk', en: 'Architects of the Flakk sound' },
+    category: 'Producción',
+    featuredTracks: ['A Mí', 'La Latina', 'lo que hay x aquí', 'No Se Perdona'],
+    note: {
+      es: 'Dúo mallorquín inseparable desde «Player Hater» y «Boys Don\'t Cry»; co-creadores de su identidad cálida entre boom bap y R&B.',
+      en: 'Inseparable Mallorcan duo since "Player Hater" and "Boys Don\'t Cry", co-creators of his warm boom-bap and R&B signature.',
+    },
+  },
+  {
+    id: 'lex-luthorz',
+    name: 'Lex Luthorz & Tempoe',
+    role: { es: 'Producción y salto internacional', en: 'Production and global expansion' },
+    category: 'Producción',
+    featuredTracks: ['A Mí', 'SHORTY QUE TE VAYA BN <3', 'Pretty GIRL', '"Un tiempo" jajajajja'],
+    note: {
+      es: 'Lex Luthorz en la ingeniería de sus clásicos R&B y Tempoe en la expansión afrobeat y pop de estadio.',
+      en: 'Lex Luthorz shaping classic R&B staples and Tempoe fueling his afrobeat and stadium-pop evolution.',
+    },
+  },
+  {
+    id: 'kali-uchis',
+    name: 'Kali Uchis',
+    role: { es: 'Encuentro soul global', en: 'Global soul pairing' },
+    category: 'Voces',
+    featuredTracks: ['EL CIELO (love love FLAKK, 2026)'],
+    note: {
+      es: 'Unión celebrada de 2026 que entrelaza el neo-soul bilingüe de Kali Uchis con la cadencia balear de Rels B.',
+      en: 'Celebrated 2026 collaboration weaving Kali Uchis\'s bilingual neo-soul with Rels B\'s Balearic cadence.',
+    },
+  },
+  {
+    id: 'nathy-peluso',
+    name: 'Nathy Peluso',
+    role: { es: 'Química R&B dosmilera', en: 'Y2K R&B chemistry' },
+    category: 'Voces',
+    featuredTracks: ['No Se Perdona (2020)'],
+    note: {
+      es: 'Clásico moderno que contrastó la sobriedad aterciopelada de Flakk con la fuerza teatral de Nathy.',
+      en: 'A modern classic contrasting Flakk\'s velvet restraint with Nathy\'s theatrical fire.',
+    },
+  },
+  {
+    id: 'nicki-duki',
+    name: 'Nicki Nicole & Duki',
+    role: { es: 'Puente España–Argentina', en: 'Spain–Argentina bridge' },
+    category: 'Voces',
+    featuredTracks: ['Qué Le Pasa Conmigo?', 'Otro Cheke', 'Yin Yan'],
+    note: {
+      es: 'Colaboraciones clave que sellaron la hermandad artística entre Mallorca y la escena urbana argentina.',
+      en: 'Landmark tracks cementing the artistic brotherhood between Mallorca and Argentina\'s urban movement.',
+    },
+  },
+  {
+    id: 'lia-kali',
+    name: 'Lia Kali',
+    role: { es: 'Soul y emoción cruda', en: 'Soul and raw emotion' },
+    category: 'Voces',
+    featuredTracks: ['La Vida Sin Ti (a new star, 2024)'],
+    note: {
+      es: 'Uno de los momentos vocales más intensos de «a new star (1 9 9 3)», fundiendo soul español y lirismo urbano.',
+      en: 'One of the emotional peaks of "a new star (1 9 9 3)", merging Spanish soul with urban lyricism.',
+    },
+  },
+  {
+    id: 'mexico-circle',
+    name: 'Junior H, Gera MX & Alemán',
+    role: { es: 'Vínculo creativo con México', en: 'Creative bond with Mexico' },
+    category: 'Voces',
+    featuredTracks: ['Un Desperdicio', 'Se Me Olvidó', 'Mírame Ma', 'PEGAO'],
+    note: {
+      es: 'Del hip-hop mexicano a los corridos tumbados, reflejando la devoción recíproca entre Rels B y México.',
+      en: 'From Mexican hip-hop to corridos tumbados, reflecting the mutual devotion between Rels B and Mexico.',
+    },
+  },
+  {
+    id: 'spain-vanguard',
+    name: 'Dellafuente, Morad, Quevedo & Aitana',
+    role: { es: 'Vanguardia española', en: 'Spanish vanguard' },
+    category: 'Voces',
+    featuredTracks: ['Buenos Genes', 'No Te Imaginas', 'Los Días Contados', 'miamor'],
+    note: {
+      es: 'Diálogo constante con las voces más influyentes de España, del underground granadino al pop de masas.',
+      en: 'Ongoing creative dialogue with Spain\'s defining voices, from Granada underground roots to mainstream pop.',
+    },
+  },
+  {
+    id: 'kapo-eladio',
+    name: 'Kapo & Eladio Carrión',
+    role: { es: 'Afrobeat y trap latino', en: 'Afrobeat and Latin trap' },
+    category: 'Voces',
+    featuredTracks: ['Carita Angelikal (ft. Kapo)', 'FLEXXX (ft. Eladio Carrión)'],
+    note: {
+      es: 'Dos polos complementarios de su versatilidad: el pulso afrobeat de 2025 y las barras afiladas de «SMILE BIX :)».',
+      en: 'Two poles of his versatility: 2025 afrobeat warmth alongside the razor-sharp bars of "SMILE BIX :)".',
+    },
+  },
+];
+
+export const TOUR_MILESTONES: TourMilestone[] = [
+  {
+    id: 'madrid-metropolitano-2026',
+    venue: 'Estadio Riyadh Air Metropolitano',
+    city: 'Madrid',
+    country: 'España',
+    region: 'España',
+    dateLabel: { es: '4 de julio de 2026', en: 'July 4, 2026' },
+    tourName: 'A New Star World Tour — Clausura',
+    highlight: {
+      es: 'El mayor concierto de su carrera en España ante más de 60.000 personas, inmortalizado en «4 julio madrid».',
+      en: 'The largest Spanish show of his career before 60,000+ fans, immortalized on "4 julio madrid".',
+    },
+  },
+  {
+    id: 'mallorca-son-moix-2025',
+    venue: 'Estadi Mallorca Son Moix',
+    city: 'Palma de Mallorca',
+    country: 'España',
+    region: 'España',
+    dateLabel: { es: '28 de junio de 2025', en: 'June 28, 2025' },
+    tourName: 'A New Star World Tour',
+    highlight: {
+      es: 'Regreso apoteósico a casa llenando el estadio de su isla natal ante cerca de 20.000 seguidores.',
+      en: 'Homecoming stadium triumph in his native Palma de Mallorca before nearly 20,000 fans.',
+    },
+  },
+  {
+    id: 'madrid-movistar-2025',
+    venue: 'Movistar Arena (WiZink Center)',
+    city: 'Madrid',
+    country: 'España',
+    region: 'España',
+    dateLabel: { es: '1 y 2 de marzo de 2025', en: 'March 1–2, 2025' },
+    tourName: 'A New Star World Tour — Inicio',
+    highlight: {
+      es: 'Doble sold out consecutivo ante más de 15.000 personas por noche celebrando sus diez años de trayectoria.',
+      en: 'Back-to-back sold-out nights for 15,000+ each, kicking off his tenth-anniversary world tour.',
+    },
+  },
+  {
+    id: 'barcelona-sant-jordi-2025',
+    venue: 'Palau Sant Jordi',
+    city: 'Barcelona',
+    country: 'España',
+    region: 'España',
+    dateLabel: { es: '8 de marzo de 2025', en: 'March 8, 2025' },
+    tourName: 'A New Star World Tour',
+    highlight: {
+      es: 'Lleno absoluto en Barcelona dentro del arranque español de la gira.',
+      en: 'Sold-out night in Barcelona during the Spanish kickoff leg of the tour.',
+    },
+  },
+  {
+    id: 'cdmx-palacio-2025',
+    venue: 'Palacio de los Deportes',
+    city: 'Ciudad de México',
+    country: 'México',
+    region: 'México',
+    dateLabel: { es: 'Septiembre de 2025', en: 'September 2025' },
+    tourName: 'A New Star World Tour',
+    highlight: {
+      es: 'Seis fechas consecutivas agotadas en el Domo de Cobre congregando a más de 100.000 asistentes.',
+      en: 'Six consecutive sold-out nights in the Copper Dome gathering over 100,000 attendees.',
+    },
+  },
+  {
+    id: 'cdmx-foro-sol-2023',
+    venue: 'Foro Sol (Estadio GNP Seguros)',
+    city: 'Ciudad de México',
+    country: 'México',
+    region: 'México',
+    dateLabel: { es: '6 de mayo de 2023', en: 'May 6, 2023' },
+    tourName: 'Flakk Tour — Hito histórico',
+    highlight: {
+      es: '65.000 personas con entradas agotadas; uno de los artistas españoles más jóvenes en llenar el legendario estadio.',
+      en: '65,000 fans sold out—one of the youngest Spanish artists ever to fill the iconic Mexico City stadium.',
+    },
+  },
+  {
+    id: 'sudamerica-2025',
+    venue: 'Movistar Arena Buenos Aires, Santiago y Bogotá',
+    city: 'Sudamérica',
+    country: 'Argentina, Chile y Colombia',
+    region: 'Latinoamérica',
+    dateLabel: { es: '2025', en: '2025' },
+    tourName: 'A New Star World Tour',
+    highlight: {
+      es: 'Arenas agotadas en Argentina, Chile, Colombia, Perú, Ecuador y Centroamérica con banda en directo.',
+      en: 'Sold-out arenas across Argentina, Chile, Colombia, Peru, Ecuador, and Central America with full live band.',
+    },
+  },
+  {
+    id: 'internacional-2025-2026',
+    venue: 'Monterrey, Guadalajara, Lima, Quito y EE. UU.',
+    city: 'América y Europa',
+    country: 'Internacional',
+    region: 'Internacional',
+    dateLabel: { es: '2025–2026', en: '2025–2026' },
+    tourName: 'A New Star World Tour',
+    highlight: {
+      es: 'Confirmación global como uno de los artistas españoles más escuchados fuera de España.',
+      en: 'Global confirmation as one of Spain\'s most streamed music exports worldwide.',
+    },
+  },
+];
+
+export const OFFICIAL_LINKS: SocialLink[] = [
+  {
+    id: 'official-web',
+    label: 'Flakk Team',
+    handle: 'flakkteam.com',
+    url: 'https://flakkteam.com/',
+  },
+  {
+    id: 'spotify',
+    label: 'Spotify',
+    handle: 'Rels B',
+    url: 'https://open.spotify.com/artist/2IMZYfNi21MGqxopj9fWx8',
+  },
+  {
+    id: 'apple-music',
+    label: 'Apple Music',
+    handle: 'Rels B',
+    url: 'https://music.apple.com/artist/rels-b/1060012571',
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    handle: '@rels9',
+    url: 'https://www.youtube.com/@rels9',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@skinnyflakk',
+    url: 'https://www.instagram.com/skinnyflakk/',
+  },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    handle: '@skinnyflakk',
+    url: 'https://www.tiktok.com/@skinnyflakk',
+  },
+  {
+    id: 'x',
+    label: 'X',
+    handle: '@SkinnyFlakk',
+    url: 'https://twitter.com/SkinnyFlakk',
+  },
+];
