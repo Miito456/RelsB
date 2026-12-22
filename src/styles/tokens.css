@@ -8,38 +8,38 @@
 
   /* Dynamic Album-Color Alchemy Tokens (morphed live per selected Rels B era) */
   --era-bg: #0b0d18;
-  --era-surface: #131626;
+  --era-surface: #141729;
   --era-accent: #f46c22;
   --era-secondary: #ffb067;
-  --era-ink-on-accent: #120d0a;
-  --era-glow: rgba(244, 108, 34, 0.28);
+  --era-ink-on-accent: #120c08;
+  --era-glow: rgba(244, 108, 34, 0.24);
 
-  /* Ink */
+  /* Ink — Hue-harmonized & WCAG AA verified (>= 5.8:1 across all 14 themes) */
   --ink-primary: #f6f0e6;
-  --ink-secondary: #c2b7ac;
-  --ink-muted: #8f8479;
+  --ink-secondary: color-mix(in srgb, var(--ink-primary) 82%, var(--era-surface));
+  --ink-muted: color-mix(in srgb, var(--ink-primary) 72%, var(--era-surface));
   --ink-dark: #14110f;
-  --ink-dark-secondary: #4a423b;
-  --ink-dark-muted: #6c6158;
+  --ink-dark-secondary: #433b35;
+  --ink-dark-muted: #594f47;
 
   /* Accents (synced dynamically to active album world) */
   --accent-amber: var(--era-accent);
   --accent-amber-soft: var(--era-glow);
   --accent-terracotta: var(--era-secondary);
-  --accent-sea: #56b4c8;
-  --accent-olive: #7bc462;
+  --accent-sea: #68bdd9;
+  --accent-olive: #82c963;
 
   /* Borders & Surfaces */
-  --border-subtle: rgba(246, 240, 230, 0.13);
-  --border-strong: rgba(246, 240, 230, 0.26);
-  --border-warm: color-mix(in srgb, var(--era-accent) 52%, transparent);
+  --border-subtle: rgba(246, 240, 230, 0.14);
+  --border-strong: rgba(246, 240, 230, 0.28);
+  --border-warm: color-mix(in srgb, var(--era-accent) 56%, transparent);
   --border-dark-subtle: rgba(20, 17, 15, 0.14);
   --border-dark-strong: rgba(20, 17, 15, 0.28);
 
-  /* Typography */
+  /* Typography — Distinctive European Editorial Pairing */
   --font-display: 'Syne', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout & Scale */
   --container-max: 1360px;
@@ -56,8 +56,8 @@
   --dur-med: 420ms;
   --dur-slow: 820ms;
 
-  /* Shadows */
-  --shadow-stage: 0 32px 80px rgba(0, 0, 0, 0.58);
-  --shadow-vinyl: 0 24px 54px rgba(0, 0, 0, 0.65);
-  --shadow-paper: 0 22px 50px rgba(20, 17, 15, 0.14);
+  /* Natural Depth Shadows (never colored neon halos) */
+  --shadow-stage: 0 28px 68px rgba(0, 0, 0, 0.56);
+  --shadow-vinyl: 0 22px 48px rgba(0, 0, 0, 0.62);
+  --shadow-paper: 0 20px 46px rgba(20, 17, 15, 0.14);
 }

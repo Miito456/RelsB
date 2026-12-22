@@ -6,7 +6,7 @@ import { officialAudio, type PlayerSnapshot } from './utils/audioPlayer';
 import type { SonicMood } from './utils/ambientAudio';
 import {
   DISCOGRAPHY,
-  HERO_ERA_IDS,
+  DOCK_CYCLE_ERA_IDS,
   type AlbumItem,
   type EssentialTrack,
   type Lang,
@@ -27,6 +27,7 @@ import { FloatingDock } from './components/FloatingDock';
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTION_IDS = [
+  'inicio',
   'postales',
   'origenes',
   'trayectoria',
@@ -37,14 +38,19 @@ const SECTION_IDS = [
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('es');
-  // Open on "a new star (1 9 9 3)" iconic tangerine-indigo sunset portrait
   const [activeAlbumId, setActiveAlbumId] = useState<string>('a-new-star-1993');
-  const [activeSection, setActiveSection] = useState<string>('postales');
+  const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [scrolledPastHero, setScrolledPastHero] = useState<boolean>(false);
   const [player, setPlayer] = useState<PlayerSnapshot>(() => officialAudio.getSnapshot());
 
   const activeAlbum = useMemo(() => {
     return DISCOGRAPHY.find((a) => a.id === activeAlbumId) ?? DISCOGRAPHY[0];
   }, [activeAlbumId]);
+
+  // Sync <html lang> with active language for assistive technology (F8)
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // Apply live Album-Color Alchemy tokens onto :root whenever activeAlbum changes
   useEffect(() => {
@@ -57,6 +63,16 @@ export default function App() {
     root.style.setProperty('--era-ink-on-accent', theme.inkOnAccent);
     root.style.setProperty('--era-glow', theme.glow);
   }, [activeAlbum]);
+
+  // Show FloatingDock only after scrolling past Hero or while audio is playing (F2)
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > 520);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Subscribe to official audio player snapshots
   useEffect(() => {
@@ -73,7 +89,7 @@ export default function App() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.12,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -92,7 +108,7 @@ export default function App() {
     };
   }, []);
 
-  // Track active navigation chapter via IntersectionObserver
+  // Track active navigation chapter via IntersectionObserver (includes #inicio -> fixes F4)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -165,8 +181,8 @@ export default function App() {
   }, []);
 
   const handleCycleAlbumColor = useCallback(() => {
-    const idx = HERO_ERA_IDS.indexOf(activeAlbum.id as (typeof HERO_ERA_IDS)[number]);
-    const nextId = HERO_ERA_IDS[(idx + 1) % HERO_ERA_IDS.length];
+    const idx = DOCK_CYCLE_ERA_IDS.indexOf(activeAlbum.id as (typeof DOCK_CYCLE_ERA_IDS)[number]);
+    const nextId = DOCK_CYCLE_ERA_IDS[(idx + 1) % DOCK_CYCLE_ERA_IDS.length];
     setActiveAlbumId(nextId);
   }, [activeAlbum.id]);
 
@@ -175,9 +191,14 @@ export default function App() {
   }, []);
 
   const activeMood: SonicMood = player.track?.mood ?? activeAlbum.mood;
+  const isAmbientMoodActive = player.isPlaying && player.track?.id === `mood-${activeMood}`;
 
   return (
     <div className="relative min-h-screen era-morph" style={{ backgroundColor: 'var(--era-bg)' }}>
+      <a href="#main-content" className="skip-to-main">
+        {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+      </a>
+
       <div aria-hidden="true" className="film-grain" />
       <IntroCurtain />
 
@@ -190,16 +211,17 @@ export default function App() {
         activeAlbumTitle={activeAlbum.title}
       />
 
-      <main>
+      <main id="main-content">
         <HeroSection
           lang={lang}
           activeAlbum={activeAlbum}
           onSelectAlbum={handleSelectAlbum}
           isCurrentAlbumPlaying={player.isPlaying && player.track?.id === activeAlbum.id}
+          audioStatus={player.status}
           onToggleAlbumPreview={handlePlayAlbum}
         />
 
-        <MarqueeBand />
+        <MarqueeBand lang={lang} />
 
         <PostcardGallerySection
           lang={lang}
@@ -211,7 +233,7 @@ export default function App() {
         <BiographySection
           lang={lang}
           activeMood={activeMood}
-          isSoundPlaying={player.isPlaying}
+          isSoundPlaying={isAmbientMoodActive}
           onSelectMood={handleSelectMood}
         />
 
@@ -244,6 +266,7 @@ export default function App() {
 
       <FloatingDock
         lang={lang}
+        visible={scrolledPastHero || player.isPlaying}
         activeAlbum={activeAlbum}
         player={player}
         onTogglePlay={handleToggleGlobalSound}

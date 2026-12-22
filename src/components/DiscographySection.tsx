@@ -40,14 +40,21 @@ function resolveCssVarColor(varName: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
 }
 
+function localizeAlbumType(type: AlbumItem['type'], lang: Lang): string {
+  if (lang === 'en' && type === 'Compilación') return 'Compilation';
+  return type;
+}
+
 interface TiltVinylSleeveProps {
   album: AlbumItem;
+  lang: Lang;
   isCurrentPlaying: boolean;
   prefersReducedMotion: boolean;
 }
 
 function TiltVinylSleeve({
   album,
+  lang,
   isCurrentPlaying,
   prefersReducedMotion,
 }: TiltVinylSleeveProps) {
@@ -88,22 +95,14 @@ function TiltVinylSleeve({
 
   return (
     <div className="relative flex items-center py-2 pr-[24%] sm:pr-[28%]">
-      {/* Album-tinted ambient radial glow behind vinyl stage */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-8 rounded-full blur-3xl opacity-85 era-morph"
-        style={{
-          background: `radial-gradient(circle at 46% 50%, ${album.theme.glow} 0%, transparent 72%)`,
-        }}
-      />
-
       {/* Protruding grooved vinyl record */}
       <div
         aria-hidden="true"
-        className="absolute top-[5%] bottom-[5%] right-[5%] sm:right-[7%] aspect-square transition-transform duration-700 ease-[var(--ease-expo)]"
-        style={{
-          transform: isCurrentPlaying ? 'translateX(14%)' : 'translateX(0%)',
-        }}
+        className={`absolute top-[5%] bottom-[5%] right-[6%] sm:right-[7%] aspect-square transition-transform duration-700 ease-[var(--ease-expo)] ${
+          isCurrentPlaying
+            ? '[transform:translateX(8%)] sm:[transform:translateX(14%)]'
+            : '[transform:translateX(0%)]'
+        }`}
       >
         <div
           className={`relative w-full h-full rounded-full border border-[var(--border-strong)] flex items-center justify-center ${
@@ -144,7 +143,7 @@ function TiltVinylSleeve({
             </span>
             <div className="w-3 h-3 rounded-full bg-[var(--bg-obsidian)] border border-[var(--border-strong)] my-1.5" />
             <span className="text-[9px] font-semibold leading-none truncate max-w-full">
-              {album.type}
+              {localizeAlbumType(album.type, lang)}
             </span>
           </div>
         </div>
@@ -234,10 +233,24 @@ export function DiscographySection({
   onStopSound,
 }: DiscographySectionProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [eraFilter, setEraFilter] = useState<EraFilter>('all');
+  const [eraFilter, setEraFilter] = useState<EraFilter>(() => {
+    const initial = DISCOGRAPHY.find((album) => album.id === selectedAlbumId);
+    return initial ? initial.eraGroup : '2024–2026';
+  });
 
+  const prevSelectedIdRef = useRef<string>(selectedAlbumId);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const smoothedBarsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(0.16));
+
+  useEffect(() => {
+    if (prevSelectedIdRef.current === selectedAlbumId) return;
+    prevSelectedIdRef.current = selectedAlbumId;
+    const target = DISCOGRAPHY.find((album) => album.id === selectedAlbumId);
+    if (!target) return;
+    setEraFilter((current) =>
+      current === 'all' || current === target.eraGroup ? current : target.eraGroup,
+    );
+  }, [selectedAlbumId]);
 
   const eraTabs: { id: EraFilter; label: string }[] = useMemo(
     () => [
@@ -446,6 +459,7 @@ export function DiscographySection({
               <div className="relative min-w-0 w-full max-w-[490px] mx-auto lg:mx-0">
                 <TiltVinylSleeve
                   album={selectedAlbum}
+                  lang={lang}
                   isCurrentPlaying={isCurrentPlaying}
                   prefersReducedMotion={prefersReducedMotion}
                 />
@@ -528,7 +542,7 @@ export function DiscographySection({
                     className="inline-flex items-center px-2.5 py-0.5 rounded-[var(--radius-pill)] border text-xs font-medium text-[var(--ink-primary)]"
                     style={{ borderColor: selectedAlbum.theme.accent }}
                   >
-                    {selectedAlbum.type}
+                    {localizeAlbumType(selectedAlbum.type, lang)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Disc3 className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
@@ -537,10 +551,7 @@ export function DiscographySection({
                 </div>
 
                 {/* Sonic mood editorial note */}
-                <p
-                  className="mt-5 pl-4 border-l-2 font-serif-editorial text-xl sm:text-2xl text-[var(--ink-primary)] leading-snug"
-                  style={{ borderColor: selectedAlbum.theme.accent }}
-                >
+                <p className="mt-5 font-serif-editorial italic text-xl sm:text-2xl text-[var(--ink-primary)] leading-snug">
                   {selectedAlbum.moodLabel[lang]}
                 </p>
 
@@ -670,7 +681,7 @@ export function DiscographySection({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
             {filteredAlbums.map((album) => {
               const isSelected = album.id === selectedAlbum.id;
               const isAlbumAudioLive = playingTrackId === album.id;
@@ -680,16 +691,16 @@ export function DiscographySection({
                   type="button"
                   onClick={() => onSelectAlbum(album)}
                   aria-pressed={isSelected}
-                  className={`group text-left p-3.5 rounded-[var(--radius-md)] border transition-[border-color,background-color,transform] duration-200 cursor-pointer flex items-center gap-3.5 ${
+                  className={`group text-left p-3.5 rounded-[var(--radius-md)] border transition-[border-color,background-color] duration-200 cursor-pointer flex items-center gap-3.5 ${
                     isSelected
-                      ? 'bg-[var(--era-bg)] -translate-y-0.5'
+                      ? 'bg-[var(--era-bg)]'
                       : 'bg-[var(--era-bg)]/65 border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--era-bg)]'
                   }`}
                   style={
                     isSelected
                       ? {
                           borderColor: album.theme.accent,
-                          boxShadow: `0 12px 30px ${album.theme.glow}`,
+                          backgroundColor: 'var(--era-bg)',
                         }
                       : undefined
                   }
@@ -719,10 +730,14 @@ export function DiscographySection({
                             style={{ color: album.theme.accent }}
                           />
                         )}
-                        <span>{album.type}</span>
+                        <span>{localizeAlbumType(album.type, lang)}</span>
                         <span
                           aria-hidden="true"
-                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-[var(--border-strong)]"
+                          className={`w-2.5 h-2.5 rounded-full shrink-0 border transition-[transform,opacity,border-color] duration-200 ${
+                            isSelected
+                              ? 'scale-110 opacity-100 border-[var(--ink-primary)]'
+                              : 'scale-90 opacity-65 border-[var(--border-strong)]'
+                          }`}
                           style={{ backgroundColor: album.theme.accent }}
                         />
                       </span>

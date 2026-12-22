@@ -120,17 +120,17 @@ export const UI_COPY = {
   },
   hero: {
     subtitle: {
-      es: 'De Son Gotleu en Palma de Mallorca a agotar seis noches en el Palacio de los Deportes y estadios ante más de 60.000 personas. Explora cada disco y siente cómo cambia todo el universo de color.',
-      en: 'From Son Gotleu in Palma de Mallorca to six sold-out Palacio de los Deportes nights and 60,000-seat stadiums. Pick any album era and watch the entire visual world morph.',
+      es: 'De Son Gotleu en Palma de Mallorca a agotar seis noches en el Palacio de los Deportes y estadios ante más de 60.000 personas. Explora cada etapa y siente cómo evoluciona su universo visual.',
+      en: 'From Son Gotleu in Palma de Mallorca to six sold-out Palacio de los Deportes nights and 60,000-seat stadiums. Pick any album era and watch his visual world transform.',
     },
     ctaPrimary: { es: 'Explorar discografía', en: 'Explore discography' },
-    ctaSecondary: { es: 'Escuchar preview oficial', en: 'Play official preview' },
+    ctaSecondary: { es: 'Escuchar preview', en: 'Play preview' },
     pausePreview: { es: 'Pausar preview', en: 'Pause preview' },
     palettePickerLabel: {
-      es: 'Cambia la era y el color de toda la página',
-      en: 'Switch the era and color world of the entire site',
+      es: 'Elige una era para cambiar la paleta de toda la página',
+      en: 'Pick an era to shift the palette across the entire site',
     },
-    location: { es: 'Palma de Mallorca, 1993', en: 'Palma de Mallorca, 1993' },
+    location: { es: 'Palma de Mallorca,\u00A01993', en: 'Palma de Mallorca,\u00A01993' },
   },
   postcards: {
     heading: {
@@ -180,8 +180,8 @@ export const UI_COPY = {
       en: 'Official discography vault',
     },
     intro: {
-      es: 'Catorce referencias esenciales entre 2014 y 2026 con sus portadas oficiales y previews reales de 30 segundos. Cada disco transforma el color de toda la experiencia.',
-      en: 'Fourteen essential releases from 2014 to 2026 featuring official cover art and real 30-second previews. Each album transforms the entire color world.',
+      es: 'Catorce referencias esenciales entre 2014 y 2026 con portadas oficiales y previews de 30 segundos que transforman el color de toda la web.',
+      en: 'Fourteen essential releases from 2014 to 2026 featuring official cover art and 30-second previews that shift the site palette.',
     },
     listenPreview: { es: 'Escuchar preview oficial', en: 'Play official preview' },
     listenMood: { es: 'Activar atmósfera del disco', en: 'Play album atmosphere' },
@@ -223,8 +223,8 @@ export const UI_COPY = {
     channels: { es: 'Escucha y canales oficiales', en: 'Official streaming and channels' },
     navigate: { es: 'Capítulos', en: 'Chapters' },
     credits: {
-      es: 'Construido con React, TypeScript, Tailwind CSS, Framer Motion, GSAP, Lenis y catálogo oficial de Apple Music.',
-      en: 'Built with React, TypeScript, Tailwind CSS, Framer Motion, GSAP, Lenis, and official Apple Music catalog media.',
+      es: 'Archivo editorial y sonoro no oficial en homenaje a la trayectoria de Daniel Heredia Vidal (Palma de Mallorca, 1993–2026).',
+      en: 'Editorial and sonic tribute archive celebrating the career of Daniel Heredia Vidal (Palma de Mallorca, 1993–2026).',
     },
   },
 };
@@ -404,10 +404,10 @@ export const DISCOGRAPHY: AlbumItem[] = [
     theme: {
       bg: '#08192E',
       surface: '#0F2744',
-      accent: '#F05340',
+      accent: '#F56552',
       secondary: '#42C274',
-      inkOnAccent: '#FFF8F5',
-      glow: 'rgba(240, 83, 64, 0.30)',
+      inkOnAccent: '#140A09',
+      glow: 'rgba(245, 101, 82, 0.28)',
       paletteName: { es: 'Cobalto Caribeño y Coral', en: 'Caribbean Cobalt & Coral' },
     },
     mood: 'afro',
@@ -776,8 +776,15 @@ export const DISCOGRAPHY: AlbumItem[] = [
   },
 ];
 
-// Featured quick-switch eras for the Hero & Floating Dock
+// Curated 4 signature eras for clean single-row Hero switcher (<=4 working-memory ceiling)
 export const HERO_ERA_IDS = [
+  'a-new-star-1993',
+  'fill-de-la-mar',
+  'afrolova-25',
+  'love-love-flakk',
+] as const;
+
+export const DOCK_CYCLE_ERA_IDS = [
   'a-new-star-1993',
   'fill-de-la-mar',
   'love-love-flakk',
@@ -799,7 +806,7 @@ export const CAREER_ERAS: CareerEra[] = [
       en: 'From Son Gotleu beatmaker to independent benchmark',
     },
     story: {
-      es: 'Arrancó como productor (Rels Beats) antes de lanzar «Change or Die» (2014). Al unirse al dúo mallorquín Itchy & Buco Sounds dio forma a «Player Hater» (2015), «Boys Don\'t Cry» (2016), «Inéditos» (2017) y «Flakk Daniel\'s LP» (2018), construyendo una legión fiel desde YouTube en España y Latinoamérica sin respaldo de multinacionales.',
+      es: 'Arrancó como productor (Rels Beats) antes de lanzar «Change or Die» (2014). Al unirse al dúo mallorquín Itchy & Buco Sounds dio forma a «Player Hater» (2015), «Boys Don\'t Cry» (2016), «Inéditos» (2017) y «Flakk Daniel\'s LP» (2018), construyendo una legión fiel desde YouTube en España y Latinoamérica de forma independiente.',
       en: 'Starting behind the boards as Rels Beats before releasing "Change or Die" (2014), he teamed up with Mallorcan duo Itchy & Buco Sounds for "Player Hater" (2015), "Boys Don\'t Cry" (2016), "Inéditos" (2017), and "Flakk Daniel\'s LP" (2018), building a transatlantic following on YouTube entirely independently.',
     },
     milestone: {
@@ -900,7 +907,7 @@ export const ESSENTIAL_TRACKS: EssentialTrack[] = [
     mood: 'romantic',
     accentColor: '#E09250',
     note: {
-      es: 'Fenómeno hispanoamericano (~766M de streams) con videoclip protagonizado por Lali Espósito.',
+      es: 'Fenómeno hispanoamericano (~766M de streams) cuyo videoclip contó con Lali Espósito como protagonista.',
       en: 'Transatlantic phenomenon (~766M streams) featuring Lali Espósito in its video.',
     },
   },
@@ -957,7 +964,7 @@ export const ESSENTIAL_TRACKS: EssentialTrack[] = [
     mood: 'romantic',
     accentColor: '#EDEAE2',
     note: {
-      es: 'Sonido R&B sedoso de su álbum de mayo de 2026 que llevó su propuesta a una nueva órbita internacional.',
+      es: 'Sonido R&B sedoso de su álbum de mayo de 2026 que llevó su propuesta a una nueva órbita global.',
       en: 'Velvety R&B from his May 2026 album elevating his sound to a new global orbit.',
     },
   },
@@ -1004,8 +1011,8 @@ export const COLLABORATORS: CollaboratorItem[] = [
     category: 'Voces',
     featuredTracks: ['No Se Perdona (2020)'],
     note: {
-      es: 'Clásico moderno que contrastó la sobriedad aterciopelada de Flakk con la fuerza teatral de Nathy.',
-      en: 'A modern classic contrasting Flakk\'s velvet restraint with Nathy\'s theatrical fire.',
+      es: 'Clásico moderno que contrastó la sobriedad aterciopelada de Flakk con la fuerza teatral de Nathy Peluso.',
+      en: 'A modern classic contrasting Flakk\'s velvet restraint with Nathy Peluso\'s theatrical fire.',
     },
   },
   {
@@ -1114,8 +1121,8 @@ export const TOUR_MILESTONES: TourMilestone[] = [
     dateLabel: { es: '8 de marzo de 2025', en: 'March 8, 2025' },
     tourName: 'A New Star World Tour',
     highlight: {
-      es: 'Lleno absoluto en Barcelona dentro del arranque español de la gira.',
-      en: 'Sold-out night in Barcelona during the Spanish kickoff leg of the tour.',
+      es: 'Lleno absoluto en el Palau Sant Jordi dentro del arranque español del «A New Star World Tour».',
+      en: 'Sold-out night at Palau Sant Jordi during the Spanish kickoff leg of the tour.',
     },
   },
   {

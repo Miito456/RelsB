@@ -16,6 +16,44 @@ import {
 
 type RegionFilter = 'all' | TourMilestone['region'];
 
+function localizeCountry(country: string, lang: Lang): string {
+  if (lang === 'es') return country;
+  switch (country) {
+    case 'España':
+      return 'Spain';
+    case 'México':
+      return 'Mexico';
+    case 'Internacional':
+      return 'International';
+    case 'Argentina, Chile y Colombia':
+      return 'Argentina, Chile & Colombia';
+    default:
+      return country;
+  }
+}
+
+function localizeCity(city: string, lang: Lang): string {
+  if (lang === 'es') return city;
+  switch (city) {
+    case 'Ciudad de México':
+      return 'Mexico City';
+    case 'Sudamérica':
+      return 'South America';
+    case 'América y Europa':
+      return 'Americas & Europe';
+    default:
+      return city;
+  }
+}
+
+function localizeTourName(tourName: string, lang: Lang): string {
+  if (lang === 'es') return tourName;
+  return tourName
+    .replace(/\bClausura\b/g, 'Finale')
+    .replace(/\bInicio\b/g, 'Kickoff')
+    .replace(/\bHito histórico\b/g, 'Historic Milestone');
+}
+
 export function TourSection({ lang }: { lang: Lang }) {
   const prefersReducedMotion = useReducedMotion();
   const bannerRef = useRef<HTMLDivElement | null>(null);
@@ -64,7 +102,7 @@ export function TourSection({ lang }: { lang: Lang }) {
           ref={bannerRef}
           className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] flex items-end bg-[var(--era-bg)] era-morph"
           style={{
-            boxShadow: '0 28px 72px var(--era-glow), var(--shadow-stage)',
+            boxShadow: 'var(--shadow-stage)',
           }}
         >
           <motion.div
@@ -78,25 +116,19 @@ export function TourSection({ lang }: { lang: Lang }) {
                   ? 'Rels B en directo frente a un estadio lleno'
                   : 'Rels B performing live in front of a sold-out stadium'
               }
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </motion.div>
 
-          {/* Dark era-harmonized gradient scrim */}
+          {/* Dark era-harmonized vertical legibility scrim */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
                 'linear-gradient(to top, var(--era-bg) 0%, color-mix(in srgb, var(--era-bg) 82%, transparent) 38%, color-mix(in srgb, var(--era-surface) 32%, transparent) 72%, color-mix(in srgb, var(--era-bg) 28%, transparent) 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(ellipse at 18% 92%, color-mix(in srgb, var(--era-accent) 26%, transparent), transparent 58%), radial-gradient(ellipse at 86% 18%, color-mix(in srgb, var(--era-secondary) 16%, transparent), transparent 52%)',
             }}
           />
 
@@ -190,7 +222,7 @@ export function TourSection({ lang }: { lang: Lang }) {
                     <span>{milestone.dateLabel[lang]}</span>
                   </div>
                   <p className="mt-1.5 text-sm text-[var(--ink-muted)] pl-6 leading-snug">
-                    {milestone.tourName}
+                    {localizeTourName(milestone.tourName, lang)}
                   </p>
                 </div>
 
@@ -205,7 +237,8 @@ export function TourSection({ lang }: { lang: Lang }) {
                       aria-hidden="true"
                     />
                     <span>
-                      {milestone.city}, {milestone.country}
+                      {localizeCity(milestone.city, lang)},{' '}
+                      {localizeCountry(milestone.country, lang)}
                     </span>
                   </div>
                 </div>

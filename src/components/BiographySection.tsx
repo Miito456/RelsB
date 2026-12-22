@@ -64,6 +64,61 @@ const ORIGIN_FACTS: OriginFact[] = [
   },
 ];
 
+const QUOTE_TAB_LABELS: Record<string, { es: string; en: string }> = {
+  'quote-mama': { es: 'Foro Sol', en: 'Foro Sol' },
+  'quote-dreams': { es: 'El País', en: 'El País' },
+  'quote-freedom': { es: 'Forbes', en: 'Forbes' },
+};
+
+const PILLAR_ARCHIVE_NOTES: Record<
+  string,
+  {
+    textures: { es: string; en: string };
+    albums: { es: string; en: string };
+  }
+> = {
+  rnb: {
+    textures: {
+      es: 'R&B sedoso, cadencia íntima y arreglos de neo-soul',
+      en: 'Silky R&B, intimate cadence, and neo-soul arrangements',
+    },
+    albums: {
+      es: 'love love FLAKK (2026), nostalgia EP (2024) y SMILE BIX :) (2022)',
+      en: 'love love FLAKK (2026), nostalgia EP (2024), and SMILE BIX :) (2022)',
+    },
+  },
+  afro: {
+    textures: {
+      es: 'Percusión orgánica, afropop solar, reggae y groove caribeño',
+      en: 'Organic percussion, sunlit afropop, reggae, and Caribbean groove',
+    },
+    albums: {
+      es: "AfroLOVA' 23 (2023) y afroLOVA 25' (2025)",
+      en: "AfroLOVA' 23 (2023) and afroLOVA 25' (2025)",
+    },
+  },
+  boombap: {
+    textures: {
+      es: 'Cajas secas, samples cálidos y boom bap noventero',
+      en: 'Crisp drums, warm samples, and 90s boom bap',
+    },
+    albums: {
+      es: "Change or Die (2014), Player Hater (2015) y Boys Don't Cry (2016)",
+      en: "Change or Die (2014), Player Hater (2015), and Boys Don't Cry (2016)",
+    },
+  },
+  bossa: {
+    textures: {
+      es: 'Guitarras acústicas, bossa nova mediterránea y lo-fi marino',
+      en: 'Acoustic guitars, Mediterranean bossa nova, and coastal lo-fi',
+    },
+    albums: {
+      es: 'LA ISLA LP (2020) y fill de la mar (2026)',
+      en: 'LA ISLA LP (2020) and fill de la mar (2026)',
+    },
+  },
+};
+
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function BiographySection({
@@ -99,6 +154,7 @@ export function BiographySection({
   const activePillar =
     SONIC_PILLARS.find((pillar) => pillar.id === selectedPillarId) ??
     SONIC_PILLARS[0];
+  const pillarArchiveNote = PILLAR_ARCHIVE_NOTES[activePillar.id];
 
   const isPillarMoodPlaying =
     isSoundPlaying && activeMood === activePillar.mood;
@@ -173,7 +229,7 @@ export function BiographySection({
                     className="w-4 h-4 shrink-0"
                     style={{
                       color:
-                        'color-mix(in srgb, var(--era-accent) 62%, var(--ink-dark))',
+                        'color-mix(in srgb, var(--era-accent) 26%, var(--ink-dark))',
                     }}
                     aria-hidden="true"
                   />
@@ -187,7 +243,7 @@ export function BiographySection({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <div
                     role="tablist"
                     aria-label={
@@ -195,10 +251,12 @@ export function BiographySection({
                         ? 'Seleccionar cita verificada'
                         : 'Select verified quote'
                     }
-                    className="flex items-center gap-1.5 mr-1"
+                    className="flex flex-wrap items-center gap-1.5 mr-1"
                   >
                     {ARTIST_QUOTES.map((quote, idx) => {
                       const isCurrent = idx === quoteIndex;
+                      const tabLabel =
+                        QUOTE_TAB_LABELS[quote.id]?.[lang] ?? quote.source[lang];
                       return (
                         <button
                           key={quote.id}
@@ -207,11 +265,11 @@ export function BiographySection({
                           aria-selected={isCurrent}
                           aria-label={
                             lang === 'es'
-                              ? `Cita ${idx + 1} de ${ARTIST_QUOTES.length}`
-                              : `Quote ${idx + 1} of ${ARTIST_QUOTES.length}`
+                              ? `Cita de ${tabLabel}`
+                              : `Quote from ${tabLabel}`
                           }
                           onClick={() => setQuoteIndex(idx)}
-                          className="px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums border cursor-pointer transition-colors"
+                          className="min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                           style={{
                             backgroundColor: isCurrent
                               ? 'var(--ink-dark)'
@@ -224,7 +282,7 @@ export function BiographySection({
                               : 'var(--ink-dark-secondary)',
                           }}
                         >
-                          0{idx + 1}
+                          {tabLabel}
                         </button>
                       );
                     })}
@@ -236,7 +294,7 @@ export function BiographySection({
                     aria-label={
                       lang === 'es' ? 'Cita anterior' : 'Previous quote'
                     }
-                    className="w-9 h-9 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift"
+                    className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                     style={{
                       borderColor: 'var(--border-dark-subtle)',
                       color: 'var(--ink-dark)',
@@ -250,7 +308,7 @@ export function BiographySection({
                     type="button"
                     onClick={handleNextQuote}
                     aria-label={lang === 'es' ? 'Siguiente cita' : 'Next quote'}
-                    className="w-9 h-9 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift"
+                    className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                     style={{
                       borderColor: 'var(--border-dark-subtle)',
                       color: 'var(--ink-dark)',
@@ -318,6 +376,8 @@ export function BiographySection({
                           ? 'Retrato oficial de Rels B bajo el sol de Mallorca para fill de la mar'
                           : 'Official sunlit Mallorca portrait of Rels B for fill de la mar'
                       }
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center scale-110"
                     />
                   </motion.div>
@@ -357,6 +417,8 @@ export function BiographySection({
                             ? 'Hoja de contactos oficial de nostalgia EP con momentos de estudio y directo de Rels B'
                             : 'Official nostalgia EP contact sheet showing Rels B studio and live moments'
                         }
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-center"
                       />
                     </div>
@@ -379,7 +441,7 @@ export function BiographySection({
               </div>
 
               <figcaption
-                className="flex items-center justify-between gap-4 text-sm px-1"
+                className="flex items-center justify-between gap-4 text-sm"
                 style={{ color: 'var(--ink-dark-muted)' }}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -461,29 +523,29 @@ export function BiographySection({
               type="button"
               onClick={() => onSelectMood(activePillar.mood)}
               aria-pressed={isPillarMoodPlaying}
-              className="inline-flex items-center justify-center gap-2.5 self-start lg:self-auto rounded-full px-5 py-3 text-sm font-semibold border cursor-pointer interactive-lift era-morph shrink-0"
+              className="inline-flex items-center justify-center gap-2.5 self-start lg:self-auto rounded-full min-h-[44px] px-5 py-2.5 text-sm font-semibold border-2 cursor-pointer interactive-lift era-morph shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
               style={{
-                backgroundColor: isPillarMoodPlaying
-                  ? 'var(--era-accent)'
-                  : 'var(--ink-dark)',
+                backgroundColor: 'var(--ink-dark)',
                 borderColor: isPillarMoodPlaying
                   ? 'var(--era-accent)'
                   : 'var(--ink-dark)',
-                color: isPillarMoodPlaying
-                  ? 'var(--era-ink-on-accent)'
-                  : 'var(--ink-primary)',
+                color: 'var(--ink-primary)',
               }}
             >
               {isPillarMoodPlaying ? (
-                <Volume2 className="w-4 h-4 shrink-0" />
+                <Volume2
+                  className="w-4 h-4 shrink-0"
+                  style={{ color: 'var(--era-accent)' }}
+                  aria-hidden="true"
+                />
               ) : (
-                <Play className="w-4 h-4 shrink-0" />
+                <Play className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
               <span>
                 {isPillarMoodPlaying
                   ? lang === 'es'
-                    ? 'Atmósfera activa'
-                    : 'Mood playing'
+                    ? 'Detener atmósfera'
+                    : 'Stop mood'
                   : lang === 'es'
                     ? 'Escuchar esta vibra'
                     : 'Play this mood'}
@@ -498,7 +560,7 @@ export function BiographySection({
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-8 pb-7 border-b"
             style={{ borderColor: 'var(--border-dark-subtle)' }}
           >
-            {SONIC_PILLARS.map((pillar, index) => {
+            {SONIC_PILLARS.map((pillar) => {
               const isSelected = pillar.id === activePillar.id;
               const isThisPlaying = isSoundPlaying && activeMood === pillar.mood;
 
@@ -509,7 +571,7 @@ export function BiographySection({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedPillarId(pillar.id)}
-                  className="text-left px-4 py-3.5 rounded-[var(--radius-md)] border cursor-pointer transition-colors flex flex-col justify-between gap-2 min-w-0"
+                  className="min-h-[52px] text-left px-4 py-3.5 rounded-[var(--radius-md)] border cursor-pointer transition-colors flex items-center justify-between gap-3 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                   style={{
                     backgroundColor: isSelected
                       ? 'var(--ink-dark)'
@@ -522,32 +584,20 @@ export function BiographySection({
                       : 'var(--ink-dark)',
                   }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="text-xs font-semibold tabular-nums"
-                      style={{
-                        color: isSelected
-                          ? 'var(--era-accent)'
-                          : 'var(--ink-dark-muted)',
-                      }}
-                    >
-                      0{index + 1}
-                    </span>
-                    {isThisPlaying && (
-                      <Volume2
-                        className="w-3.5 h-3.5 shrink-0"
-                        style={{
-                          color: isSelected
-                            ? 'var(--era-accent)'
-                            : 'color-mix(in srgb, var(--era-accent) 68%, var(--ink-dark))',
-                        }}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
                   <span className="font-display font-bold text-sm sm:text-[0.95rem] leading-snug">
                     {pillar.name[lang]}
                   </span>
+                  {isThisPlaying && (
+                    <Volume2
+                      className="w-4 h-4 shrink-0"
+                      style={{
+                        color: isSelected
+                          ? 'var(--era-accent)'
+                          : 'color-mix(in srgb, var(--era-accent) 26%, var(--ink-dark))',
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -565,7 +615,7 @@ export function BiographySection({
                 transition={{ duration: 0.35, ease: EASE_EXPO }}
                 className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 items-start"
               >
-                {/* Pillar Description + ScaleX Intensity Bar */}
+                {/* Pillar Description + Sonic Textures & Key Albums */}
                 <div className="min-w-0 flex flex-col gap-5">
                   <h4
                     className="font-serif-editorial text-3xl sm:text-4xl leading-[1.15] m-0"
@@ -581,47 +631,42 @@ export function BiographySection({
                     {activePillar.description[lang]}
                   </p>
 
-                  <div className="pt-2 max-w-md flex flex-col gap-2.5">
-                    <div className="flex items-baseline justify-between gap-4 text-sm">
-                      <span
-                        className="font-medium"
-                        style={{ color: 'var(--ink-dark-secondary)' }}
-                      >
-                        {lang === 'es'
-                          ? 'Peso en su identidad sonora'
-                          : 'Weight in his sonic identity'}
-                      </span>
-                      <span
-                        className="font-display font-bold tabular-nums"
-                        style={{ color: 'var(--ink-dark)' }}
-                      >
-                        {activePillar.intensity}%
-                      </span>
-                    </div>
-
-                    <div
-                      className="h-2 w-full rounded-full overflow-hidden"
-                      style={{ backgroundColor: 'var(--border-dark-subtle)' }}
-                      aria-hidden="true"
+                  {pillarArchiveNote && (
+                    <dl
+                      className="m-0 pt-4 border-t grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl"
+                      style={{ borderColor: 'var(--border-dark-subtle)' }}
                     >
-                      <motion.div
-                        key={`scale-${activePillar.id}`}
-                        initial={{
-                          scaleX: shouldReduceMotion
-                            ? activePillar.intensity / 100
-                            : 0,
-                        }}
-                        animate={{ scaleX: activePillar.intensity / 100 }}
-                        transition={{ duration: 0.65, ease: EASE_EXPO }}
-                        className="h-full w-full origin-left rounded-full will-change-transform era-morph"
-                        style={{
-                          backgroundColor: isPillarMoodPlaying
-                            ? 'color-mix(in srgb, var(--era-accent) 72%, var(--ink-dark))'
-                            : 'var(--ink-dark)',
-                        }}
-                      />
-                    </div>
-                  </div>
+                      <div className="flex flex-col gap-1">
+                        <dt
+                          className="text-xs font-medium"
+                          style={{ color: 'var(--ink-dark-muted)' }}
+                        >
+                          {lang === 'es' ? 'Texturas sonoras' : 'Sonic textures'}
+                        </dt>
+                        <dd
+                          className="m-0 text-sm font-medium leading-snug"
+                          style={{ color: 'var(--ink-dark)' }}
+                        >
+                          {pillarArchiveNote.textures[lang]}
+                        </dd>
+                      </div>
+
+                      <div className="flex flex-col gap-1">
+                        <dt
+                          className="text-xs font-medium"
+                          style={{ color: 'var(--ink-dark-muted)' }}
+                        >
+                          {lang === 'es' ? 'Discos clave' : 'Key albums'}
+                        </dt>
+                        <dd
+                          className="m-0 text-sm font-medium leading-snug"
+                          style={{ color: 'var(--ink-dark)' }}
+                        >
+                          {pillarArchiveNote.albums[lang]}
+                        </dd>
+                      </div>
+                    </dl>
+                  )}
                 </div>
 
                 {/* Signature Tracks Ledger */}
@@ -631,7 +676,7 @@ export function BiographySection({
                       className="w-4 h-4 shrink-0"
                       style={{
                         color:
-                          'color-mix(in srgb, var(--era-accent) 62%, var(--ink-dark))',
+                          'color-mix(in srgb, var(--era-accent) 26%, var(--ink-dark))',
                       }}
                       aria-hidden="true"
                     />
@@ -649,7 +694,7 @@ export function BiographySection({
                     className="list-none p-0 m-0 border-t"
                     style={{ borderColor: 'var(--border-dark-subtle)' }}
                   >
-                    {activePillar.signatureTracks.map((track, trackIdx) => (
+                    {activePillar.signatureTracks.map((track) => (
                       <li
                         key={track}
                         className="py-3 border-b flex items-center justify-between gap-4"
@@ -660,12 +705,6 @@ export function BiographySection({
                           style={{ color: 'var(--ink-dark)' }}
                         >
                           {track}
-                        </span>
-                        <span
-                          className="text-xs font-semibold tabular-nums shrink-0"
-                          style={{ color: 'var(--ink-dark-muted)' }}
-                        >
-                          0{trackIdx + 1}
                         </span>
                       </li>
                     ))}

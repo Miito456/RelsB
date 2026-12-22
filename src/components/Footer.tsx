@@ -6,7 +6,6 @@ interface FooterProps {
 }
 
 const CHAPTERS = [
-  { id: 'postales', key: 'postcards' as const },
   { id: 'origenes', key: 'origins' as const },
   { id: 'trayectoria', key: 'timeline' as const },
   { id: 'discografia', key: 'discography' as const },
@@ -22,7 +21,7 @@ export function Footer({ lang }: FooterProps) {
 
   return (
     <footer
-      className="border-t pt-20 pb-24 sm:pb-14 era-morph"
+      className="border-t pt-20 pb-28 era-morph"
       style={{
         backgroundColor: 'var(--era-bg)',
         borderColor: 'var(--border-subtle)',
@@ -33,7 +32,7 @@ export function Footer({ lang }: FooterProps) {
         <div className="pb-14 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
           <p
             className="font-display font-extrabold leading-[0.86] tracking-[-0.04em] text-[var(--ink-primary)] select-none"
-            style={{ fontSize: 'clamp(3.8rem, 15vw, 12.5rem)' }}
+            style={{ fontSize: 'clamp(3.6rem, 13vw, 10.5rem)' }}
           >
             RELS B
           </p>
@@ -48,13 +47,13 @@ export function Footer({ lang }: FooterProps) {
             <h3 className="font-display text-base font-bold text-[var(--ink-primary)] mb-5">
               {UI_COPY.footer.navigate[lang]}
             </h3>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2">
               {CHAPTERS.map((ch) => (
                 <li key={ch.id}>
                   <button
                     type="button"
                     onClick={() => scrollTo(ch.id)}
-                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--era-accent)] transition-colors duration-200 cursor-pointer"
+                    className="min-h-[40px] text-sm text-[var(--ink-secondary)] hover:text-[var(--era-accent)] transition-colors duration-200 cursor-pointer"
                   >
                     {UI_COPY.nav[ch.key][lang]}
                   </button>

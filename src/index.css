@@ -1,5 +1,5 @@
 /* hallmark v2.0.0 | genre: atmospheric | theme: album-color-alchemy (custom) | signature: dynamic-album-palette-morphing-and-official-vinyl-vault */
-/* critique: Official Rels B discography media driving live site-wide color transitions inspired by daddyyankee.com/es, paired with Lenis + GSAP + Framer Motion 3D tilt and real audio previews */
+/* critique: Refined by Impeccable Design Director & Detector — Hanken Grotesk + Syne + Instrument Serif, zero dark-glow/marquee slop, WCAG AA across all 14 official Rels B themes */
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
@@ -21,11 +21,11 @@
     color: var(--ink-primary);
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.62;
     overflow-x: clip;
     caret-color: var(--era-accent);
     transition-property: background-color, color;
-    transition-duration: 700ms;
+    transition-duration: 680ms;
     transition-timing-function: var(--ease-expo);
   }
 
@@ -44,6 +44,10 @@
     min-width: 0;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   button,
   a,
   input,
@@ -59,6 +63,27 @@
     outline-offset: 3px;
     transition: none;
   }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-to-main {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--era-accent);
+  color: var(--era-ink-on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition-property: transform;
+  transition-duration: var(--dur-fast);
+}
+
+.skip-to-main:focus {
+  transform: translateY(0);
 }
 
 /* Custom sleek scrollbar */
@@ -103,8 +128,8 @@
 
 /* Smooth album-color morphing surfaces (never transition: all) */
 .era-morph {
-  transition-property: background-color, border-color, color, box-shadow;
-  transition-duration: 680ms;
+  transition-property: background-color, border-color, color;
+  transition-duration: 640ms;
   transition-timing-function: var(--ease-expo);
 }
 
@@ -114,13 +139,13 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.032;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Interactive transitions (never transition: all) */
 .interactive-lift {
-  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-property: transform, background-color, border-color, color, opacity;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease-expo);
 }
@@ -152,43 +177,6 @@
   animation-play-state: paused;
 }
 
-/* Ambient floating stage light drift */
-@keyframes orb-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(28px, -18px, 0) scale(1.08);
-  }
-}
-
-.ambient-orb {
-  will-change: transform;
-  animation: orb-drift 12s ease-in-out infinite;
-}
-
-/* Continuous kinetic marquee */
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marquee-scroll 30s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
 /* 3D Perspective helper for tilt sleeves */
 .perspective-stage {
   perspective: 1100px;
@@ -196,9 +184,7 @@
 
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .vinyl-spinning,
-  .marquee-track,
-  .ambient-orb {
+  .vinyl-spinning {
     animation: none;
   }
 

@@ -104,30 +104,7 @@ export function TimelineSection({
         color: 'var(--ink-primary)',
       }}
     >
-      {/* Dynamic Era-Color Atmospheric Radial Backdrop Wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={activeEra.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.72,
-              ease: EASE_EXPO,
-            }}
-            className="absolute inset-0"
-            style={{
-              background: `radial-gradient(ellipse 68% 54% at 18% 28%, ${activeEra.theme.glow}, transparent 68%), radial-gradient(ellipse 56% 46% at 84% 72%, color-mix(in srgb, ${activeEra.theme.secondary} 14%, transparent), transparent 70%)`,
-            }}
-          />
-        </AnimatePresence>
-      </div>
-
-      <div className="site-container relative z-10">
+      <div className="site-container">
         {/* Section Header */}
         <div className="max-w-3xl">
           <motion.h2
@@ -188,7 +165,7 @@ export function TimelineSection({
 
                 <span
                   className="text-sm font-semibold tabular-nums shrink-0"
-                  style={{ color: 'var(--ink-muted)' }}
+                  style={{ color: 'var(--ink-secondary)' }}
                 >
                   0{activeIndex + 1} / 0{CAREER_ERAS.length}
                 </span>
@@ -219,7 +196,7 @@ export function TimelineSection({
                     type="button"
                     aria-current={isSelected ? 'step' : undefined}
                     onClick={() => handleJumpToEra(idx)}
-                    className="rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tabular-nums border cursor-pointer interactive-lift era-morph"
+                    className="rounded-full min-h-[44px] px-4 py-2 inline-flex items-center justify-center text-xs sm:text-sm font-semibold tabular-nums border cursor-pointer interactive-lift era-morph"
                     style={{
                       backgroundColor: isSelected
                         ? era.theme.accent
@@ -245,7 +222,7 @@ export function TimelineSection({
                 borderRadius: 'var(--radius-lg)',
                 borderColor: `color-mix(in srgb, ${activeEra.theme.accent} 62%, transparent)`,
                 backgroundColor: 'var(--era-surface)',
-                boxShadow: `0 26px 70px ${activeEra.theme.glow}, var(--shadow-stage)`,
+                boxShadow: 'var(--shadow-stage)',
               }}
             >
               <AnimatePresence mode="wait">
@@ -268,6 +245,8 @@ export function TimelineSection({
                   <img
                     src={activeEra.image}
                     alt={`${activeEra.years} ${activeEra.title[lang]}`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                   />
                   <div
@@ -320,7 +299,7 @@ export function TimelineSection({
                 type="button"
                 aria-pressed={isActiveEraApplied}
                 onClick={() => onApplyEraAlbum(activeEra.albumId)}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold border cursor-pointer interactive-lift era-morph"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full min-h-[44px] px-5 py-2.5 text-sm font-semibold border cursor-pointer interactive-lift era-morph"
                 style={{
                   backgroundColor: isActiveEraApplied
                     ? activeEra.theme.accent
@@ -372,8 +351,8 @@ export function TimelineSection({
                 />
               </div>
               <div
-                className="flex items-center justify-between text-xs"
-                style={{ color: 'var(--ink-muted)' }}
+                className="flex items-center justify-between text-xs font-medium tabular-nums"
+                style={{ color: 'var(--ink-secondary)' }}
               >
                 <span>2014</span>
                 <span>2026</span>
@@ -407,12 +386,43 @@ export function TimelineSection({
                     borderColor: isActive
                       ? era.theme.accent
                       : 'var(--border-subtle)',
-                    boxShadow: isActive
-                      ? `0 20px 54px ${era.theme.glow}`
-                      : 'none',
                   }}
                 >
-                  {/* Chapter Years, Palette Swatches & Era Label */}
+                  {/* Mobile Inline Era Photograph Header */}
+                  <div
+                    className="lg:hidden flex items-center gap-4 mb-5 pb-5 border-b"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <img
+                      src={era.image}
+                      alt={`${era.years} ${era.title[lang]}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-16 h-16 rounded-xl object-cover shrink-0 border"
+                      style={{
+                        borderColor: isActive
+                          ? era.theme.accent
+                          : 'var(--border-subtle)',
+                        backgroundColor: 'var(--era-bg)',
+                      }}
+                    />
+                    <div className="min-w-0 flex flex-col gap-0.5">
+                      <span
+                        className="text-xs font-medium"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        {era.theme.paletteName[lang]}
+                      </span>
+                      <span
+                        className="font-serif-editorial text-lg leading-snug"
+                        style={{ color: 'var(--ink-primary)' }}
+                      >
+                        {era.title[lang]}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Chapter Years, Palette Swatches & Accessible Era Trigger */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span
@@ -420,7 +430,7 @@ export function TimelineSection({
                         style={{
                           color: isActive
                             ? era.theme.accent
-                            : 'var(--ink-muted)',
+                            : 'var(--ink-secondary)',
                         }}
                       >
                         {era.years}
@@ -454,7 +464,12 @@ export function TimelineSection({
                         setActiveIndex(index);
                       }}
                       aria-pressed={isActive}
-                      className="text-sm font-medium bg-transparent border-0 p-0 cursor-pointer transition-colors"
+                      aria-label={
+                        lang === 'es'
+                          ? `Seleccionar etapa ${era.years}: ${era.title.es}`
+                          : `Select era ${era.years}: ${era.title.en}`
+                      }
+                      className="min-h-[44px] px-3 py-2 -my-2 -mr-3 rounded-[var(--radius-sm)] text-sm font-medium bg-transparent border-0 cursor-pointer transition-colors inline-flex items-center"
                       style={{
                         color: isActive
                           ? 'var(--ink-primary)'
@@ -495,7 +510,7 @@ export function TimelineSection({
                       style={{
                         color: isActive
                           ? era.theme.accent
-                          : 'var(--ink-muted)',
+                          : 'var(--ink-secondary)',
                       }}
                       aria-hidden="true"
                     />
@@ -514,7 +529,7 @@ export function TimelineSection({
                   >
                     <div
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium"
-                      style={{ color: 'var(--ink-muted)' }}
+                      style={{ color: 'var(--ink-secondary)' }}
                     >
                       <Disc3 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>

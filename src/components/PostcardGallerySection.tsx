@@ -25,11 +25,12 @@ export function PostcardGallerySection({
   });
 
   // Counter-scrolling horizontal parallax inspired by Daddy Yankee's La Postal archive
-  const rowOneX = useTransform(scrollYProgress, [0, 1], prefersReduced ? ['0%', '0%'] : ['3%', '-9%']);
-  const rowTwoX = useTransform(scrollYProgress, [0, 1], prefersReduced ? ['0%', '0%'] : ['-9%', '3%']);
+  const rowOneX = useTransform(scrollYProgress, [0, 1], prefersReduced ? ['0%', '0%'] : ['2%', '-8%']);
+  const rowTwoX = useTransform(scrollYProgress, [0, 1], prefersReduced ? ['0%', '0%'] : ['-8%', '2%']);
 
+  // Fixed off-by-one slice so all 14 releases appear once (including 2014 Change or Die)
   const rowOne = DISCOGRAPHY.slice(0, 7);
-  const rowTwo = DISCOGRAPHY.slice(6, 13);
+  const rowTwo = DISCOGRAPHY.slice(7, 14);
 
   const renderCard = (album: AlbumItem, tiltDeg: number) => {
     const isSelected = album.id === activeAlbum.id;
@@ -39,17 +40,16 @@ export function PostcardGallerySection({
       <motion.button
         key={album.id}
         type="button"
+        aria-pressed={isPlaying}
         onClick={() => onActivateAlbum(album)}
-        whileHover={prefersReduced ? undefined : { y: -10, rotate: 0, scale: 1.035 }}
-        whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+        whileHover={prefersReduced ? undefined : { y: -8, rotate: 0, scale: 1.03 }}
+        whileTap={prefersReduced ? undefined : { scale: 0.985 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}
         style={{
           rotate: prefersReduced ? 0 : tiltDeg,
           backgroundColor: album.theme.surface,
           borderColor: isSelected ? album.theme.accent : 'var(--border-subtle)',
-          boxShadow: isSelected
-            ? `0 22px 50px ${album.theme.glow}`
-            : '0 16px 36px rgba(0, 0, 0, 0.42)',
+          boxShadow: '0 16px 36px rgba(0, 0, 0, 0.44)',
         }}
         className="group relative shrink-0 w-[220px] sm:w-[255px] text-left rounded-[var(--radius-md)] p-3 border cursor-pointer transition-colors duration-300"
       >
@@ -58,23 +58,22 @@ export function PostcardGallerySection({
             src={album.coverImage}
             alt={`${album.title} — Rels B`}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-105"
           />
 
-          <div
-            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-250"
-            style={{ backgroundColor: 'rgba(8, 8, 8, 0.45)' }}
+          {/* Always-visible compact play badge so touch & keyboard users discover audio playback */}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-full inline-flex items-center justify-center border transition-transform duration-200 group-hover:scale-105"
+            style={{
+              backgroundColor: isPlaying ? album.theme.accent : 'rgba(11, 10, 9, 0.78)',
+              borderColor: isPlaying ? album.theme.accent : 'rgba(246, 240, 230, 0.25)',
+              color: isPlaying ? album.theme.inkOnAccent : 'var(--ink-primary)',
+            }}
           >
-            <span
-              className="w-11 h-11 rounded-full inline-flex items-center justify-center"
-              style={{
-                backgroundColor: album.theme.accent,
-                color: album.theme.inkOnAccent,
-              }}
-            >
-              {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
-            </span>
-          </div>
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+          </span>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
@@ -82,7 +81,10 @@ export function PostcardGallerySection({
             <p className="font-display font-bold text-sm sm:text-base text-[var(--ink-primary)] truncate">
               {album.title}
             </p>
-            <p className="text-xs text-[var(--ink-secondary)] tabular-nums">
+            <p
+              className="text-xs tabular-nums"
+              style={{ color: 'color-mix(in srgb, var(--ink-primary) 78%, transparent)' }}
+            >
               {album.year}
             </p>
           </div>
@@ -116,7 +118,7 @@ export function PostcardGallerySection({
         <div className="max-w-2xl min-w-0">
           <h2
             className="font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--ink-primary)]"
-            style={{ fontSize: 'clamp(2rem, 4.2vw, 3.6rem)' }}
+            style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
           >
             {UI_COPY.postcards.heading[lang]}
           </h2>
@@ -143,20 +145,20 @@ export function PostcardGallerySection({
         </div>
       </div>
 
-      {/* Two counter-scrolling parallax ribbons of real official covers */}
+      {/* Two counter-scrolling parallax ribbons of all 14 official covers */}
       <div className="flex flex-col gap-6 sm:gap-8">
         <motion.div
           style={{ x: rowOneX }}
           className="flex items-center gap-5 sm:gap-6 px-4 will-change-transform"
         >
-          {rowOne.map((album, idx) => renderCard(album, idx % 2 === 0 ? -1.8 : 1.8))}
+          {rowOne.map((album, idx) => renderCard(album, idx % 2 === 0 ? -1.5 : 1.5))}
         </motion.div>
 
         <motion.div
           style={{ x: rowTwoX }}
           className="flex items-center gap-5 sm:gap-6 px-4 will-change-transform"
         >
-          {rowTwo.map((album, idx) => renderCard(album, idx % 2 === 0 ? 1.8 : -1.8))}
+          {rowTwo.map((album, idx) => renderCard(album, idx % 2 === 0 ? 1.5 : -1.5))}
         </motion.div>
       </div>
     </section>

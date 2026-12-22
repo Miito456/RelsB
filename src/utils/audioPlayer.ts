@@ -10,10 +10,13 @@ export interface ActiveTrackInfo {
   mode: 'preview' | 'ambient';
 }
 
+export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'ambient-fallback';
+
 type StateListener = (state: PlayerSnapshot) => void;
 
 export interface PlayerSnapshot {
   isPlaying: boolean;
+  status: PlayerStatus;
   progress: number; // 0..1
   track: ActiveTrackInfo | null;
 }
@@ -22,6 +25,7 @@ class OfficialAudioController {
   private audio: HTMLAudioElement | null = null;
   private track: ActiveTrackInfo | null = null;
   private isPlaying = false;
+  private status: PlayerStatus = 'idle';
   private progress = 0;
   private listeners = new Set<StateListener>();
   private synthPhase = 0;
@@ -33,6 +37,18 @@ class OfficialAudioController {
       this.audio.preload = 'none';
       this.audio.volume = 0.78;
 
+      this.audio.addEventListener('playing', () => {
+        this.status = 'playing';
+        this.emit();
+      });
+
+      this.audio.addEventListener('waiting', () => {
+        if (this.isPlaying && this.track?.mode === 'preview') {
+          this.status = 'loading';
+          this.emit();
+        }
+      });
+
       this.audio.addEventListener('timeupdate', () => {
         if (!this.audio || !this.audio.duration || Number.isNaN(this.audio.duration)) return;
         this.progress = Math.min(1, Math.max(0, this.audio.currentTime / this.audio.duration));
@@ -41,6 +57,7 @@ class OfficialAudioController {
 
       this.audio.addEventListener('ended', () => {
         this.isPlaying = false;
+        this.status = 'idle';
         this.progress = 0;
         this.emit();
       });
@@ -49,6 +66,7 @@ class OfficialAudioController {
         // Fallback smoothly to our Mediterranean Web Audio synth if stream fails
         if (this.track && this.isPlaying) {
           this.track = { ...this.track, mode: 'ambient' };
+          this.status = 'ambient-fallback';
           ambientEngine.start(this.track.mood);
           this.emit();
         }
@@ -73,6 +91,7 @@ class OfficialAudioController {
   public getSnapshot(): PlayerSnapshot {
     return {
       isPlaying: this.isPlaying,
+      status: this.status,
       progress: this.progress,
       track: this.track,
     };
@@ -85,7 +104,6 @@ class OfficialAudioController {
       return;
     }
 
-    // Stop previous sources cleanly
     ambientEngine.stop();
     if (this.audio) {
       this.audio.pause();
@@ -99,11 +117,12 @@ class OfficialAudioController {
       if (audioEl) {
         this.track = { ...track, mode: 'preview' };
         this.isPlaying = true;
+        this.status = 'loading';
         audioEl.src = track.previewUrl;
         void audioEl.play().catch(() => {
-          // Fallback to Web Audio synth on codec/network error
           if (this.track) {
             this.track = { ...this.track, mode: 'ambient' };
+            this.status = 'ambient-fallback';
             ambientEngine.start(this.track.mood);
             this.emit();
           }
@@ -113,34 +132,43 @@ class OfficialAudioController {
       }
     }
 
-    // Ambient synth mode
     this.track = { ...track, mode: 'ambient' };
     this.isPlaying = true;
+    this.status = 'playing';
     ambientEngine.start(track.mood);
     this.emit();
   }
 
   public playAmbientMood(mood: SonicMood, label: string, coverImage: string) {
+    const targetId = `mood-${mood}`;
+    // Toggle off cleanly when clicking the active mood again (fixes F5)
+    if (this.isPlaying && this.track?.id === targetId) {
+      this.stop();
+      return;
+    }
+
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;
     }
     this.track = {
-      id: `mood-${mood}`,
+      id: targetId,
       title: label,
-      subtitle: 'Web Audio · Atmósfera',
+      subtitle: 'Web Audio — Atmósfera',
       coverImage,
       mood,
       mode: 'ambient',
     };
     this.progress = 0;
     this.isPlaying = true;
+    this.status = 'playing';
     ambientEngine.start(mood);
     this.emit();
   }
 
   public stop() {
     this.isPlaying = false;
+    this.status = 'idle';
     this.progress = 0;
     ambientEngine.stop();
     if (this.audio) {
@@ -165,7 +193,6 @@ class OfficialAudioController {
       });
     }
 
-    // For CORS-protected official Apple Music AAC previews, render a musical rhythm-synced organic spectrum
     this.synthPhase += 0.095;
     const t = this.audio?.currentTime ?? this.synthPhase;
     const beatPulse = 0.5 + 0.5 * Math.sin(t * 6.4);
