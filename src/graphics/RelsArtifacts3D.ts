@@ -187,13 +187,12 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
   // Dark window bar across center with dual spinning chrome tape reels
   const windowGeo = trackGeo(new THREE.BoxGeometry(1.16, 0.34, 0.29));
   const windowMat = trackMat(
-    new THREE.MeshPhysicalMaterial({
-      color: 0x090909,
-      metalness: 0.1,
-      roughness: 0.12,
-      transmission: 0.35,
+    new THREE.MeshStandardMaterial({
+      color: 0x0b0b0b,
+      metalness: 0.35,
+      roughness: 0.14,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.82,
     })
   );
   const windowMesh = new THREE.Mesh(windowGeo, windowMat);

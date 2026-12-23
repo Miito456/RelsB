@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,8 +20,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
-
-const SilencioStage3D = lazy(() => import('./components/SilencioStage3D'));
+import SilencioStage3D from './components/SilencioStage3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -198,9 +197,7 @@ export default function App() {
 
       <div aria-hidden="true" className="film-grain" />
 
-      <Suspense fallback={null}>
-        <SilencioStage3D activeAlbumCover={activeAlbum.coverImage} />
-      </Suspense>
+      <SilencioStage3D activeAlbumCover={activeAlbum.coverImage} />
 
       <Navbar
         lang={lang}
