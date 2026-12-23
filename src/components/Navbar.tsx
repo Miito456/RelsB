@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Volume2, Menu, X } from 'lucide-react';
 import { UI_COPY, type Lang } from '../data/artistData';
+import { RollingText } from './EditorialMotion';
 
 interface NavbarProps {
   lang: Lang;
@@ -100,10 +101,10 @@ export function Navbar({
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-extrabold tracking-[-0.03em] interactive-lift shrink-0"
+            className="group font-display text-lg font-extrabold tracking-[-0.03em] shrink-0"
             style={{ color: fgPrimary }}
           >
-            RELS B
+            <RollingText text="RELS B" hoverItalic={false} />
           </a>
 
           {activeSection === 'discografia' && (
@@ -133,7 +134,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className="relative py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
+                className="group relative py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
                 style={{
                   color: isActive
                     ? isLightSection
@@ -142,7 +143,7 @@ export function Navbar({
                     : fgSecondary,
                 }}
               >
-                {UI_COPY.nav[item.key][lang]}
+                <RollingText text={UI_COPY.nav[item.key][lang]} hoverItalic />
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"

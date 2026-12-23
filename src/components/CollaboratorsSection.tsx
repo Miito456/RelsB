@@ -1,10 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from 'framer-motion';
 import { ArrowUpRight, Music2, Pause, Play } from 'lucide-react';
 import {
@@ -15,6 +13,11 @@ import {
   type EssentialTrack,
   type Lang,
 } from '../data/artistData';
+import {
+  MaskedKineticHeading,
+  RollingText,
+  ScrollAppearText,
+} from './EditorialMotion';
 
 export interface CollaboratorsSectionProps {
   lang: Lang;
@@ -35,19 +38,6 @@ export function CollaboratorsSection({
 }: CollaboratorsSectionProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const headerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress: headerProgress } = useScroll({
-    target: headerRef,
-    offset: ['start end', 'end start'],
-  });
-
-  // Subtle scroll-linked kinetic header slide
-  const headingX = useTransform(
-    headerProgress,
-    [0.05, 0.85],
-    prefersReducedMotion ? [0, 0] : [-24, 20]
-  );
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = useMemo(
     () => [
@@ -91,24 +81,22 @@ export function CollaboratorsSection({
     >
       <div className="site-container relative z-10">
         {/* Header + Understated Underline Category Tabs */}
-        <div
-          ref={headerRef}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10"
-        >
-          <div className="max-w-2xl min-w-0 overflow-hidden py-1">
-            <motion.h2
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10">
+          <div className="max-w-2xl min-w-0 py-1">
+            <MaskedKineticHeading
+              as="h2"
+              text={UI_COPY.collaborators.heading[lang]}
+              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--page-ink)] min-w-0 break-words"
               style={{
-                x: headingX,
                 fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
                 overflowWrap: 'break-word',
               }}
-              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--page-ink)] min-w-0 break-words will-change-transform"
-            >
-              {UI_COPY.collaborators.heading[lang]}
-            </motion.h2>
-            <p className="mt-4 text-base sm:text-lg text-[var(--page-ink-secondary)] leading-relaxed">
-              {UI_COPY.collaborators.intro[lang]}
-            </p>
+            />
+            <ScrollAppearText shiftY={18}>
+              <p className="mt-4 text-base sm:text-lg text-[var(--page-ink-secondary)] leading-relaxed">
+                {UI_COPY.collaborators.intro[lang]}
+              </p>
+            </ScrollAppearText>
           </div>
 
           <div
@@ -173,38 +161,34 @@ export function CollaboratorsSection({
                   delay: prefersReducedMotion ? 0 : Math.min(idx * 0.045, 0.27),
                   ease: EASE_EXPO,
                 }}
-                className="group grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 border-b border-[var(--page-border)]"
+                className="group row-invert-sweep grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 border-b border-[var(--page-border)] transition-colors duration-300"
               >
-                {/* Name with subtle rightward hover glide */}
-                <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="tabular-nums text-xs font-medium text-[var(--page-ink-muted)] shrink-0">
+                {/* Name with NOTHIN' vertical rolling slot hover & full-row inversion */}
+                <div className="flex items-center gap-4 min-w-0">
+                  <span className="tabular-nums text-xs font-medium text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300 shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h3
-                    className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] min-w-0 break-words ${
-                      prefersReducedMotion
-                        ? ''
-                        : 'transition-transform duration-300 ease-out group-hover:translate-x-2'
-                    }`}
+                    className="m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-colors duration-300 min-w-0 break-words"
                     style={{ overflowWrap: 'break-word' }}
                   >
-                    {collab.name}
+                    <RollingText text={collab.name} hoverItalic />
                   </h3>
                 </div>
 
                 {/* Role in editorial italic serif + quiet category label */}
                 <div className="min-w-0">
-                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] leading-snug">
+                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-snug">
                     {collab.role[lang]}
                   </p>
-                  <p className="m-0 mt-1 text-xs text-[var(--page-ink-muted)]">
+                  <p className="m-0 mt-1 text-xs text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300">
                     {localizeCategory(collab.category)}
                   </p>
                 </div>
 
                 {/* Editorial Note + Featured Tracks cleanly aligned on right */}
                 <div className="min-w-0 flex flex-col gap-3.5">
-                  <p className="m-0 text-sm sm:text-[15px] text-[var(--page-ink-secondary)] leading-relaxed">
+                  <p className="m-0 text-sm sm:text-[15px] text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-relaxed">
                     {collab.note[lang]}
                   </p>
 
@@ -212,10 +196,10 @@ export function CollaboratorsSection({
                     {collab.featuredTracks.map((track) => (
                       <li
                         key={track}
-                        className="inline-flex items-center gap-1.5 text-sm text-[var(--page-ink)] leading-snug"
+                        className="inline-flex items-center gap-1.5 text-sm text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-colors duration-300 leading-snug"
                       >
                         <Music2
-                          className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink-muted)]"
+                          className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/70 transition-colors duration-300"
                           aria-hidden="true"
                         />
                         <span>{track}</span>
@@ -288,7 +272,11 @@ export function CollaboratorsSection({
                       alt={`${track.title} — Rels B`}
                       loading="lazy"
                       decoding="async"
-                      className="w-12 h-12 rounded-[4px] object-cover shrink-0 border border-[var(--page-border)]"
+                      className={`w-12 h-12 rounded-[4px] object-cover shrink-0 border border-[var(--page-border)] ${
+                        prefersReducedMotion
+                          ? ''
+                          : 'transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:-rotate-2'
+                      }`}
                     />
 
                     <button
@@ -328,7 +316,7 @@ export function CollaboratorsSection({
                         {indexLabel}
                       </span>
                       <p className="m-0 font-display text-lg sm:text-xl font-bold text-[var(--page-ink)] leading-snug truncate">
-                        {track.title}
+                        <RollingText text={track.title} hoverItalic />
                       </p>
                     </div>
                     {track.featuring && (
@@ -368,9 +356,12 @@ export function CollaboratorsSection({
                         ? `Escuchar ${track.title} en Spotify`
                         : `Listen to ${track.title} on Spotify`
                     }
-                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--page-border)] group-hover:border-[var(--border-strong)] text-[var(--page-ink-secondary)] hover:text-[var(--page-ink)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)]"
+                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--page-border)] group-hover:border-[var(--border-strong)] group-hover:bg-[var(--page-ink)] text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)]"
                   >
-                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="arrow-shoot w-4 h-4">
+                      <ArrowUpRight className="arrow-shoot-a w-4 h-4 shrink-0" aria-hidden="true" />
+                      <ArrowUpRight className="arrow-shoot-b w-4 h-4 shrink-0" aria-hidden="true" />
+                    </span>
                   </a>
 
                   {/* Live scaleX(playProgress) underline bar */}

@@ -184,6 +184,97 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* NOTHIN'-inspired vertical split-slot rolling hover text */
+.roll-slot {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: baseline;
+  line-height: 1.15;
+}
+
+.roll-slot-primary,
+.roll-slot-clone {
+  grid-area: 1 / 1;
+  transition-property: transform, opacity;
+  transition-duration: 420ms;
+  transition-timing-function: var(--ease-expo);
+  will-change: transform;
+}
+
+.roll-slot-clone {
+  transform: translate3d(0, 115%, 0);
+}
+
+.group:hover .roll-slot-primary,
+.group:focus-visible .roll-slot-primary,
+button:hover > .roll-slot .roll-slot-primary,
+a:hover > .roll-slot .roll-slot-primary {
+  transform: translate3d(0, -115%, 0);
+}
+
+.group:hover .roll-slot-clone,
+.group:focus-visible .roll-slot-clone,
+button:hover > .roll-slot .roll-slot-clone,
+a:hover > .roll-slot .roll-slot-clone {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Diagonal shoot-through arrow micro-interaction */
+.arrow-shoot {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  place-items: center;
+}
+
+.arrow-shoot-a,
+.arrow-shoot-b {
+  grid-area: 1 / 1;
+  transition-property: transform;
+  transition-duration: 380ms;
+  transition-timing-function: var(--ease-expo);
+}
+
+.arrow-shoot-b {
+  transform: translate3d(-120%, 120%, 0);
+}
+
+.group:hover .arrow-shoot-a,
+.group:focus-visible .arrow-shoot-a {
+  transform: translate3d(120%, -120%, 0);
+}
+
+.group:hover .arrow-shoot-b,
+.group:focus-visible .arrow-shoot-b {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Full-row monochrome sweep inversion curtain (bottom -> top) */
+.row-invert-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.row-invert-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--page-ink);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition-property: transform;
+  transition-duration: 440ms;
+  transition-timing-function: var(--ease-expo);
+}
+
+.row-invert-sweep:hover::before,
+.row-invert-sweep:focus-within::before {
+  transform: scaleY(1);
+}
+
 /* Interactive feedback */
 .interactive-lift {
   transition-property: transform, background-color, border-color, color, opacity;
@@ -246,6 +337,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .roll-slot-primary,
+  .roll-slot-clone,
+  .arrow-shoot-a,
+  .arrow-shoot-b,
+  .row-invert-sweep::before {
+    transition-duration: 0ms !important;
+  }
+
+  .group:hover .roll-slot-primary,
+  .group:hover .roll-slot-clone,
+  .group:hover .arrow-shoot-a,
+  .group:hover .arrow-shoot-b {
+    transform: none !important;
+  }
+
   .bubble-reveal-clip {
     clip-path: none !important;
   }

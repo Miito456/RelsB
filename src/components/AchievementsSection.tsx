@@ -408,7 +408,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
         <figure ref={stageRef} className="m-0">
           <motion.div
             style={{ clipPath: stageClipPath }}
-            className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--page-border)] bg-[var(--bg-obsidian)] will-change-transform"
+            className="group relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--page-border)] bg-[var(--bg-obsidian)] will-change-transform"
           >
             <motion.div
               style={{ scale: stageScale, y: stageY }}
@@ -423,7 +423,11 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                 }
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover object-[50%_56%]"
+                className={`w-full h-full object-cover object-[50%_56%] ${
+                  prefersReducedMotion
+                    ? ''
+                    : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
+                }`}
               />
             </motion.div>
 
