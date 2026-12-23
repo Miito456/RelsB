@@ -10,8 +10,10 @@ import {
   type EssentialTrack,
   type Lang,
 } from './data/artistData';
+import type { AlbumTrackEntry } from './data/albumTracklists';
 import { Navbar } from './components/Navbar';
 import { ConcertHeroSection } from './components/ConcertHeroSection';
+import { SectionTransition } from './components/SectionTransition';
 import { BiographySection } from './components/BiographySection';
 import { DiscographyChronology } from './components/DiscographyChronology';
 import { AchievementsSection } from './components/AchievementsSection';
@@ -31,7 +33,6 @@ const SECTION_IDS = [
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('es');
-  // Start with earliest chronological album ready; colorimetry morphs live during scroll
   const [activeAlbumId, setActiveAlbumId] = useState<string>(CHRONOLOGICAL_DISCOGRAPHY[0].id);
   const [activeSection, setActiveSection] = useState<string>('inicio');
   const [player, setPlayer] = useState<PlayerSnapshot>(() => officialAudio.getSnapshot());
@@ -43,31 +44,25 @@ export default function App() {
     );
   }, [activeAlbumId]);
 
-  // Sync <html lang> for accessibility
+  // Sync <html lang>
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Apply live Album-Colorimetry tokens onto :root
+  // Apply unified 35mm monochrome noir canvas while letting each album contribute a refined accent whisper
   useEffect(() => {
     const root = document.documentElement;
-    if (activeSection === 'inicio') {
-      root.style.setProperty('--era-bg', '#080808');
-      root.style.setProperty('--era-surface', '#131211');
-      root.style.setProperty('--era-accent', '#f0e8dc');
-      root.style.setProperty('--era-secondary', '#b8aea2');
-      root.style.setProperty('--era-ink-on-accent', '#0c0b0a');
-      root.style.setProperty('--era-glow', 'rgba(240, 232, 220, 0.16)');
-      return;
+    root.style.setProperty('--era-bg', '#070707');
+    root.style.setProperty('--era-surface', '#101010');
+    if (activeSection === 'discografia') {
+      root.style.setProperty('--era-accent', activeAlbum.theme.accent);
+      root.style.setProperty('--era-secondary', activeAlbum.theme.secondary);
+      root.style.setProperty('--era-ink-on-accent', activeAlbum.theme.inkOnAccent);
+    } else {
+      root.style.setProperty('--era-accent', '#f4f3f0');
+      root.style.setProperty('--era-secondary', '#c7c5c0');
+      root.style.setProperty('--era-ink-on-accent', '#090909');
     }
-
-    const { theme } = activeAlbum;
-    root.style.setProperty('--era-bg', theme.bg);
-    root.style.setProperty('--era-surface', theme.surface);
-    root.style.setProperty('--era-accent', theme.accent);
-    root.style.setProperty('--era-secondary', theme.secondary);
-    root.style.setProperty('--era-ink-on-accent', theme.inkOnAccent);
-    root.style.setProperty('--era-glow', theme.glow);
   }, [activeAlbum, activeSection]);
 
   // Subscribe to official audio player snapshots
@@ -85,7 +80,7 @@ export default function App() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -104,7 +99,7 @@ export default function App() {
     };
   }, []);
 
-  // Track active narrative act via IntersectionObserver
+  // Track active act via IntersectionObserver
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -145,6 +140,21 @@ export default function App() {
     });
   }, []);
 
+  const handlePlayTrackFromAlbum = useCallback(
+    (album: AlbumItem, track: AlbumTrackEntry, trackKey: string) => {
+      setActiveAlbumId(album.id);
+      officialAudio.playTrack({
+        id: trackKey,
+        title: track.title,
+        subtitle: `${album.title} (${album.year})`,
+        coverImage: album.coverImage,
+        previewUrl: track.previewUrl,
+        mood: album.mood,
+      });
+    },
+    []
+  );
+
   const handlePlayEssentialTrack = useCallback((track: EssentialTrack) => {
     officialAudio.playTrack({
       id: track.id,
@@ -179,7 +189,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen era-morph" style={{ backgroundColor: 'var(--era-bg)' }}>
+    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-obsidian)' }}>
       <a href="#main-content" className="skip-to-main">
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
@@ -193,17 +203,23 @@ export default function App() {
         onToggleSound={handleToggleGlobalSound}
         activeSection={activeSection}
         activeAlbumTitle={activeAlbum.title}
-        isLightSection={activeSection === 'biografia'}
+        isLightSection={false}
       />
 
       <main id="main-content">
         {/* ACT I: Full-bleed Photo 5 concert opening dissolving smoothly on scroll */}
         <ConcertHeroSection lang={lang} />
 
-        {/* ACT II: Card-free editorial Biography with user's real portraits */}
+        {/* ACT II: 35mm Monochrome Noir Editorial Biography with scrubbed parallax */}
         <BiographySection lang={lang} />
 
-        {/* ACT III: Full-viewport 14-album scroll-dissolving chronology with tailored colorimetry */}
+        <SectionTransition
+          leftWord="2014"
+          rightWord="2026"
+          caption={lang === 'es' ? 'Catorce obras — Portada y contraportada en 3D' : 'Fourteen works — 3D front and back sleeves'}
+        />
+
+        {/* ACT III: Full-viewport 14-album 3D flipping chronology with kinetic typography */}
         <DiscographyChronology
           lang={lang}
           activeAlbum={activeAlbum}
@@ -211,13 +227,26 @@ export default function App() {
           playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
           audioStatus={player.status}
           onPlayAlbum={handlePlayAlbum}
+          onPlayTrackFromAlbum={handlePlayTrackFromAlbum}
           onStopSound={handleStopSound}
         />
 
-        {/* ACT IV: Card-free monumental Achievements anchored by Photo 6 (A NEW ★ STAR stage) */}
+        <SectionTransition
+          leftWord={lang === 'es' ? 'ESTADIOS' : 'STADIUMS'}
+          rightWord="65.000+"
+          caption={lang === 'es' ? 'De Son Gotleu al Foro Sol y el Metropolitano' : 'From Son Gotleu to Foro Sol and Metropolitano'}
+        />
+
+        {/* ACT IV: Monumental Achievements with scrubbed clip-path reveal on Photo 6 */}
         <AchievementsSection lang={lang} />
 
-        {/* ACT V: Card-free Collaborations hairline index + playable anthems */}
+        <SectionTransition
+          leftWord={lang === 'es' ? 'CÍRCULO' : 'CIRCLE'}
+          rightWord="Flakk"
+          caption={lang === 'es' ? 'Productores, voces internacionales e himnos' : 'Producers, international voices, and anthems'}
+        />
+
+        {/* ACT V: Monochrome Noir Collaborations Hairline Index + Playable Anthems */}
         <CollaboratorsSection
           lang={lang}
           playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
@@ -229,7 +258,6 @@ export default function App() {
       {/* Emotional Closing Curtain with Photo 7 ("gracias x venir / os amo <3") */}
       <Footer lang={lang} />
 
-      {/* Minimal Floating Audio Dock — ONLY visible when audio is actively playing */}
       <FloatingDock
         lang={lang}
         visible={player.isPlaying}

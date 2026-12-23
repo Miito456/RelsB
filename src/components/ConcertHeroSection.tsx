@@ -16,23 +16,24 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     offset: ['start start', 'end start'],
   });
 
-  // Scroll-scrubbed cinema dissolve of Photo 5 (Flakk's Tour concert)
+  // Scroll-scrubbed cinema dissolve of Photo 5 into deep 35mm monochrome obsidian
   const photoOpacity = useTransform(
     scrollYProgress,
-    [0, 0.55, 0.92],
-    prefersReduced ? [1, 1, 0.25] : [1, 0.72, 0]
+    [0, 0.55, 0.94],
+    prefersReduced ? [1, 1, 0.25] : [1, 0.68, 0]
   );
   const photoScale = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [1, 1] : [1.01, 1.16]
+    prefersReduced ? [1, 1] : [1.01, 1.18]
   );
   const photoBlur = useTransform(
     scrollYProgress,
     [0, 0.45, 0.95],
-    prefersReduced ? ['blur(0px)', 'blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(2px)', 'blur(14px)']
+    prefersReduced ? ['blur(0px)', 'blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(3px)', 'blur(16px)']
   );
 
+  // Kinetic parting typography as user scrolls down
   const titleOpacity = useTransform(
     scrollYProgress,
     [0, 0.42, 0.72],
@@ -41,14 +42,12 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
   const titleY = useTransform(
     scrollYProgress,
     [0, 0.75],
-    prefersReduced ? ['0%', '0%'] : ['0%', '-18%']
+    prefersReduced ? ['0%', '0%'] : ['0%', '-22%']
   );
-
-  // Subtle limestone light veil rising smoothly as the concert photo dissolves into Biography
-  const bioBridgeOpacity = useTransform(
+  const titleScale = useTransform(
     scrollYProgress,
-    [0.58, 0.98],
-    prefersReduced ? [0, 0] : [0, 1]
+    [0, 0.75],
+    prefersReduced ? [1, 1] : [1, 0.92]
   );
 
   const scrollToBio = () => {
@@ -60,11 +59,11 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     <section
       id="inicio"
       ref={trackRef}
-      className="relative h-[205svh]"
+      className="relative h-[200svh]"
       style={{ backgroundColor: 'var(--bg-obsidian)' }}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">
-        {/* Full-bleed Photo 5: Rels B Flakk's Tour concert facing the sea of lights */}
+        {/* Full-bleed Photo 5: Flakk's Tour monochrome concert sea of lights */}
         <motion.div
           aria-hidden="true"
           className="absolute inset-0 will-change-transform"
@@ -79,30 +78,19 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
             alt=""
             className="w-full h-full object-cover object-[center_42%]"
           />
-          {/* Balanced cinema vignette keeping the photo monumental and typography razor sharp */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(8,8,8,0.46) 0%, rgba(8,8,8,0.12) 34%, rgba(8,8,8,0.34) 64%, rgba(8,8,8,0.88) 100%)',
+                'linear-gradient(180deg, rgba(7,7,7,0.48) 0%, rgba(7,7,7,0.12) 34%, rgba(7,7,7,0.34) 64%, rgba(7,7,7,0.92) 100%)',
             }}
           />
         </motion.div>
 
-        {/* Warm Mallorcan Limestone atmospheric dissolve bridge into Act II */}
+        {/* Monumental Opening Typography — pure 35mm monochrome */}
         <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            opacity: bioBridgeOpacity,
-            backgroundColor: 'var(--bg-limestone)',
-          }}
-        />
-
-        {/* Quiet, monumental opening typography — zero cards, zero clutter */}
-        <motion.div
-          style={{ opacity: titleOpacity, y: titleY }}
-          className="relative z-10 site-container pb-10 sm:pb-14 lg:pb-16"
+          style={{ opacity: titleOpacity, y: titleY, scale: titleScale }}
+          className="relative z-10 site-container pb-10 sm:pb-14 lg:pb-16 origin-bottom-left will-change-transform"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-6 lg:gap-12 items-end">
             <div className="min-w-0">
@@ -132,7 +120,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col lg:items-end gap-5"
             >
-              <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-primary)]/90 max-w-md lg:text-right">
+              <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-md lg:text-right">
                 {UI_COPY.hero.subtitle[lang]}
               </p>
 

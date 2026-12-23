@@ -1,11 +1,11 @@
-/* hallmark v2.0.0 | genre: atmospheric | theme: niche-editorial-monograph (custom) | signature: scroll-dissolving-concert-hero-and-14-album-chronology */
-/* critique: Card-free niche editorial concert film opening on B&W Flakk's Tour dissolve into Mallorca biography, full-viewport 14-album colorimetry scroll chronology, A New Star achievements, hairline collaborations index, and gracias x venir finale */
+/* hallmark v2.0.0 | genre: atmospheric | theme: silver-gelatin-noir (custom) | signature: 3d-scroll-flipping-14-album-chronology-and-monochrome-concert-film */
+/* critique: Unified 35mm monochrome noir palette matching the user's "gracias x venir" aesthetic, with scrubbed inter-section transitions and 3D 180-degree flipping album sleeves revealing complete Apple Music verified tracklists */
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
 @layer base {
   html {
-    background-color: var(--era-bg);
+    background-color: var(--bg-obsidian);
     color: var(--ink-primary);
     font-family: var(--font-body);
     overflow-x: clip;
@@ -17,21 +17,18 @@
 
   body {
     margin: 0;
-    background-color: var(--era-bg);
+    background-color: var(--bg-obsidian);
     color: var(--ink-primary);
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.64;
     overflow-x: clip;
-    caret-color: var(--era-accent);
-    transition-property: background-color, color;
-    transition-duration: 780ms;
-    transition-timing-function: var(--ease-expo);
+    caret-color: var(--ink-primary);
   }
 
   ::selection {
-    background-color: var(--era-accent);
-    color: var(--era-ink-on-accent);
+    background-color: var(--ink-primary);
+    color: var(--ink-dark);
   }
 
   h1,
@@ -59,13 +56,13 @@
   a:focus-visible,
   button:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--era-accent);
+    outline: 2px solid var(--ink-primary);
     outline-offset: 3px;
     transition: none;
   }
 }
 
-/* Skip link for keyboard accessibility */
+/* Skip link */
 .skip-to-main {
   position: fixed;
   top: 0.75rem;
@@ -73,8 +70,8 @@
   z-index: 100;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
-  background-color: var(--era-accent);
-  color: var(--era-ink-on-accent);
+  background-color: var(--ink-primary);
+  color: var(--ink-dark);
   font-size: 0.875rem;
   font-weight: 600;
   transform: translateY(-180%);
@@ -86,22 +83,22 @@
   transform: translateY(0);
 }
 
-/* Sleek scrollbar */
+/* Sleek monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--era-bg);
+  background: var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--ink-primary) 22%, transparent);
+  background: rgba(244, 243, 240, 0.2);
   border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--era-accent);
+  background: rgba(244, 243, 240, 0.55);
 }
 
 /* Centered editorial measure */
@@ -124,24 +121,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth album-colorimetry transitions (never transition: all) */
+/* Smooth accent & border morphs (never transition: all) */
 .era-morph {
   transition-property: background-color, border-color, color;
-  transition-duration: 720ms;
+  transition-duration: 640ms;
   transition-timing-function: var(--ease-expo);
 }
 
-/* Subtle 35mm analog film grain */
+/* 35mm analog darkroom film grain */
 .film-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Clean interactive feedback */
+/* Interactive feedback */
 .interactive-lift {
   transition-property: transform, background-color, border-color, color, opacity;
   transition-duration: var(--dur-fast);
@@ -156,7 +153,34 @@
   transform: translateY(0) scale(0.985);
 }
 
-/* Vinyl rotation */
+/* True 3D Album Sleeve Flip utilities */
+.album-flip-scene {
+  perspective: 1450px;
+}
+
+.album-flip-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.album-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.album-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Custom thin scroll inside dense 12-13 track vinyl back covers on small screens */
+.tracklist-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 243, 240, 0.25) transparent;
+}
+
+/* Vinyl spin */
 @keyframes vinyl-rotate {
   from {
     transform: rotate(0deg);
@@ -175,7 +199,6 @@
   animation-play-state: paused;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .vinyl-spinning {
     animation: none;
@@ -186,7 +209,6 @@
     transform: none;
   }
 
-  body,
   .era-morph {
     transition-duration: 0ms;
   }

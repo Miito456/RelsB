@@ -1,5 +1,11 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { ArrowUpRight, Music2, Pause, Play } from 'lucide-react';
 import {
   COLLABORATORS,
@@ -29,6 +35,19 @@ export function CollaboratorsSection({
 }: CollaboratorsSectionProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: headerProgress } = useScroll({
+    target: headerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Subtle scroll-linked kinetic header slide
+  const headingX = useTransform(
+    headerProgress,
+    [0.05, 0.85],
+    prefersReducedMotion ? [0, 0] : [-24, 20]
+  );
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = useMemo(
     () => [
@@ -67,18 +86,25 @@ export function CollaboratorsSection({
   return (
     <section
       id="colaboraciones"
-      className="relative bg-[var(--era-surface)] era-morph py-24 lg:py-36 border-t border-[var(--border-subtle)]"
+      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
     >
       <div className="site-container">
         {/* Header + Understated Underline Category Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10">
-          <div className="max-w-2xl min-w-0">
-            <h2
-              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--ink-primary)] min-w-0 break-words"
-              style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)' }}
+        <div
+          ref={headerRef}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10"
+        >
+          <div className="max-w-2xl min-w-0 overflow-hidden py-1">
+            <motion.h2
+              style={{
+                x: headingX,
+                fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
+                overflowWrap: 'break-word',
+              }}
+              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--ink-primary)] min-w-0 break-words will-change-transform"
             >
               {UI_COPY.collaborators.heading[lang]}
-            </h2>
+            </motion.h2>
             <p className="mt-4 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
               {UI_COPY.collaborators.intro[lang]}
             </p>
@@ -102,7 +128,7 @@ export function CollaboratorsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setCategoryFilter(tab.id)}
-                  className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)] ${
                     isActive
                       ? 'text-[var(--ink-primary)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -117,7 +143,7 @@ export function CollaboratorsSection({
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 420, damping: 34 }
                       }
-                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--era-accent)] era-morph"
+                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--ink-primary)]"
                     />
                   )}
                 </button>
@@ -133,11 +159,17 @@ export function CollaboratorsSection({
               <motion.article
                 key={collab.id}
                 layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                initial={
+                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                exit={
+                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }
+                }
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.32,
+                  duration: prefersReducedMotion ? 0 : 0.48,
+                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.045, 0.27),
                   ease: EASE_EXPO,
                 }}
                 className="group grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 border-b border-[var(--border-subtle)]"
@@ -153,6 +185,7 @@ export function CollaboratorsSection({
                         ? ''
                         : 'transition-transform duration-300 ease-out group-hover:translate-x-2'
                     }`}
+                    style={{ overflowWrap: 'break-word' }}
                   >
                     {collab.name}
                   </h3>
@@ -160,7 +193,7 @@ export function CollaboratorsSection({
 
                 {/* Role in editorial italic serif + quiet category label */}
                 <div className="min-w-0">
-                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--era-accent)] era-morph leading-snug">
+                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--ink-secondary)] leading-snug">
                     {collab.role[lang]}
                   </p>
                   <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
@@ -181,7 +214,7 @@ export function CollaboratorsSection({
                         className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-primary)] leading-snug"
                       >
                         <Music2
-                          className="w-3.5 h-3.5 shrink-0 text-[var(--era-accent)] era-morph"
+                          className="w-3.5 h-3.5 shrink-0 text-[var(--ink-muted)]"
                           aria-hidden="true"
                         />
                         <span>{track}</span>
@@ -194,10 +227,13 @@ export function CollaboratorsSection({
           </AnimatePresence>
         </div>
 
-        {/* Himnos con escucha directa — Playable Hairline Rows */}
+        {/* Himnos con escucha directa — Playable Hairline Rows with Full-Color Square Art */}
         <div className="mt-20 lg:mt-28 pt-16 border-t border-[var(--border-subtle)]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <h3 className="m-0 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)] min-w-0 break-words">
+            <h3
+              className="m-0 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)] min-w-0 break-words"
+              style={{ overflowWrap: 'break-word' }}
+            >
               {UI_COPY.collaborators.essentialsHeading[lang]}
             </h3>
             <span className="tabular-nums text-sm text-[var(--ink-muted)]">
@@ -214,25 +250,37 @@ export function CollaboratorsSection({
               )}`;
 
               return (
-                <div
+                <motion.div
                   key={track.id}
-                  className={`relative group grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[2.25rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 border-b border-[var(--border-subtle)] transition-colors duration-200 ${
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 18 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.5,
+                    delay: prefersReducedMotion ? 0 : idx * 0.055,
+                    ease: EASE_EXPO,
+                  }}
+                  className={`relative group grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:grid-cols-[2.25rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 border-b border-[var(--border-subtle)] transition-colors duration-200 ${
                     isPlaying
-                      ? 'bg-[var(--era-bg)]'
-                      : 'hover:bg-[color-mix(in_srgb,var(--era-bg)_55%,transparent)]'
+                      ? 'bg-[var(--bg-obsidian)]'
+                      : 'hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
                   {/* 01..06 index (desktop) */}
                   <span
                     className="hidden lg:block tabular-nums font-display text-sm font-semibold"
                     style={{
-                      color: isPlaying ? 'var(--era-accent)' : 'var(--ink-muted)',
+                      color: isPlaying
+                        ? 'var(--ink-primary)'
+                        : 'var(--ink-muted)',
                     }}
                   >
                     {indexLabel}
                   </span>
 
-                  {/* Official square single cover + 44x44 Play/Pause button */}
+                  {/* Official full-color square single cover + 44x44 Play/Pause button */}
                   <div className="flex items-center gap-3 lg:contents">
                     <img
                       src={track.coverImage}
@@ -255,10 +303,10 @@ export function CollaboratorsSection({
                             ? `Reproducir preview oficial de ${track.title}`
                             : `Play official preview of ${track.title}`
                       }
-                      className={`w-11 h-11 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer ${
+                      className={`w-11 h-11 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)] ${
                         isPlaying
-                          ? 'bg-[var(--era-accent)] border-transparent text-[var(--era-ink-on-accent)]'
-                          : 'bg-transparent border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--border-warm)] hover:text-[var(--era-accent)]'
+                          ? 'bg-[var(--ink-primary)] border-transparent text-[var(--ink-dark)]'
+                          : 'bg-transparent border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-obsidian)]'
                       }`}
                     >
                       {isPlaying ? (
@@ -283,7 +331,7 @@ export function CollaboratorsSection({
                       </p>
                     </div>
                     {track.featuring && (
-                      <p className="m-0 text-xs sm:text-sm mt-0.5 truncate text-[var(--era-accent)] era-morph">
+                      <p className="m-0 text-xs sm:text-sm mt-0.5 truncate text-[var(--ink-secondary)]">
                         {localizeFeaturing(track.featuring)}
                       </p>
                     )}
@@ -319,7 +367,7 @@ export function CollaboratorsSection({
                         ? `Escuchar ${track.title} en Spotify`
                         : `Listen to ${track.title} on Spotify`
                     }
-                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--border-subtle)] group-hover:border-[var(--border-warm)] text-[var(--ink-secondary)] hover:text-[var(--era-accent)] inline-flex items-center justify-center transition-colors duration-200"
+                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--border-subtle)] group-hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
                   >
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
@@ -331,14 +379,14 @@ export function CollaboratorsSection({
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--border-subtle)] overflow-hidden"
                     >
                       <div
-                        className="h-full w-full origin-left bg-[var(--era-accent)] transition-transform duration-150 ease-linear"
+                        className="h-full w-full origin-left bg-[var(--ink-primary)] transition-transform duration-150 ease-linear"
                         style={{
                           transform: `scaleX(${clampedProgress})`,
                         }}
                       />
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
