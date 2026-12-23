@@ -378,7 +378,7 @@ function KineticAchievementRow({
   return (
     <article
       ref={rowRef}
-      className="py-12 sm:py-16 lg:py-20 border-b border-[var(--border-dark-subtle)] overflow-x-clip"
+      className="py-12 sm:py-16 lg:py-20 border-b border-[var(--page-border)] overflow-x-clip"
     >
       {/* Top Monumental Variable-Weight Scroll Counter Band */}
       <div
@@ -397,7 +397,7 @@ function KineticAchievementRow({
           }}
           className={`${fontClass} ${
             specimen.italic ? 'italic' : ''
-          } m-0 tabular-nums leading-[0.9] text-[var(--ink-dark)] will-change-transform select-none flex flex-wrap items-baseline gap-x-4 gap-y-1 ${
+          } m-0 tabular-nums leading-[0.9] text-[var(--page-ink)] will-change-transform select-none flex flex-wrap items-baseline gap-x-4 gap-y-1 ${
             isRightAligned ? 'lg:justify-end' : 'lg:justify-start'
           }`}
         >
@@ -414,7 +414,7 @@ function KineticAchievementRow({
 
           {specimen.unitSuffix && (
             <span
-              className="font-serif-editorial italic font-normal tracking-[-0.015em] text-[var(--ink-dark-secondary)]"
+              className="font-serif-editorial italic font-normal tracking-[-0.015em] text-[var(--page-ink-secondary)]"
               style={{ fontSize: 'clamp(1.35rem, 3.2vw, 2.75rem)' }}
             >
               {specimen.unitSuffix[lang]}
@@ -423,7 +423,7 @@ function KineticAchievementRow({
         </motion.div>
 
         {specimen.secondaryCounter && (
-          <p className="m-0 tabular-nums text-sm sm:text-base font-semibold text-[var(--ink-dark-secondary)] tracking-[-0.01em]">
+          <p className="m-0 tabular-nums text-sm sm:text-base font-semibold text-[var(--page-ink-secondary)] tracking-[-0.01em]">
             <ScrollScrubbedText
               progress={smoothProgress}
               from={specimen.secondaryCounter.from}
@@ -447,7 +447,7 @@ function KineticAchievementRow({
           <h3
             className={`m-0 ${
               index % 3 === 1 ? 'font-serif-editorial italic font-normal' : 'font-display font-bold'
-            } tracking-[-0.02em] leading-[1.12] text-[var(--ink-dark)] min-w-0 break-words`}
+            } tracking-[-0.02em] leading-[1.12] text-[var(--page-ink)] min-w-0 break-words`}
             style={{
               fontSize: index % 3 === 1 ? 'clamp(1.65rem, 2.8vw, 2.35rem)' : 'clamp(1.3rem, 2.2vw, 1.75rem)',
               overflowWrap: 'break-word',
@@ -456,18 +456,18 @@ function KineticAchievementRow({
             {item.title[lang]}
           </h3>
 
-          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[var(--ink-dark-muted)]">
+          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[var(--page-ink-muted)]">
             <span className="inline-flex items-center gap-1.5 min-w-0">
-              <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--ink-dark)]" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink)]" aria-hidden="true" />
               <span>{item.location[lang]}</span>
             </span>
-            <span className="tabular-nums font-semibold text-[var(--ink-dark)]">
+            <span className="tabular-nums font-semibold text-[var(--page-ink)]">
               {item.year}
             </span>
           </div>
         </div>
 
-        <p className="m-0 text-sm sm:text-base text-[var(--ink-dark-secondary)] leading-relaxed min-w-0 max-w-2xl">
+        <p className="m-0 text-sm sm:text-base text-[var(--page-ink-secondary)] leading-relaxed min-w-0 max-w-2xl">
           {item.detail[lang]}
         </p>
       </motion.div>
@@ -569,14 +569,15 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="hazanas"
-      className="relative bg-[var(--bg-paper)] text-[var(--ink-dark)] py-24 lg:py-36 border-t border-[var(--border-dark-subtle)]"
+      data-theme="light"
+      className="relative bg-transparent text-[var(--page-ink)] py-24 lg:py-36"
     >
       <div className="site-container relative z-10">
         {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo */}
         <figure ref={stageRef} className="m-0">
           <motion.div
             style={{ clipPath: stageClipPath }}
-            className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--border-dark-subtle)] bg-[var(--bg-obsidian)] will-change-transform"
+            className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--page-border)] bg-[var(--bg-obsidian)] will-change-transform"
           >
             <motion.div
               style={{ scale: stageScale, y: stageY }}
@@ -631,7 +632,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
         </figure>
 
         {/* Neue Montreal-Inspired Swiss Kinetic Achievements Ledger (Variable Fonts + Scroll Counters 0 -> N) */}
-        <div className="mt-16 lg:mt-24 border-t border-[var(--border-dark-strong)]">
+        <div className="mt-16 lg:mt-24 border-t border-[var(--page-border-strong)]">
           {ACHIEVEMENTS.map((item, idx) => (
             <KineticAchievementRow
               key={item.id}
@@ -644,16 +645,16 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
         </div>
 
         {/* Interactive Swiss Monochrome "Mapa de Noches Memorables" */}
-        <div className="mt-20 lg:mt-28 pt-14 border-t border-[var(--border-dark-strong)]">
+        <div className="mt-20 lg:mt-28 pt-14 border-t border-[var(--page-border-strong)]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10">
             <div className="min-w-0">
               <h3
-                className="m-0 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--ink-dark)] min-w-0 break-words"
+                className="m-0 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--page-ink)] min-w-0 break-words"
                 style={{ overflowWrap: 'break-word' }}
               >
                 {UI_COPY.achievements.tourLedgerHeading[lang]}
               </h3>
-              <p className="m-0 mt-2.5 text-sm sm:text-base text-[var(--ink-dark-secondary)] max-w-xl">
+              <p className="m-0 mt-2.5 text-sm sm:text-base text-[var(--page-ink-secondary)] max-w-xl">
                 {lang === 'es'
                   ? 'Selecciona una parada o explora los puntos del mapa para recorrer la ruta desde Palma de Mallorca hasta los grandes estadios de España y América.'
                   : 'Select a stop or tap any coordinate pin to trace the route from Palma de Mallorca to iconic stadiums across Spain and the Americas.'}
@@ -668,7 +669,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                   ? 'Filtrar conciertos por región'
                   : 'Filter concert milestones by region'
               }
-              className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 border-b border-[var(--border-dark-subtle)]"
+              className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 border-b border-[var(--page-border)]"
             >
               {regionTabs.map((tab) => {
                 const isActive = regionFilter === tab.id;
@@ -679,10 +680,10 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setRegionFilter(tab.id)}
-                    className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-dark)] ${
+                    className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--page-ink)] ${
                       isActive
-                        ? 'text-[var(--ink-dark)]'
-                        : 'text-[var(--ink-dark-muted)] hover:text-[var(--ink-dark)]'
+                        ? 'text-[var(--page-ink)]'
+                        : 'text-[var(--page-ink-muted)] hover:text-[var(--page-ink)]'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -694,7 +695,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 420, damping: 34 }
                         }
-                        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--ink-dark)]"
+                        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--page-ink)]"
                       />
                     )}
                   </button>
@@ -707,13 +708,13 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] gap-10 lg:gap-14 items-start">
             <div className="lg:sticky lg:top-28 flex flex-col gap-6 min-w-0">
               {/* Crisp Black & White Coordinate Route Atlas */}
-              <div className="relative overflow-hidden border-y border-[var(--border-dark-strong)] py-4 bg-[var(--bg-paper-soft)]">
-                <div className="flex items-center justify-between gap-3 px-3 pb-3 text-xs text-[var(--ink-dark-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-dark)]">
+              <div className="relative overflow-hidden border-y border-[var(--page-border-strong)] py-4 bg-[var(--page-surface)]">
+                <div className="flex items-center justify-between gap-3 px-3 pb-3 text-xs text-[var(--page-ink-secondary)]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--page-ink)]">
                     <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{activeGeo.shortLabel[lang]}</span>
                   </span>
-                  <span className="tabular-nums text-[var(--ink-dark-muted)]">
+                  <span className="tabular-nums text-[var(--page-ink-muted)]">
                     {activeGeo.coords}
                   </span>
                 </div>
@@ -840,7 +841,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
 
               {/* Borderless Cross-Fading Real Concert Photo */}
               <figure className="m-0">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--border-dark-subtle)] bg-[var(--bg-obsidian)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--page-border)] bg-[var(--bg-obsidian)]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeMilestone.id}
@@ -882,7 +883,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
             </div>
 
             {/* Right Column: Interactive Pure Monochrome Hairline Stop Index */}
-            <div className="border-t border-[var(--border-dark-strong)] min-w-0">
+            <div className="border-t border-[var(--page-border-strong)] min-w-0">
               <AnimatePresence mode="popLayout" initial={false}>
                 {filteredMilestones.map((milestone) => {
                   const isSelected = milestone.id === activeMilestone.id;
@@ -902,23 +903,23 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                       onMouseEnter={() => setSelectedMilestoneId(milestone.id)}
                       onFocus={() => setSelectedMilestoneId(milestone.id)}
                       aria-pressed={isSelected}
-                      className={`w-full text-left py-5 sm:py-6 px-3 sm:px-4 border-b border-[var(--border-dark-subtle)] transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
+                      className={`w-full text-left py-5 sm:py-6 px-3 sm:px-4 border-b border-[var(--page-border)] transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
                         isSelected
-                          ? 'bg-[var(--ink-dark)] text-[var(--ink-primary)]'
-                          : 'bg-transparent text-[var(--ink-dark)] hover:bg-[var(--bg-paper-soft)]'
+                          ? 'bg-[var(--page-ink)] text-[var(--page-bg)]'
+                          : 'bg-transparent text-[var(--page-ink)] hover:bg-[var(--page-surface)]'
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span
                           className={`tabular-nums text-xs font-semibold ${
-                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-muted)]'
+                            isSelected ? 'opacity-80' : 'text-[var(--page-ink-muted)]'
                           }`}
                         >
                           {milestone.dateLabel[lang]}
                         </span>
                         <span
                           className={`inline-flex items-center gap-1.5 text-xs ${
-                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                            isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
                           }`}
                         >
                           <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -932,7 +933,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                         </p>
                         <p
                           className={`m-0 mt-0.5 font-serif-editorial italic text-base leading-snug ${
-                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                            isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
                           }`}
                         >
                           {localizeTourName(milestone.tourName, lang)}
@@ -941,7 +942,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
 
                       <p
                         className={`m-0 text-sm leading-relaxed ${
-                          isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                          isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
                         }`}
                       >
                         {milestone.highlight[lang]}

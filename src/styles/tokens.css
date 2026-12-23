@@ -6,6 +6,24 @@
   --bg-paper: #ffffff;
   --bg-paper-soft: #f3f3f3;
 
+  /* Monochrome Aurora / Mesh Halo Stops */
+  --halo-obsidian: #050505;
+  --halo-charcoal: #171717;
+  --halo-graphite: #2a2a2a;
+  --halo-silver: #e5e5e5;
+  --halo-pure: #ffffff;
+
+  /* Live Scroll-Interpolated Global Atmosphere Variables (driven by AmbientScrollAtmosphere) */
+  --page-bg: #050505;
+  --page-surface: #0e0e0e;
+  --page-ink: #ffffff;
+  --page-ink-secondary: #b8b8b8;
+  --page-ink-muted: #8a8a8a;
+  --page-border: rgba(255, 255, 255, 0.16);
+  --page-border-strong: rgba(255, 255, 255, 0.36);
+  --ambient-glow-opacity: 0.7;
+  --ambient-light-mix: 0;
+
   /* Dynamic Monochrome Era Tokens (Strictly Black & White) */
   --era-bg: #050505;
   --era-surface: #111111;
@@ -14,7 +32,7 @@
   --era-ink-on-accent: #050505;
   --era-glow: rgba(255, 255, 255, 0.12);
 
-  /* Ink — High-Contrast Pure White on Black & Pure Black on White */
+  /* Fixed High-Contrast Reference Inks */
   --ink-primary: #ffffff;
   --ink-secondary: #b8b8b8;
   --ink-muted: #8a8a8a;

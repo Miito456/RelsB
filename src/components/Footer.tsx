@@ -37,11 +37,14 @@ export function Footer({ lang }: { lang: Lang }) {
   };
 
   return (
-    <footer className="relative z-10 bg-[var(--bg-obsidian)] text-[var(--ink-primary)] border-t border-[var(--border-subtle)]">
+    <footer
+      data-theme="dark"
+      className="relative z-10 bg-transparent text-[var(--page-ink)]"
+    >
       {/* Emotional Peak-End Closing Curtain — Real Concert Photo ("gracias x venir / os amo <3") */}
       <div
         ref={curtainRef}
-        className="relative w-full min-h-[68svh] sm:min-h-[78svh] overflow-hidden bg-[var(--bg-obsidian)]"
+        className="relative w-full min-h-[68svh] sm:min-h-[78svh] overflow-hidden bg-transparent"
       >
         <motion.div
           style={{ scale: imageScale, opacity: imageOpacity }}
@@ -66,7 +69,7 @@ export function Footer({ lang }: { lang: Lang }) {
           className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-40"
           style={{
             background:
-              'linear-gradient(to bottom, var(--bg-obsidian) 0%, color-mix(in srgb, var(--bg-obsidian) 65%, transparent) 45%, transparent 100%)',
+              'linear-gradient(to bottom, var(--page-bg) 0%, color-mix(in srgb, var(--page-bg) 65%, transparent) 45%, transparent 100%)',
           }}
         />
         <div
@@ -74,7 +77,7 @@ export function Footer({ lang }: { lang: Lang }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-48"
           style={{
             background:
-              'linear-gradient(to top, var(--bg-obsidian) 0%, color-mix(in srgb, var(--bg-obsidian) 76%, transparent) 42%, transparent 100%)',
+              'linear-gradient(to top, var(--page-bg) 0%, color-mix(in srgb, var(--page-bg) 76%, transparent) 42%, transparent 100%)',
           }}
         />
       </div>

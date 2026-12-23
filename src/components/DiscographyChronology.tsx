@@ -249,14 +249,14 @@ function AlbumSlide({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(125deg, rgba(5,5,5,0.74) 0%, rgba(5,5,5,0.3) 48%, rgba(5,5,5,0.74) 100%)',
+              'linear-gradient(125deg, color-mix(in srgb, var(--page-bg) 78%, transparent) 0%, color-mix(in srgb, var(--page-bg) 34%, transparent) 48%, color-mix(in srgb, var(--page-bg) 78%, transparent) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(5,5,5,0.6) 0%, transparent 32%, rgba(5,5,5,0.78) 100%)',
+              'linear-gradient(180deg, var(--page-bg) 0%, transparent 26%, transparent 74%, var(--page-bg) 100%)',
           }}
         />
       </motion.div>
@@ -700,32 +700,29 @@ export function DiscographyChronology({
   return (
     <section
       id="discografia"
+      data-theme="dark"
       aria-label={UI_COPY.chronology.heading[lang]}
-      className="relative border-t"
-      style={{
-        backgroundColor: 'var(--bg-obsidian)',
-        borderColor: 'var(--border-subtle)',
-      }}
+      className="relative bg-transparent"
     >
       {/* Editorial Intro Header */}
       <div
-        className="site-container relative z-10 pt-16 pb-12 lg:pt-20 lg:pb-14 border-b"
-        style={{ borderColor: 'var(--border-subtle)' }}
+        className="site-container relative z-10 pt-20 pb-12 lg:pt-24 lg:pb-14 border-b"
+        style={{ borderColor: 'var(--page-border)' }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 items-end">
           <div className="min-w-0">
-            <p className="font-serif-editorial italic text-xl sm:text-2xl tabular-nums text-[var(--ink-secondary)]">
+            <p className="font-serif-editorial italic text-xl sm:text-2xl tabular-nums text-[var(--page-ink-secondary)]">
               2014 — 2026
             </p>
             <h2
-              className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] mt-2 text-[var(--ink-primary)]"
+              className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] mt-2 text-[var(--page-ink)]"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}
             >
               {UI_COPY.chronology.heading[lang]}
             </h2>
           </div>
 
-          <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-xl">
+          <p className="text-base sm:text-lg leading-relaxed text-[var(--page-ink-secondary)] max-w-xl">
             {lang === 'es'
               ? 'Cada obra gira suavemente 180° al avanzar el scroll para descubrir su contraportada con el tracklist completo y luego se desvanece limpiamente dando paso al siguiente disco.'
               : 'Every album rotates smoothly 180° on scroll to reveal its back sleeve with the full tracklist, then cross-dissolves seamlessly into the next release.'}

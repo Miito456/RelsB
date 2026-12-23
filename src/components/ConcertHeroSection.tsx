@@ -49,13 +49,6 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     prefersReduced ? [1, 1] : [1, 0.93]
   );
 
-  // Smooth warm Mallorcan Limestone veil rising as the concert photo dissolves into Biography
-  const bioBridgeOpacity = useTransform(
-    scrollYProgress,
-    [0.58, 0.98],
-    prefersReduced ? [0, 0] : [0, 1]
-  );
-
   const scrollToBio = () => {
     const el = document.getElementById('biografia');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -64,9 +57,9 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
   return (
     <section
       id="inicio"
+      data-theme="dark"
       ref={trackRef}
-      className="relative z-20 h-[200svh]"
-      style={{ backgroundColor: 'var(--bg-obsidian)' }}
+      className="relative z-20 h-[200svh] bg-transparent"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">
         {/* Full-bleed Opening Concert Photo: Rels B mid-leap with stage fire */}
@@ -88,20 +81,10 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(7,7,7,0.46) 0%, rgba(7,7,7,0.1) 34%, rgba(7,7,7,0.34) 64%, rgba(7,7,7,0.9) 100%)',
+                'linear-gradient(180deg, rgba(5,5,5,0.46) 0%, rgba(5,5,5,0.1) 34%, rgba(5,5,5,0.34) 64%, rgba(5,5,5,0.88) 100%)',
             }}
           />
         </motion.div>
-
-        {/* Crisp White dissolve bridge into Act II Biography */}
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            opacity: bioBridgeOpacity,
-            backgroundColor: 'var(--bg-paper)',
-          }}
-        />
 
         {/* Monumental Opening Typography */}
         <motion.div

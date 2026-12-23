@@ -86,7 +86,8 @@ export function CollaboratorsSection({
   return (
     <section
       id="colaboraciones"
-      className="relative bg-[var(--bg-obsidian)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
+      data-theme="dark"
+      className="relative bg-transparent text-[var(--page-ink)] py-24 lg:py-36"
     >
       <div className="site-container relative z-10">
         {/* Header + Understated Underline Category Tabs */}
@@ -101,11 +102,11 @@ export function CollaboratorsSection({
                 fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
                 overflowWrap: 'break-word',
               }}
-              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--ink-primary)] min-w-0 break-words will-change-transform"
+              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--page-ink)] min-w-0 break-words will-change-transform"
             >
               {UI_COPY.collaborators.heading[lang]}
             </motion.h2>
-            <p className="mt-4 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[var(--page-ink-secondary)] leading-relaxed">
               {UI_COPY.collaborators.intro[lang]}
             </p>
           </div>
@@ -117,7 +118,7 @@ export function CollaboratorsSection({
                 ? 'Filtrar colaboradores por categoría'
                 : 'Filter collaborators by category'
             }
-            className="flex flex-wrap items-center gap-x-7 sm:gap-x-9 gap-y-2 border-b border-[var(--border-subtle)] self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-x-7 sm:gap-x-9 gap-y-2 border-b border-[var(--page-border)] self-start lg:self-auto"
           >
             {categoryTabs.map((tab) => {
               const isActive = categoryFilter === tab.id;
@@ -128,10 +129,10 @@ export function CollaboratorsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setCategoryFilter(tab.id)}
-                  className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)] ${
+                  className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--page-ink)] ${
                     isActive
-                      ? 'text-[var(--ink-primary)]'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      ? 'text-[var(--page-ink)]'
+                      : 'text-[var(--page-ink-muted)] hover:text-[var(--page-ink)]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -143,7 +144,7 @@ export function CollaboratorsSection({
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 420, damping: 34 }
                       }
-                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--ink-primary)]"
+                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--page-ink)]"
                     />
                   )}
                 </button>
@@ -153,7 +154,7 @@ export function CollaboratorsSection({
         </div>
 
         {/* Edge-to-Edge Interactive Hairline Credits Index — ZERO boxed cards */}
-        <div className="border-t border-[var(--border-subtle)]">
+        <div className="border-t border-[var(--page-border)]">
           <AnimatePresence mode="popLayout" initial={false}>
             {visibleCollaborators.map((collab, idx) => (
               <motion.article
@@ -172,15 +173,15 @@ export function CollaboratorsSection({
                   delay: prefersReducedMotion ? 0 : Math.min(idx * 0.045, 0.27),
                   ease: EASE_EXPO,
                 }}
-                className="group grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 border-b border-[var(--border-subtle)]"
+                className="group grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 border-b border-[var(--page-border)]"
               >
                 {/* Name with subtle rightward hover glide */}
                 <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="tabular-nums text-xs font-medium text-[var(--ink-muted)] shrink-0">
+                  <span className="tabular-nums text-xs font-medium text-[var(--page-ink-muted)] shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h3
-                    className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--ink-primary)] min-w-0 break-words ${
+                    className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] min-w-0 break-words ${
                       prefersReducedMotion
                         ? ''
                         : 'transition-transform duration-300 ease-out group-hover:translate-x-2'
@@ -193,17 +194,17 @@ export function CollaboratorsSection({
 
                 {/* Role in editorial italic serif + quiet category label */}
                 <div className="min-w-0">
-                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--ink-secondary)] leading-snug">
+                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] leading-snug">
                     {collab.role[lang]}
                   </p>
-                  <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">
+                  <p className="m-0 mt-1 text-xs text-[var(--page-ink-muted)]">
                     {localizeCategory(collab.category)}
                   </p>
                 </div>
 
                 {/* Editorial Note + Featured Tracks cleanly aligned on right */}
                 <div className="min-w-0 flex flex-col gap-3.5">
-                  <p className="m-0 text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+                  <p className="m-0 text-sm sm:text-[15px] text-[var(--page-ink-secondary)] leading-relaxed">
                     {collab.note[lang]}
                   </p>
 
@@ -211,10 +212,10 @@ export function CollaboratorsSection({
                     {collab.featuredTracks.map((track) => (
                       <li
                         key={track}
-                        className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-primary)] leading-snug"
+                        className="inline-flex items-center gap-1.5 text-sm text-[var(--page-ink)] leading-snug"
                       >
                         <Music2
-                          className="w-3.5 h-3.5 shrink-0 text-[var(--ink-muted)]"
+                          className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink-muted)]"
                           aria-hidden="true"
                         />
                         <span>{track}</span>
@@ -228,20 +229,20 @@ export function CollaboratorsSection({
         </div>
 
         {/* Himnos con escucha directa — Playable Hairline Rows with Full-Color Square Art */}
-        <div className="mt-20 lg:mt-28 pt-16 border-t border-[var(--border-subtle)]">
+        <div className="mt-20 lg:mt-28 pt-16 border-t border-[var(--page-border)]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <h3
-              className="m-0 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)] min-w-0 break-words"
+              className="m-0 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] leading-[1.08] text-[var(--page-ink)] min-w-0 break-words"
               style={{ overflowWrap: 'break-word' }}
             >
               {UI_COPY.collaborators.essentialsHeading[lang]}
             </h3>
-            <span className="tabular-nums text-sm text-[var(--ink-muted)]">
+            <span className="tabular-nums text-sm text-[var(--page-ink-muted)]">
               {lang === 'es' ? '06 piezas fundamentales' : '06 essential records'}
             </span>
           </div>
 
-          <div className="border-t border-[var(--border-subtle)]">
+          <div className="border-t border-[var(--page-border)]">
             {ESSENTIAL_TRACKS.map((track, idx) => {
               const indexLabel = String(idx + 1).padStart(2, '0');
               const isPlaying = playingTrackId === track.id;
@@ -262,10 +263,10 @@ export function CollaboratorsSection({
                     delay: prefersReducedMotion ? 0 : idx * 0.055,
                     ease: EASE_EXPO,
                   }}
-                  className={`relative group grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:grid-cols-[2.25rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 border-b border-[var(--border-subtle)] transition-colors duration-200 ${
+                  className={`relative group grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:grid-cols-[2.25rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 border-b border-[var(--page-border)] transition-colors duration-200 ${
                     isPlaying
                       ? 'bg-[var(--bg-elevated)]'
-                      : 'hover:bg-[var(--bg-surface)]'
+                      : 'hover:bg-[var(--page-surface)]'
                   }`}
                 >
                   {/* 01..06 index (desktop) */}
@@ -273,8 +274,8 @@ export function CollaboratorsSection({
                     className="hidden lg:block tabular-nums font-display text-sm font-semibold"
                     style={{
                       color: isPlaying
-                        ? 'var(--ink-primary)'
-                        : 'var(--ink-muted)',
+                        ? 'var(--page-ink)'
+                        : 'var(--page-ink-muted)',
                     }}
                   >
                     {indexLabel}
@@ -287,7 +288,7 @@ export function CollaboratorsSection({
                       alt={`${track.title} — Rels B`}
                       loading="lazy"
                       decoding="async"
-                      className="w-12 h-12 rounded-[4px] object-cover shrink-0 border border-[var(--border-subtle)]"
+                      className="w-12 h-12 rounded-[4px] object-cover shrink-0 border border-[var(--page-border)]"
                     />
 
                     <button
@@ -303,10 +304,10 @@ export function CollaboratorsSection({
                             ? `Reproducir preview oficial de ${track.title}`
                             : `Play official preview of ${track.title}`
                       }
-                      className={`w-11 h-11 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)] ${
+                      className={`w-11 h-11 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)] ${
                         isPlaying
-                          ? 'bg-[var(--ink-primary)] border-transparent text-[var(--ink-dark)]'
-                          : 'bg-transparent border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-obsidian)]'
+                          ? 'bg-[var(--page-ink)] border-transparent text-[var(--ink-dark)]'
+                          : 'bg-transparent border-[var(--page-border)] text-[var(--page-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-obsidian)]'
                       }`}
                     >
                       {isPlaying ? (
@@ -323,37 +324,37 @@ export function CollaboratorsSection({
                   {/* Track title & optional featuring */}
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="lg:hidden tabular-nums font-display text-xs font-semibold text-[var(--ink-muted)] shrink-0">
+                      <span className="lg:hidden tabular-nums font-display text-xs font-semibold text-[var(--page-ink-muted)] shrink-0">
                         {indexLabel}
                       </span>
-                      <p className="m-0 font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug truncate">
+                      <p className="m-0 font-display text-lg sm:text-xl font-bold text-[var(--page-ink)] leading-snug truncate">
                         {track.title}
                       </p>
                     </div>
                     {track.featuring && (
-                      <p className="m-0 text-xs sm:text-sm mt-0.5 truncate text-[var(--ink-secondary)]">
+                      <p className="m-0 text-xs sm:text-sm mt-0.5 truncate text-[var(--page-ink-secondary)]">
                         {localizeFeaturing(track.featuring)}
                       </p>
                     )}
                     {/* Compact mobile metadata */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 lg:hidden text-xs text-[var(--ink-muted)]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 lg:hidden text-xs text-[var(--page-ink-muted)]">
                       <span className="tabular-nums">{track.year}</span>
                       <span>{localizeProject(track.project)}</span>
                     </div>
                   </div>
 
                   {/* Year (desktop) */}
-                  <span className="hidden lg:block tabular-nums text-sm text-[var(--ink-secondary)]">
+                  <span className="hidden lg:block tabular-nums text-sm text-[var(--page-ink-secondary)]">
                     {track.year}
                   </span>
 
                   {/* Project (desktop) */}
-                  <span className="hidden lg:block text-sm text-[var(--ink-secondary)] truncate">
+                  <span className="hidden lg:block text-sm text-[var(--page-ink-secondary)] truncate">
                     {localizeProject(track.project)}
                   </span>
 
                   {/* Editorial note */}
-                  <p className="m-0 col-span-3 lg:col-span-1 text-sm text-[var(--ink-muted)] leading-relaxed">
+                  <p className="m-0 col-span-3 lg:col-span-1 text-sm text-[var(--page-ink-muted)] leading-relaxed">
                     {track.note[lang]}
                   </p>
 
@@ -367,7 +368,7 @@ export function CollaboratorsSection({
                         ? `Escuchar ${track.title} en Spotify`
                         : `Listen to ${track.title} on Spotify`
                     }
-                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--border-subtle)] group-hover:border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
+                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-[var(--page-border)] group-hover:border-[var(--border-strong)] text-[var(--page-ink-secondary)] hover:text-[var(--page-ink)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)]"
                   >
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
@@ -376,10 +377,10 @@ export function CollaboratorsSection({
                   {isPlaying && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--border-subtle)] overflow-hidden"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--page-border)] overflow-hidden"
                     >
                       <div
-                        className="h-full w-full origin-left bg-[var(--ink-primary)] transition-transform duration-150 ease-linear"
+                        className="h-full w-full origin-left bg-[var(--page-ink)] transition-transform duration-150 ease-linear"
                         style={{
                           transform: `scaleX(${clampedProgress})`,
                         }}

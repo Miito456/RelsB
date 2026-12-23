@@ -18,6 +18,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
+import { AmbientScrollAtmosphere } from './components/AmbientScrollAtmosphere';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -266,12 +267,13 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-obsidian)' }}>
+    <div className="relative min-h-screen bg-transparent">
+      {/* z-0: Fixed monochrome mesh/aurora atmosphere + SVG grain interpolated via GSAP ScrollTrigger */}
+      <AmbientScrollAtmosphere />
+
       <a href="#main-content" className="skip-to-main">
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
-
-      <div aria-hidden="true" className="film-grain" />
 
       <Navbar
         lang={lang}
@@ -283,8 +285,8 @@ export default function App() {
         isLightSection={isLightSection}
       />
 
-      {/* No z-index on <main> so sections participate in root stacking context */}
-      <main id="main-content">
+      {/* z-10 content above fixed atmosphere; every child section declares data-theme="dark" | "light" with bg-transparent */}
+      <main id="main-content" className="relative z-10">
         {/* ACT I (BLACK): Full-bleed HD concert opening dissolving smoothly on scroll */}
         <ConcertHeroSection lang={lang} />
 
