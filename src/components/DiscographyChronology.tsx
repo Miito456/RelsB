@@ -9,7 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { Loader2, Pause, Play, RotateCw } from 'lucide-react';
+import { Loader2, Pause, Play, RotateCw, Volume2 } from 'lucide-react';
 
 function SpotifyIcon({ className }: { className?: string }) {
   return (
@@ -41,9 +41,11 @@ export interface DiscographyChronologyProps {
   onActiveAlbumChange: (album: AlbumItem) => void;
   playingTrackId: string | null;
   audioStatus: PlayerStatus;
+  deckMuted: boolean;
   onPlayAlbum: (album: AlbumItem) => void;
   onPlayTrackFromAlbum: (album: AlbumItem, track: AlbumTrackEntry, trackKey: string) => void;
   onStopSound: () => void;
+  onUnlockDeckAudio: () => void;
 }
 
 const TOTAL = CHRONOLOGICAL_DISCOGRAPHY.length;
@@ -232,7 +234,7 @@ function AlbumSlide({
       aria-hidden={!isActive}
       className="absolute inset-0 flex items-center will-change-[opacity]"
     >
-      {/* Full-Bleed Atmospheric Monochrome Album Backdrop (Cross-dissolves cleanly with slideOpacity) */}
+      {/* Full-Bleed Atmospheric Midnight Studio Album Wash (Translucent in center so 3D Cassette Deck shines behind) */}
       <motion.div
         aria-hidden="true"
         style={{ scale: bgScale }}
@@ -241,20 +243,20 @@ function AlbumSlide({
         <img
           src={album.coverImage}
           alt=""
-          className="w-full h-full object-cover object-center opacity-16 grayscale-[68%] contrast-125"
+          className="w-full h-full object-cover object-center opacity-22 grayscale-[55%] contrast-125"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(125deg, rgba(7,7,7,0.72) 0%, rgba(7,7,7,0.42) 46%, rgba(12,12,12,0.74) 100%)',
+              'linear-gradient(125deg, rgba(11,16,27,0.72) 0%, rgba(11,16,27,0.28) 48%, rgba(15,23,38,0.72) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(7,7,7,0.62) 0%, transparent 30%, rgba(7,7,7,0.78) 100%)',
+              'linear-gradient(180deg, rgba(11,16,27,0.58) 0%, transparent 32%, rgba(11,16,27,0.76) 100%)',
           }}
         />
       </motion.div>
@@ -312,7 +314,7 @@ function AlbumSlide({
                   className="album-face-back absolute inset-0 flex flex-col justify-between p-4 sm:p-5 border overflow-hidden"
                   style={{
                     borderRadius: 'var(--radius-sm)',
-                    backgroundColor: '#0c0c0c',
+                    backgroundColor: 'var(--bg-discog-surface)',
                     borderColor: `color-mix(in srgb, ${album.theme.accent} 55%, rgba(244,243,240,0.22))`,
                     boxShadow: 'var(--shadow-stage)',
                   }}
@@ -594,9 +596,11 @@ export function DiscographyChronology({
   onActiveAlbumChange,
   playingTrackId,
   audioStatus,
+  deckMuted,
   onPlayAlbum,
   onPlayTrackFromAlbum,
   onStopSound,
+  onUnlockDeckAudio,
 }: DiscographyChronologyProps) {
   const prefersReduced = Boolean(useReducedMotion());
   const trackRef = useRef<HTMLDivElement>(null);
@@ -711,8 +715,11 @@ export function DiscographyChronology({
     <section
       id="discografia"
       aria-label={UI_COPY.chronology.heading[lang]}
-      className="relative"
-      style={{ backgroundColor: 'transparent' }}
+      className="relative border-t"
+      style={{
+        backgroundColor: 'var(--bg-discog)',
+        borderColor: 'rgba(134, 175, 224, 0.16)',
+      }}
     >
       {/* Editorial Intro Header */}
       <div
@@ -805,7 +812,7 @@ export function DiscographyChronology({
             })}
           </nav>
 
-          {/* Bottom Progress Hairline + Spectrum + Mobile Prev/Next */}
+          {/* Bottom Progress Hairline + Deck Auto-Play Unlock + Spectrum + Mobile Prev/Next */}
           <div className="absolute bottom-5 inset-x-0 z-20 site-container flex items-center justify-between gap-4">
             <div className="flex-1 h-[2px] rounded-full overflow-hidden bg-white/15">
               <motion.div
@@ -816,6 +823,24 @@ export function DiscographyChronology({
                 className="h-full w-full origin-left will-change-transform"
               />
             </div>
+
+            {(audioStatus === 'blocked' || deckMuted) && (
+              <button
+                type="button"
+                onClick={onUnlockDeckAudio}
+                className="inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-full text-xs font-semibold border cursor-pointer shrink-0 interactive-lift"
+                style={{
+                  backgroundColor: 'var(--bg-discog-surface)',
+                  borderColor: currentAlbum.theme.accent,
+                  color: 'var(--ink-primary)',
+                }}
+              >
+                <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: currentAlbum.theme.accent }} />
+                <span>
+                  {lang === 'es' ? 'Activar casetera' : 'Enable deck audio'}
+                </span>
+              </button>
+            )}
 
             <canvas
               ref={canvasRef}

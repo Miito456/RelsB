@@ -10,7 +10,7 @@ export interface ActiveTrackInfo {
   mode: 'preview' | 'ambient';
 }
 
-export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'ambient-fallback';
+export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'ambient-fallback' | 'blocked';
 
 type StateListener = (state: PlayerSnapshot) => void;
 
@@ -35,9 +35,10 @@ class OfficialAudioController {
     if (!this.audio) {
       this.audio = new Audio();
       this.audio.preload = 'none';
-      this.audio.volume = 0.78;
+      this.audio.volume = 0.72;
 
       this.audio.addEventListener('playing', () => {
+        this.isPlaying = true;
         this.status = 'playing';
         this.emit();
       });
@@ -63,7 +64,6 @@ class OfficialAudioController {
       });
 
       this.audio.addEventListener('error', () => {
-        // Fallback smoothly to our Mediterranean Web Audio synth if stream fails
         if (this.track && this.isPlaying) {
           this.track = { ...this.track, mode: 'ambient' };
           this.status = 'ambient-fallback';
@@ -98,7 +98,6 @@ class OfficialAudioController {
   }
 
   public playTrack(track: Omit<ActiveTrackInfo, 'mode'>) {
-    // Toggle off if clicking the exact active playing track
     if (this.isPlaying && this.track?.id === track.id) {
       this.stop();
       return;
@@ -139,30 +138,45 @@ class OfficialAudioController {
     this.emit();
   }
 
-  public playAmbientMood(mood: SonicMood, label: string, coverImage: string) {
-    const targetId = `mood-${mood}`;
-    // Toggle off cleanly when clicking the active mood again (fixes F5)
-    if (this.isPlaying && this.track?.id === targetId) {
-      this.stop();
+  // Used by the 3D Cassette Deck when scrolling into / across Discografía.
+  // Never toggles off if already playing the same album; surfaces 'blocked' cleanly if browser
+  // autoplay policy requires one initial user tap.
+  public playAutoDeckTrack(track: Omit<ActiveTrackInfo, 'mode'>) {
+    if (this.isPlaying && this.track?.id === track.id) {
       return;
     }
 
+    ambientEngine.stop();
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;
     }
-    this.track = {
-      id: targetId,
-      title: label,
-      subtitle: 'Web Audio — Atmósfera',
-      coverImage,
-      mood,
-      mode: 'ambient',
-    };
+
     this.progress = 0;
+
+    if (track.previewUrl) {
+      const audioEl = this.ensureAudioElement();
+      if (audioEl) {
+        this.track = { ...track, mode: 'preview' };
+        this.isPlaying = true;
+        this.status = 'loading';
+        audioEl.src = track.previewUrl;
+        void audioEl.play().catch(() => {
+          // Browser blocked unmuted autoplay prior to first user click
+          this.isPlaying = false;
+          this.status = 'blocked';
+          this.emit();
+        });
+        this.emit();
+        return;
+      }
+    }
+
+    // For Change or Die (2014 EP without Apple Music stream), play warm 90s boom-bap synth
+    this.track = { ...track, mode: 'ambient' };
     this.isPlaying = true;
     this.status = 'playing';
-    ambientEngine.start(mood);
+    ambientEngine.start(track.mood);
     this.emit();
   }
 

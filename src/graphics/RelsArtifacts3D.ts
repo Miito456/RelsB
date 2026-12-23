@@ -6,6 +6,14 @@ export interface RelsArtifactsBundle {
     leftReel: THREE.Object3D;
     rightReel: THREE.Object3D;
   };
+  cassetteDeck: {
+    group: THREE.Group;
+    doorPivot: THREE.Group;
+    slotAnchor: THREE.Object3D;
+    playLedMat: THREE.MeshStandardMaterial;
+    vuNeedleL: THREE.Object3D;
+    vuNeedleR: THREE.Object3D;
+  };
   vinyl: {
     group: THREE.Group;
     discMesh: THREE.Group;
@@ -238,6 +246,232 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
   });
 
   // =========================================================================
+  // 1B. HI-FI ANALOG CASSETTE DECK ("VIDEOCASETERA") 3D
+  //     Receives the Beatmaker Cassette entering Discografía, plays & ejects
+  // =========================================================================
+  const deckGroup = new THREE.Group();
+
+  const deckChassisMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x1a1d24,
+      metalness: 0.72,
+      roughness: 0.28,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.35,
+    })
+  );
+
+  const deckFaceplateMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x262c38,
+      metalness: 0.84,
+      roughness: 0.24,
+    })
+  );
+
+  const deckRecessMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x090b0f,
+      metalness: 0.25,
+      roughness: 0.6,
+    })
+  );
+
+  // Main brushed gunmetal chassis body (leaves front-left recessed bay open)
+  const deckBackBody = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(3.8, 2.02, 1.02)),
+    deckChassisMat
+  );
+  deckBackBody.position.set(0, 0, -0.18);
+  deckGroup.add(deckBackBody);
+
+  // Top bezel & bottom plinth of front face
+  const topBezel = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(3.84, 0.24, 0.42)),
+    deckFaceplateMat
+  );
+  topBezel.position.set(0, 0.89, 0.48);
+  deckGroup.add(topBezel);
+
+  const bottomBezel = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(3.84, 0.28, 0.42)),
+    deckFaceplateMat
+  );
+  bottomBezel.position.set(0, -0.87, 0.48);
+  deckGroup.add(bottomBezel);
+
+  // Left pillar flanking the cassette bay
+  const leftPillar = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.24, 1.54, 0.42)),
+    deckFaceplateMat
+  );
+  leftPillar.position.set(-1.8, 0.02, 0.48);
+  deckGroup.add(leftPillar);
+
+  // Right control console section (VU meters, PLAY LED, chrome transport keys, knob)
+  const rightConsole = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(1.18, 1.54, 0.42)),
+    deckFaceplateMat
+  );
+  rightConsole.position.set(1.33, 0.02, 0.48);
+  deckGroup.add(rightConsole);
+
+  // Dark inner backing wall of the cassette bay
+  const bayBacking = new THREE.Mesh(
+    trackGeo(new THREE.PlaneGeometry(2.38, 1.52)),
+    deckRecessMat
+  );
+  bayBacking.position.set(-0.48, 0.02, 0.34);
+  deckGroup.add(bayBacking);
+
+  // Dual internal chrome capstan drive spindles visible inside the bay
+  const capstanGeo = trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.16, 20));
+  const capstanL = new THREE.Mesh(capstanGeo, brushedChromeMat);
+  capstanL.rotation.x = Math.PI / 2;
+  capstanL.position.set(-0.9, 0.1, 0.38);
+  const capstanR = new THREE.Mesh(capstanGeo, brushedChromeMat);
+  capstanR.rotation.x = Math.PI / 2;
+  capstanR.position.set(-0.06, 0.1, 0.38);
+  deckGroup.add(capstanL, capstanR);
+
+  // Exact target anchor inside the bay where the 3D cassette docks
+  const slotAnchor = new THREE.Object3D();
+  slotAnchor.position.set(-0.48, 0.02, 0.49);
+  deckGroup.add(slotAnchor);
+
+  // Hinged Smoked-Glass Cassette Bay Door (pivots outward from bottom edge!)
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(-0.48, -0.72, 0.68);
+  deckGroup.add(doorPivot);
+
+  const doorGlassMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x0e131c,
+      metalness: 0.25,
+      roughness: 0.1,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      transparent: true,
+      opacity: 0.38,
+    })
+  );
+
+  const doorGlass = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(2.34, 1.46, 0.04)),
+    doorGlassMat
+  );
+  doorGlass.position.set(0, 0.74, 0);
+  doorPivot.add(doorGlass);
+
+  // Brushed chrome top & bottom bars framing the hinged door
+  const doorTopBar = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(2.38, 0.08, 0.06)),
+    brushedChromeMat
+  );
+  doorTopBar.position.set(0, 1.44, 0.01);
+  const doorBottomBar = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(2.38, 0.08, 0.06)),
+    brushedChromeMat
+  );
+  doorBottomBar.position.set(0, 0.04, 0.01);
+  const doorLeftBar = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.06, 1.46, 0.06)),
+    brushedChromeMat
+  );
+  doorLeftBar.position.set(-1.16, 0.74, 0.01);
+  const doorRightBar = new THREE.Mesh(
+    trackGeo(new THREE.BoxGeometry(0.06, 1.46, 0.06)),
+    brushedChromeMat
+  );
+  doorRightBar.position.set(1.16, 0.74, 0.01);
+  doorPivot.add(doorTopBar, doorBottomBar, doorLeftBar, doorRightBar);
+
+  // Warm illuminated analog VU meters on right console
+  const vuBackMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x2a2012,
+      emissive: 0x996524,
+      emissiveIntensity: 0.7,
+      roughness: 0.4,
+    })
+  );
+  const vuGeo = trackGeo(new THREE.PlaneGeometry(0.42, 0.28));
+  const vuLeft = new THREE.Mesh(vuGeo, vuBackMat);
+  vuLeft.position.set(1.08, 0.46, 0.7);
+  const vuRight = new THREE.Mesh(vuGeo, vuBackMat);
+  vuRight.position.set(1.58, 0.46, 0.7);
+  deckGroup.add(vuLeft, vuRight);
+
+  const needleMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xffd78c,
+      emissive: 0xffb347,
+      emissiveIntensity: 0.65,
+      roughness: 0.3,
+    })
+  );
+  const createVuNeedle = (cx: number) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(cx, 0.34, 0.71);
+    const bar = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.018, 0.22, 0.01)),
+      needleMat
+    );
+    bar.position.set(0, 0.11, 0);
+    pivot.add(bar);
+    pivot.rotation.z = 0.48;
+    return pivot;
+  };
+  const vuNeedleL = createVuNeedle(1.08);
+  const vuNeedleR = createVuNeedle(1.58);
+  deckGroup.add(vuNeedleL, vuNeedleR);
+
+  // PLAY status LED (lights bright warm amber-gold when cassette is docked & playing)
+  const playLedMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x2c3038,
+      emissive: 0x52f29b,
+      emissiveIntensity: 0.0,
+      roughness: 0.2,
+    })
+  );
+  const playLed = new THREE.Mesh(
+    trackGeo(new THREE.SphereGeometry(0.055, 16, 16)),
+    playLedMat
+  );
+  playLed.position.set(1.02, 0.04, 0.7);
+  deckGroup.add(playLed);
+
+  // Brushed aluminum rotary level knob
+  const knobGeo = trackGeo(new THREE.CylinderGeometry(0.18, 0.19, 0.18, 28));
+  const knob = new THREE.Mesh(knobGeo, brushedChromeMat);
+  knob.rotation.x = Math.PI / 2;
+  knob.position.set(1.52, -0.02, 0.76);
+  deckGroup.add(knob);
+
+  // 5 mechanical chrome transport keys (PLAY / STOP / REW / FF / EJECT)
+  const keyGeo = trackGeo(new THREE.BoxGeometry(0.15, 0.2, 0.14));
+  for (let i = 0; i < 5; i += 1) {
+    const keyMesh = new THREE.Mesh(keyGeo, i === 1 ? warmGoldMat : brushedChromeMat);
+    keyMesh.position.set(0.95 + i * 0.19, -0.48, 0.73);
+    deckGroup.add(keyMesh);
+  }
+
+  // 4 machined aluminum feet
+  const footGeo = trackGeo(new THREE.CylinderGeometry(0.16, 0.18, 0.12, 18));
+  const footOffsets: [number, number][] = [
+    [-1.55, 0.35],
+    [1.55, 0.35],
+    [-1.55, -0.45],
+    [1.55, -0.45],
+  ];
+  footOffsets.forEach(([fx, fz]) => {
+    const foot = new THREE.Mesh(footGeo, brushedChromeMat);
+    foot.position.set(fx, -1.06, fz);
+    deckGroup.add(foot);
+  });
+
+  // =========================================================================
   // 2. 12-INCH MICRO-GROOVED VINYL LP 3D (Act III — Discografía)
   //    Center label updates dynamically with the active Rels B album cover!
   // =========================================================================
@@ -423,6 +657,14 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
       group: cassetteGroup,
       leftReel,
       rightReel,
+    },
+    cassetteDeck: {
+      group: deckGroup,
+      doorPivot,
+      slotAnchor,
+      playLedMat,
+      vuNeedleL,
+      vuNeedleR,
     },
     vinyl: {
       group: vinylGroup,

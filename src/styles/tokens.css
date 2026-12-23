@@ -1,14 +1,34 @@
 :root {
-  /* 35mm Silver-Gelatin Monochrome Nocturne + Complementary Mallorcan Limestone */
-  --bg-obsidian: #070707;
-  --bg-surface: #101010;
-  --bg-elevated: #181817;
+  /* Distinct Complementary Editorial Palettes Across All 6 Acts */
+  --bg-obsidian: #080706;
+  --bg-surface: #12100e;
+  --bg-elevated: #1c1916;
+
+  /* Act II: Warm Mallorcan Limestone */
   --bg-limestone: #f4eee4;
   --bg-limestone-soft: #eae2d5;
+  --accent-terracotta: #9e4b28;
+
+  /* Act III: Deep Midnight Vinyl Studio (cool navy-obsidian contrasting with warm limestone) */
+  --bg-discog: #0b101b;
+  --bg-discog-surface: #131b2b;
+
+  /* Act IV: Warm Espresso Bronze & Antique Gold (Hazañas & World Map) */
+  --bg-achievements: #18110c;
+  --bg-achievements-surface: #241a13;
+  --accent-gold: #e5b869;
+
+  /* Act V: Deep Balearic Sea-Teal Nocturne (Colaboraciones) */
+  --bg-collabs: #0b171c;
+  --bg-collabs-surface: #12242b;
+  --accent-sea: #86cde0;
+
+  /* Finale: Pure 35mm Silver-Gelatin Pitch Black ("gracias x venir / os amo <3") */
+  --bg-finale: #060606;
 
   /* Dynamic Subtle Album Whisper Tokens */
-  --era-bg: #070707;
-  --era-surface: #101010;
+  --era-bg: #0b101b;
+  --era-surface: #131b2b;
   --era-accent: #f4f3f0;
   --era-secondary: #c8c6c1;
   --era-ink-on-accent: #090909;
@@ -17,15 +37,15 @@
   /* Ink — High-Contrast Silver/Ivory on Dark & Espresso on Limestone */
   --ink-primary: #f4f3f0;
   --ink-secondary: #c7c5c0;
-  --ink-muted: #9e9d98;
+  --ink-muted: #a1a09b;
   --ink-dark: #13110f;
   --ink-dark-secondary: #433c36;
   --ink-dark-muted: #5a5149;
 
   /* Hairlines & Borders */
-  --border-subtle: rgba(244, 243, 240, 0.13);
+  --border-subtle: rgba(244, 243, 240, 0.14);
   --border-strong: rgba(244, 243, 240, 0.3);
-  --border-warm: color-mix(in srgb, var(--era-accent) 48%, rgba(244, 243, 240, 0.2));
+  --border-warm: color-mix(in srgb, var(--era-accent) 48%, rgba(244, 243, 240, 0.22));
   --border-dark-subtle: rgba(19, 17, 15, 0.15);
   --border-dark-strong: rgba(19, 17, 15, 0.32);
 

@@ -9,51 +9,37 @@ import {
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ARTIST_QUOTES, UI_COPY, type Lang } from '../data/artistData';
 
-interface CoordinateItem {
-  id: string;
-  label: { es: string; en: string };
-  value: { es: string; en: string };
+interface QuoteVisualMeta {
+  tabLabel: string;
+  image: string;
+  caption: { es: string; en: string };
 }
 
-const BIO_COORDINATES: CoordinateItem[] = [
-  {
-    id: 'birth',
-    label: { es: 'Nacimiento', en: 'Born' },
-    value: {
-      es: '18 oct 1993, Palma de Mallorca',
-      en: 'Oct 18, 1993, Palma de Mallorca',
+const QUOTE_VISUALS: Record<string, QuoteVisualMeta> = {
+  'quote-mama': {
+    tabLabel: 'Foro Sol',
+    image: '/images/user/rels-forosol-press.jpg',
+    caption: {
+      es: 'Presentación del histórico concierto del 6 de mayo en el Foro Sol, CDMX',
+      en: 'Press conference for the historic May 6 Foro Sol show in Mexico City',
     },
   },
-  {
-    id: 'origin',
-    label: { es: 'Origen', en: 'Origin' },
-    value: {
-      es: 'Son Gotleu, Rels Beats',
-      en: 'Son Gotleu, Rels Beats',
+  'quote-dreams': {
+    tabLabel: 'El País',
+    image: '/images/user/rels-backstage-crown.jpg',
+    caption: {
+      es: 'Entre bastidores durante su gira mundial de arenas y estadios',
+      en: 'Backstage during his global arena and stadium run',
     },
   },
-  {
-    id: 'structure',
-    label: { es: 'Estructura', en: 'Structure' },
-    value: {
-      es: 'Flakk Team & Dale Play',
-      en: 'Flakk Team & Dale Play',
+  'quote-freedom': {
+    tabLabel: 'Forbes',
+    image: '/images/user/rels-forbes-cover.jpg',
+    caption: {
+      es: 'Portada de Forbes España — Los 100 españoles más creativos en el mundo de los negocios',
+      en: 'Forbes Spain cover — 100 most creative Spaniards in business',
     },
   },
-  {
-    id: 'reach',
-    label: { es: 'Alcance', en: 'Reach' },
-    value: {
-      es: '+14.500M streams en Spotify',
-      en: '14.5B+ Spotify streams',
-    },
-  },
-];
-
-const QUOTE_TAB_LABELS: Record<string, string> = {
-  'quote-mama': 'Foro Sol',
-  'quote-dreams': 'El País',
-  'quote-freedom': 'Forbes',
 };
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -75,47 +61,44 @@ export function BiographySection({ lang }: { lang: Lang }) {
     offset: ['start end', 'end start'],
   });
 
-  // Scroll-scrubbed horizontal drift, subtle scale, and opacity on the main editorial heading
   const headingX = useTransform(
     primaryProgress,
     [0.05, 0.85],
-    shouldReduceMotion ? [0, 0] : [-26, 20]
+    shouldReduceMotion ? [0, 0] : [-22, 18]
   );
   const headingScale = useTransform(
     primaryProgress,
     [0.05, 0.45, 0.9],
-    shouldReduceMotion ? [1, 1, 1] : [0.975, 1, 1.015]
+    shouldReduceMotion ? [1, 1, 1] : [0.98, 1, 1.01]
   );
   const headingOpacity = useTransform(
     primaryProgress,
-    [0, 0.22, 0.82, 1],
-    shouldReduceMotion ? [1, 1, 1, 1] : [0.42, 1, 1, 0.82]
+    [0, 0.22, 0.85, 1],
+    shouldReduceMotion ? [1, 1, 1, 1] : [0.45, 1, 1, 0.85]
   );
 
-  // Scroll-scrubbed darkroom curtain clipPath + vertical parallax on the primary monochrome portrait
   const primaryClipPath = useTransform(
     primaryProgress,
-    [0.04, 0.36],
+    [0.04, 0.34],
     shouldReduceMotion
       ? ['inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)']
-      : ['inset(12% 0% 12% 0%)', 'inset(0% 0% 0% 0%)']
+      : ['inset(10% 0% 10% 0%)', 'inset(0% 0% 0% 0%)']
   );
   const primaryImageY = useTransform(
     primaryProgress,
     [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['-7%', '7%']
+    shouldReduceMotion ? ['0%', '0%'] : ['-6%', '6%']
   );
   const primaryImageScale = useTransform(
     primaryProgress,
     [0, 1],
-    shouldReduceMotion ? [1, 1] : [1.16, 1.07]
+    shouldReduceMotion ? [1, 1] : [1.14, 1.05]
   );
 
-  // Opposing vertical scroll parallax + subtle scale drift for the full-color museum-print diptych
   const leftFigureY = useTransform(
     diptychProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [22, -22]
+    shouldReduceMotion ? [0, 0] : [20, -20]
   );
   const leftImageY = useTransform(
     diptychProgress,
@@ -125,31 +108,30 @@ export function BiographySection({ lang }: { lang: Lang }) {
   const leftImageScale = useTransform(
     diptychProgress,
     [0, 1],
-    shouldReduceMotion ? [1, 1] : [1.13, 1.05]
+    shouldReduceMotion ? [1, 1] : [1.12, 1.04]
   );
 
   const rightFigureY = useTransform(
     diptychProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [-30, 30]
+    shouldReduceMotion ? [0, 0] : [-28, 28]
   );
   const rightImageY = useTransform(
     diptychProgress,
     [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['6%', '-6%']
+    shouldReduceMotion ? ['0%', '0%'] : ['5%', '-5%']
   );
   const rightImageScale = useTransform(
     diptychProgress,
     [0, 1],
-    shouldReduceMotion ? [1, 1] : [1.06, 1.14]
+    shouldReduceMotion ? [1, 1] : [1.05, 1.13]
   );
 
   const activeQuote = ARTIST_QUOTES[quoteIndex] ?? ARTIST_QUOTES[0];
+  const activeVisual = QUOTE_VISUALS[activeQuote.id] ?? QUOTE_VISUALS['quote-mama'];
 
   const handlePrevQuote = () => {
-    setQuoteIndex(
-      (prev) => (prev - 1 + ARTIST_QUOTES.length) % ARTIST_QUOTES.length
-    );
+    setQuoteIndex((prev) => (prev - 1 + ARTIST_QUOTES.length) % ARTIST_QUOTES.length);
   };
 
   const handleNextQuote = () => {
@@ -166,12 +148,11 @@ export function BiographySection({ lang }: { lang: Lang }) {
       }}
     >
       <div className="site-container relative z-10">
-        {/* Chapter I Opening Spread: Architectural Prose + Tall Monochrome Portrait */}
+        {/* Opening Monograph Spread: Architectural Prose + Tall Monochrome Portrait */}
         <div
           ref={primarySpreadRef}
           className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-12 lg:gap-16 xl:gap-20 items-start"
         >
-          {/* Left Column: Monumental Display Title + Pure Editorial Prose */}
           <div className="min-w-0 flex flex-col">
             <div className="overflow-hidden py-1">
               <motion.h2
@@ -221,7 +202,6 @@ export function BiographySection({ lang }: { lang: Lang }) {
             </motion.div>
           </div>
 
-          {/* Right Column: Primary Editorial Centerpiece (Monochrome Portrait with Scrubbed Curtain Reveal) */}
           <figure className="m-0 min-w-0 w-full">
             <motion.div
               style={{
@@ -238,8 +218,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   src="/images/user/rels-editorial-bw.jpg"
                   alt={
                     lang === 'es'
-                      ? 'Retrato editorial en blanco y negro de Daniel Heredia Vidal (Rels B) con chaqueta oscura'
-                      : 'Monochrome editorial portrait of Daniel Heredia Vidal (Rels B) in a dark jacket'
+                      ? 'Retrato editorial en blanco y negro de Daniel Heredia Vidal (Rels B)'
+                      : 'Monochrome editorial portrait of Daniel Heredia Vidal (Rels B)'
                   }
                   loading="lazy"
                   decoding="async"
@@ -261,69 +241,18 @@ export function BiographySection({ lang }: { lang: Lang }) {
           </figure>
         </div>
 
-        {/* Biographical Hairline Coordinates Ledger (Zero Boxes) */}
-        <dl
-          className="mt-20 lg:mt-28 m-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b"
-          style={{ borderColor: 'var(--border-dark-subtle)' }}
-        >
-          {BIO_COORDINATES.map((item, idx) => {
-            const dividerClasses = [
-              idx < 3 ? 'border-b' : '',
-              idx < 2 ? 'sm:border-b' : 'sm:border-b-0',
-              idx % 2 === 0 ? 'sm:border-r sm:pr-6' : 'sm:pl-6',
-              'lg:border-b-0',
-              idx < 3 ? 'lg:border-r lg:pr-6' : 'lg:border-r-0 lg:pr-0',
-              idx > 0 ? 'lg:pl-6' : 'lg:pl-0',
-            ]
-              .filter(Boolean)
-              .join(' ');
-
-            return (
-              <motion.div
-                key={item.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.55,
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
-                  ease: EASE_EXPO,
-                }}
-                className={`py-6 lg:py-7 flex flex-col gap-2 min-w-0 ${dividerClasses}`}
-                style={{ borderColor: 'var(--border-dark-subtle)' }}
-              >
-                <dt
-                  className="text-sm font-normal"
-                  style={{ color: 'var(--ink-dark-muted)' }}
-                >
-                  {item.label[lang]}
-                </dt>
-                <dd
-                  className="m-0 font-display font-bold text-lg sm:text-[1.15rem] tracking-[-0.02em] leading-snug tabular-nums"
-                  style={{ color: 'var(--ink-dark)' }}
-                >
-                  {item.value[lang]}
-                </dd>
-              </motion.div>
-            );
-          })}
-        </dl>
-
-        {/* Horizontal Scroll-Parallax Diptych — Warm Limestone Editorial Gallery */}
+        {/* Horizontal Scroll-Parallax Diptych */}
         <div
           ref={diptychRef}
           className="mt-20 lg:mt-32 py-4 md:py-10 grid grid-cols-1 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 items-end"
         >
-          {/* Left Photo: Mallorca Palms & Smiley Palm Tattoo */}
           <motion.figure
             style={{ y: leftFigureY }}
             className="m-0 min-w-0 w-full will-change-transform"
           >
             <div
               className="overflow-hidden aspect-square w-full rounded-[4px]"
-              style={{
-                backgroundColor: 'var(--bg-limestone-soft)',
-              }}
+              style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
             >
               <motion.div
                 style={{ y: leftImageY, scale: leftImageScale }}
@@ -333,8 +262,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   src="/images/user/rels-mallorca-smiley.jpg"
                   alt={
                     lang === 'es'
-                      ? 'Rels B sonriendo bajo palmeras en Palma de Mallorca mostrando el tatuaje de carita feliz en la palma de la mano'
-                      : 'Rels B smiling under palm trees in Palma de Mallorca showing the smiley-face tattoo on his palm'
+                      ? 'Rels B sonriendo bajo palmeras en Palma de Mallorca mostrando su tatuaje en la palma'
+                      : 'Rels B smiling under palms in Palma de Mallorca showing his palm tattoo'
                   }
                   loading="lazy"
                   decoding="async"
@@ -356,16 +285,13 @@ export function BiographySection({ lang }: { lang: Lang }) {
             </figcaption>
           </motion.figure>
 
-          {/* Right Photo: Glacial Horizon Counter-Parallax Portrait */}
           <motion.figure
             style={{ y: rightFigureY }}
             className="m-0 min-w-0 w-full md:pb-10 lg:pb-16 will-change-transform"
           >
             <div
               className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
-              style={{
-                backgroundColor: 'var(--bg-limestone-soft)',
-              }}
+              style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
             >
               <motion.div
                 style={{ y: rightImageY, scale: rightImageScale }}
@@ -375,8 +301,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   src="/images/user/rels-snow-horizon.jpg"
                   alt={
                     lang === 'es'
-                      ? 'Retrato de perfil de Rels B frente a un horizonte nevado bajo el cielo despejado'
-                      : 'Profile portrait of Rels B against a crisp glacial snow horizon under a clear sky'
+                      ? 'Retrato de perfil de Rels B frente a un horizonte nevado'
+                      : 'Profile portrait of Rels B against a snow horizon'
                   }
                   loading="lazy"
                   decoding="async"
@@ -399,29 +325,23 @@ export function BiographySection({ lang }: { lang: Lang }) {
           </motion.figure>
         </div>
 
-        {/* Giant Verified Quotes Moment (Full-Width Hairline-Delimited Limestone Edition) */}
+        {/* Illustrated Press & Quotes Spread (Paired with Real Foro Sol, Forbes & Backstage Photos!) */}
         <div
           className="mt-20 lg:mt-32 pt-10 lg:pt-14 pb-12 lg:pb-16 border-t border-b"
           style={{ borderColor: 'var(--border-dark-subtle)' }}
         >
-          {/* Editorial Source Tabs + Prev/Next 44x44 Controls */}
           <div
             className="flex flex-wrap items-center justify-between gap-6 pb-8 border-b"
             style={{ borderColor: 'var(--border-dark-subtle)' }}
           >
             <div
               role="tablist"
-              aria-label={
-                lang === 'es'
-                  ? 'Seleccionar cita verificada'
-                  : 'Select verified quote'
-              }
+              aria-label={lang === 'es' ? 'Seleccionar testimonio' : 'Select editorial quote'}
               className="flex flex-wrap items-center gap-6 sm:gap-8"
             >
               {ARTIST_QUOTES.map((quote, idx) => {
                 const isCurrent = idx === quoteIndex;
-                const tabLabel =
-                  QUOTE_TAB_LABELS[quote.id] ?? quote.source[lang];
+                const meta = QUOTE_VISUALS[quote.id];
 
                 return (
                   <button
@@ -433,15 +353,11 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     className="min-h-[44px] py-2 text-sm sm:text-base font-medium border-b-2 cursor-pointer transition-colors duration-200 hover:text-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-dark)]"
                     style={{
                       backgroundColor: 'transparent',
-                      borderColor: isCurrent
-                        ? 'var(--ink-dark)'
-                        : 'transparent',
-                      color: isCurrent
-                        ? 'var(--ink-dark)'
-                        : 'var(--ink-dark-muted)',
+                      borderColor: isCurrent ? 'var(--accent-terracotta)' : 'transparent',
+                      color: isCurrent ? 'var(--ink-dark)' : 'var(--ink-dark-muted)',
                     }}
                   >
-                    {tabLabel}
+                    {meta?.tabLabel ?? quote.source[lang]}
                   </button>
                 );
               })}
@@ -452,17 +368,14 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 className="text-sm tabular-nums mr-2"
                 style={{ color: 'var(--ink-dark-muted)' }}
               >
-                {String(quoteIndex + 1).padStart(2, '0')} /{' '}
-                {String(ARTIST_QUOTES.length).padStart(2, '0')}
+                {String(quoteIndex + 1).padStart(2, '0')} / {String(ARTIST_QUOTES.length).padStart(2, '0')}
               </span>
 
               <button
                 type="button"
                 onClick={handlePrevQuote}
-                aria-label={
-                  lang === 'es' ? 'Cita anterior' : 'Previous quote'
-                }
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
+                aria-label={lang === 'es' ? 'Cita anterior' : 'Previous quote'}
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)]"
                 style={{
                   borderColor: 'var(--border-dark-subtle)',
                   color: 'var(--ink-dark)',
@@ -476,7 +389,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={handleNextQuote}
                 aria-label={lang === 'es' ? 'Siguiente cita' : 'Next quote'}
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)]"
                 style={{
                   borderColor: 'var(--border-dark-subtle)',
                   color: 'var(--ink-dark)',
@@ -488,41 +401,61 @@ export function BiographySection({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* Monumental Serif Quote Stage */}
-          <div
-            className="pt-10 lg:pt-14 min-h-[210px] sm:min-h-[240px] lg:min-h-[270px]"
-            aria-live="polite"
-          >
+          <div className="pt-10 lg:pt-14" aria-live="polite">
             <AnimatePresence mode="wait">
-              <motion.figure
+              <motion.div
                 key={activeQuote.id}
-                initial={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }
-                }
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }
-                }
-                transition={{ duration: 0.38, ease: EASE_EXPO }}
-                className="m-0 flex flex-col gap-6 lg:gap-8"
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                transition={{ duration: 0.42, ease: EASE_EXPO }}
+                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] gap-8 lg:gap-14 items-center"
               >
-                <blockquote
-                  className="font-serif-editorial m-0 leading-[1.12] tracking-[-0.015em] max-w-[60rem]"
-                  style={{
-                    fontSize: 'clamp(2rem, 4.2vw, 3.5rem)',
-                    color: 'var(--ink-dark)',
-                  }}
-                >
-                  {activeQuote.text[lang]}
-                </blockquote>
+                {/* Matching Real Press / Concert Photograph */}
+                <figure className="m-0 min-w-0 w-full max-w-[400px]">
+                  <div
+                    className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
+                    style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
+                  >
+                    <img
+                      src={activeVisual.image}
+                      alt={activeVisual.caption[lang]}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <figcaption
+                    className="mt-3 pt-2.5 border-t text-xs sm:text-sm leading-snug"
+                    style={{
+                      borderColor: 'var(--border-dark-subtle)',
+                      color: 'var(--ink-dark-muted)',
+                    }}
+                  >
+                    {activeVisual.caption[lang]}
+                  </figcaption>
+                </figure>
 
-                <figcaption
-                  className="text-sm sm:text-base leading-relaxed"
-                  style={{ color: 'var(--ink-dark-muted)' }}
-                >
-                  {activeQuote.source[lang]}
-                </figcaption>
-              </motion.figure>
+                {/* Monumental Serif Quote */}
+                <figure className="m-0 flex flex-col gap-6 lg:gap-8 min-w-0">
+                  <blockquote
+                    className="font-serif-editorial m-0 leading-[1.12] tracking-[-0.015em]"
+                    style={{
+                      fontSize: 'clamp(1.9rem, 3.8vw, 3.35rem)',
+                      color: 'var(--ink-dark)',
+                    }}
+                  >
+                    {activeQuote.text[lang]}
+                  </blockquote>
+
+                  <figcaption
+                    className="text-sm sm:text-base font-medium leading-relaxed"
+                    style={{ color: 'var(--accent-terracotta)' }}
+                  >
+                    {activeQuote.source[lang]}
+                  </figcaption>
+                </figure>
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>

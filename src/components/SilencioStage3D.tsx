@@ -5,6 +5,7 @@ import { buildRelsArtifacts, type RelsArtifactsBundle } from '../graphics/RelsAr
 
 interface SilencioStage3DProps {
   activeAlbumCover: string;
+  isDeckPlaying: boolean;
 }
 
 function clamp01(v: number): number {
@@ -64,12 +65,17 @@ function applySmooth(
   group.visible = current.scale > 0.02;
 }
 
-export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DProps) {
+export default function SilencioStage3D({
+  activeAlbumCover,
+  isDeckPlaying,
+}: SilencioStage3DProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const artifactsRef = useRef<RelsArtifactsBundle | null>(null);
   const latestCoverRef = useRef<string>(activeAlbumCover);
+  const isPlayingRef = useRef<boolean>(isDeckPlaying);
 
   latestCoverRef.current = activeAlbumCover;
+  isPlayingRef.current = isDeckPlaying;
 
   useEffect(() => {
     if (artifactsRef.current && activeAlbumCover) {
@@ -103,7 +109,7 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
 
     const scene = new THREE.Scene();
 
-    // Realistic studio softbox reflections (Silencio.es studio finish)
+    // Realistic studio softbox reflections
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmrem.fromScene(roomEnv, 0.04);
@@ -119,13 +125,13 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
     camera.position.set(0, 0, 6.4);
 
     // 3-Point Cinema Studio Lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.62));
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.3);
+    const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.35);
     keyLight.position.set(5, 6, 7);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd4e2ff, 1.05);
+    const fillLight = new THREE.DirectionalLight(0xd4e2ff, 1.1);
     fillLight.position.set(-6, 2, 5);
     scene.add(fillLight);
 
@@ -133,7 +139,6 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
     rimLight.position.set(0, -4, -4);
     scene.add(rimLight);
 
-    // Build all 4 real-image Rels B 3D artifacts
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const artifacts = buildRelsArtifacts(maxAniso);
     artifactsRef.current = artifacts;
@@ -142,18 +147,24 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
     const stageRoot = new THREE.Group();
     scene.add(stageRoot);
 
-    const { cassette, vinyl, chromeStar, platinumPlaque } = artifacts;
+    const { cassette, cassetteDeck, vinyl, chromeStar, platinumPlaque } = artifacts;
     stageRoot.add(
       cassette.group,
+      cassetteDeck.group,
       vinyl.group,
       chromeStar.group,
       platinumPlaque.group
     );
 
     const stCassette = createSmoothState(2.2, 0.8, -1);
-    const stVinyl = createSmoothState(2.6, -1, -1);
+    const stDeck = createSmoothState(2.2, -2.5, -1.6);
+    const stVinyl = createSmoothState(2.6, -1, -1.6);
     const stStar = createSmoothState(-2.2, 0.8, -1);
     const stPlaque = createSmoothState(2.2, 0.6, -1);
+
+    let currentDoorAngle = 0;
+    const slotLocalVec = new THREE.Vector3();
+    const slotStageVec = new THREE.Vector3();
 
     // Subtle pointer sway
     const pointerTarget = { x: 0, y: 0 };
@@ -180,120 +191,216 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
       rafId = window.requestAnimationFrame(animate);
       const dt = Math.min(0.05, clock.getDelta());
       const elapsed = clock.elapsedTime;
-      const damp = prefersReduced ? 1 : 0.12;
+      const damp = prefersReduced ? 1 : 0.13;
 
       const w = window.innerWidth;
-      const vScale = w < 640 ? 0.52 : w < 1024 ? 0.72 : 0.86;
-      const xSpan = w < 640 ? 0.95 : w < 1024 ? 1.85 : 2.65;
+      const vh = window.innerHeight || 900;
+      const vScale = w < 640 ? 0.5 : w < 1024 ? 0.68 : 0.84;
+      const xSpan = w < 640 ? 0.92 : w < 1024 ? 1.8 : 2.58;
 
-      // Live section DOM queries
       const bioEl = document.getElementById('biografia');
       const discogEl = document.getElementById('discografia');
       const hazanasEl = document.getElementById('hazanas');
       const collabsEl = document.getElementById('colaboraciones');
 
       // -----------------------------------------------------------------------
-      // 1. BEATMAKER CASSETTE 3D (#biografia) — glides gracefully behind prose & portraits
+      // 1. BEATMAKER CASSETTE + HI-FI CASSETTE DECK ("VIDEOCASETERA")
+      //    - Glides freely across #biografia
+      //    - Entering #discografia: deck rises, door opens, cassette slides in, door closes
+      //    - Playing across #discografia: reels spin, LED glows, VU needles pulse
+      //    - Exiting #discografia: LED dims, door pops open, cassette physically ejects!
       // -----------------------------------------------------------------------
       const pBio = getSectionProgress(bioEl);
-      const bioVis =
-        smoothstep(0.04, 0.16, pBio) * (1 - smoothstep(0.82, 0.94, pBio));
-      const pBioClamped = clamp01(pBio);
-      applySmooth(
-        cassette.group,
-        stCassette,
-        {
-          x: lerp(xSpan * 0.98, -xSpan * 0.92, pBioClamped),
-          y: lerp(0.85, -0.75, pBioClamped) + Math.sin(pBioClamped * Math.PI) * 0.2,
-          z: -0.95,
-          rx: lerp(0.18, 0.34, pBioClamped),
-          ry: lerp(-0.55, Math.PI * 2.15, pBioClamped),
-          rz: lerp(-0.2, 0.22, pBioClamped),
-          scale: bioVis * 0.88 * vScale,
-        },
-        damp
-      );
-
-      // -----------------------------------------------------------------------
-      // 2. 12-INCH MICRO-GROOVED VINYL LP 3D (#discografia) — atmospheric depth behind sleeves
-      // -----------------------------------------------------------------------
       const pDisc = getSectionProgress(discogEl);
-      const discVis =
-        smoothstep(0.02, 0.05, pDisc) * (1 - smoothstep(0.95, 0.98, pDisc));
+      const discRect = discogEl?.getBoundingClientRect() ?? null;
+
+      // Pixel-exact entry & exit transitions around #discografia (100svh entry, 110svh exit)
+      const enterPhase = discRect ? clamp01((vh * 1.05 - discRect.top) / (vh * 1.02)) : 0;
+      const exitPhase = discRect ? clamp01((vh * 1.15 - discRect.bottom) / (vh * 1.08)) : 0;
+
+      // Deck presence rises at bottom of Biography -> stays steady in Discografía -> recedes after eject
+      const deckRise = smoothstep(0.02, 0.36, enterPhase);
+      const deckExitFade = 1 - smoothstep(0.68, 0.98, exitPhase);
+      const deckVis = deckRise * deckExitFade;
+
+      // Gentle breathing drift of the docked deck behind Discografía so it stays subtle & framed
       const pDiscClamped = clamp01(pDisc);
+      const deckBaseX = lerp(xSpan * 0.72, -xSpan * 0.58, Math.sin(pDiscClamped * Math.PI) * 0.65);
+      const deckTarget: SmoothTransform = {
+        x: deckBaseX,
+        y: lerp(-1.85, -0.42, deckRise) - smoothstep(0.68, 1.0, exitPhase) * 1.45,
+        z: -1.45,
+        rx: 0.14 + Math.sin(pDiscClamped * Math.PI * 3) * 0.04,
+        ry: lerp(-0.36, 0.28, pDiscClamped),
+        rz: -0.04 * Math.cos(pDiscClamped * Math.PI * 2),
+        scale: deckVis * 0.72 * vScale,
+      };
+      applySmooth(cassetteDeck.group, stDeck, deckTarget, damp);
+      cassetteDeck.group.updateMatrix();
+
+      // Door opens during insert (enterPhase 0.14..0.82) AND pops open during eject (exitPhase 0.06..0.92)
+      const insertDoorOpen =
+        smoothstep(0.12, 0.34, enterPhase) * (1 - smoothstep(0.72, 0.92, enterPhase));
+      const ejectDoorOpen =
+        smoothstep(0.04, 0.24, exitPhase) * (1 - smoothstep(0.84, 1.0, exitPhase));
+      const targetDoorAngle = Math.max(insertDoorOpen, ejectDoorOpen) * 0.68;
+      currentDoorAngle = lerp(currentDoorAngle, targetDoorAngle, damp);
+      cassetteDeck.doorPivot.rotation.x = currentDoorAngle;
+
+      // Determine whether cassette is in Biography free-flight or docked/inserting/ejecting with Deck
+      const isDockingMode = enterPhase > 0.04 && exitPhase < 0.99;
+      const isDockedAndClosed = enterPhase >= 0.85 && exitPhase <= 0.08;
+
+      if (!isDockingMode) {
+        // Free-flight Beatmaker Cassette gliding behind #biografia prose & portraits
+        const bioVis = smoothstep(0.04, 0.15, pBio) * (1 - smoothstep(0.95, 1.0, pBio));
+        const pBioClamped = clamp01(pBio);
+        applySmooth(
+          cassette.group,
+          stCassette,
+          {
+            x: lerp(xSpan * 0.96, xSpan * 0.68, pBioClamped),
+            y: lerp(0.82, -0.35, pBioClamped) + Math.sin(pBioClamped * Math.PI) * 0.24,
+            z: -0.95,
+            rx: lerp(0.16, 0.22, pBioClamped),
+            ry: lerp(-0.55, Math.PI * 2 - 0.36, pBioClamped),
+            rz: lerp(-0.18, 0.06, pBioClamped),
+            scale: bioVis * 0.84 * vScale,
+          },
+          damp
+        );
+      } else {
+        // Compute exact slot coordinates inside the deck's bay, plus insert/eject physical travel!
+        // Insert travel: slide from front (+1.45) & slightly up (+0.42) straight into slot (0, 0)
+        const slideInT = smoothstep(0.28, 0.78, enterPhase);
+        // Eject travel: pop straight outward (+1.55) and lift upward (+0.68) out of the open door!
+        const ejectOutT = smoothstep(0.2, 0.72, exitPhase);
+
+        const localOffsetZ = (1 - slideInT) * 1.48 + ejectOutT * 1.65;
+        const localOffsetY = (1 - slideInT) * 0.42 + ejectOutT * 0.68;
+
+        slotLocalVec.set(
+          cassetteDeck.slotAnchor.position.x,
+          cassetteDeck.slotAnchor.position.y + localOffsetY,
+          cassetteDeck.slotAnchor.position.z + localOffsetZ
+        );
+        slotStageVec.copy(slotLocalVec).applyMatrix4(cassetteDeck.group.matrix);
+
+        // Keep cassette visible smoothly through Biography->Deck handoff and fade out cleanly after eject
+        const ejectCassetteFade = 1 - smoothstep(0.74, 0.98, exitPhase);
+        const dockScale = Math.max(stDeck.scale, 0.72 * vScale * deckRise) * 0.94 * ejectCassetteFade;
+
+        // Subtle mechanical tilt as it slides in or pops out
+        const insertTiltX = (1 - slideInT) * 0.32;
+        const ejectTiltX = ejectOutT * 0.44;
+        const ejectSpinZ = ejectOutT * 0.22;
+
+        applySmooth(
+          cassette.group,
+          stCassette,
+          {
+            x: slotStageVec.x,
+            y: slotStageVec.y,
+            z: slotStageVec.z,
+            rx: stDeck.rx + insertTiltX + ejectTiltX,
+            ry: stDeck.ry,
+            rz: stDeck.rz + ejectSpinZ,
+            scale: dockScale,
+          },
+          prefersReduced ? 1 : 0.22
+        );
+      }
+
+      // PLAY LED & Analog VU Meter needles respond to docked playback state!
+      const deckActiveAudio = isDockedAndClosed && isPlayingRef.current;
+      const targetLedIntensity = isDockedAndClosed ? (deckActiveAudio ? 2.4 : 0.75) : 0.0;
+      cassetteDeck.playLedMat.emissiveIntensity = lerp(
+        cassetteDeck.playLedMat.emissiveIntensity,
+        targetLedIntensity,
+        0.14
+      );
+      cassetteDeck.playLedMat.emissive.setHex(deckActiveAudio ? 0x52f29b : 0xf5b044);
+
+      if (!prefersReduced && deckActiveAudio) {
+        const pulseL =
+          -0.05 +
+          Math.sin(elapsed * 9.5) * 0.22 +
+          Math.sin(elapsed * 16.3) * 0.14;
+        const pulseR =
+          -0.02 +
+          Math.cos(elapsed * 8.4) * 0.24 +
+          Math.sin(elapsed * 14.1) * 0.12;
+        cassetteDeck.vuNeedleL.rotation.z = lerp(cassetteDeck.vuNeedleL.rotation.z, pulseL, 0.28);
+        cassetteDeck.vuNeedleR.rotation.z = lerp(cassetteDeck.vuNeedleR.rotation.z, pulseR, 0.28);
+      } else {
+        cassetteDeck.vuNeedleL.rotation.z = lerp(cassetteDeck.vuNeedleL.rotation.z, 0.5, 0.12);
+        cassetteDeck.vuNeedleR.rotation.z = lerp(cassetteDeck.vuNeedleR.rotation.z, 0.5, 0.12);
+      }
+
+      // Keep 3D Vinyl quietly hidden during Discografía so the docked Cassette Deck owns the stage cleanly
       applySmooth(
         vinyl.group,
         stVinyl,
-        {
-          x: Math.cos(pDiscClamped * Math.PI) * xSpan * 0.98,
-          y: Math.sin(pDiscClamped * Math.PI * 2) * 0.65,
-          z: -1.15,
-          rx: 0.24 * Math.cos(pDiscClamped * Math.PI * 2),
-          ry: lerp(-0.45, Math.PI * 3.4, pDiscClamped),
-          rz: lerp(-0.16, 0.18, pDiscClamped),
-          scale: discVis * 0.78 * vScale,
-        },
+        { x: xSpan * 1.4, y: -1.4, z: -2.2, rx: 0, ry: 0, rz: 0, scale: 0 },
         damp
       );
 
       // -----------------------------------------------------------------------
-      // 3. CHROME "A NEW ★ STAR" MONOLITH 3D (#hazanas) — sweeps behind stage & ledger
+      // 3. CHROME "A NEW ★ STAR" MONOLITH 3D (#hazanas)
       // -----------------------------------------------------------------------
       const pHaz = getSectionProgress(hazanasEl);
       const hazVis =
-        smoothstep(0.04, 0.16, pHaz) * (1 - smoothstep(0.82, 0.94, pHaz));
+        smoothstep(0.05, 0.16, pHaz) * (1 - smoothstep(0.84, 0.95, pHaz));
       const pHazClamped = clamp01(pHaz);
       applySmooth(
         chromeStar.group,
         stStar,
         {
-          x: lerp(-xSpan * 0.95, xSpan * 0.95, pHazClamped),
+          x: lerp(-xSpan * 0.92, xSpan * 0.92, pHazClamped),
           y: lerp(0.75, -0.65, pHazClamped),
-          z: -0.9,
-          rx: lerp(-0.2, 0.3, pHazClamped),
+          z: -1.0,
+          rx: lerp(-0.2, 0.28, pHazClamped),
           ry: lerp(-0.4, Math.PI * 2.4, pHazClamped),
-          rz: lerp(0.2, -0.22, pHazClamped),
-          scale: hazVis * 0.92 * vScale,
+          rz: lerp(0.18, -0.2, pHazClamped),
+          scale: hazVis * 0.88 * vScale,
         },
         damp
       );
 
       // -----------------------------------------------------------------------
-      // 4. PLATINUM RECORD PLAQUE 3D (#colaboraciones) — glides behind hairline credits
+      // 4. PLATINUM RECORD PLAQUE 3D (#colaboraciones)
       // -----------------------------------------------------------------------
       const pCol = getSectionProgress(collabsEl);
       const colVis =
-        smoothstep(0.04, 0.16, pCol) * (1 - smoothstep(0.76, 0.9, pCol));
+        smoothstep(0.05, 0.16, pCol) * (1 - smoothstep(0.76, 0.9, pCol));
       const pColClamped = clamp01(pCol);
       applySmooth(
         platinumPlaque.group,
         stPlaque,
         {
-          x: lerp(xSpan * 0.95, -xSpan * 0.92, pColClamped),
-          y: lerp(0.7, -0.55, pColClamped),
-          z: -0.95,
+          x: lerp(xSpan * 0.92, -xSpan * 0.9, pColClamped),
+          y: lerp(0.68, -0.52, pColClamped),
+          z: -1.05,
           rx: lerp(0.12, -0.16, pColClamped),
           ry: lerp(-0.5, Math.PI * 1.9, pColClamped),
           rz: lerp(-0.1, 0.12, pColClamped),
-          scale: colVis * 0.84 * vScale,
+          scale: colVis * 0.82 * vScale,
         },
         damp
       );
 
-      // Continuous idle life (cursor sway + spinning reels / vinyl / platinum disc)
+      // Continuous idle life (subtle cursor sway + spinning tape reels / platinum disc)
       if (!prefersReduced) {
         pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.055;
         pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.055;
-        stageRoot.rotation.y = pointerCurrent.x * 0.1;
-        stageRoot.rotation.x = pointerCurrent.y * 0.06;
-        stageRoot.position.y = Math.sin(elapsed * 0.95) * 0.065;
+        stageRoot.rotation.y = pointerCurrent.x * 0.08;
+        stageRoot.rotation.x = pointerCurrent.y * 0.05;
+        stageRoot.position.y = Math.sin(elapsed * 0.9) * 0.055;
 
         if (cassette.group.visible) {
-          cassette.leftReel.rotation.z -= dt * 2.2;
-          cassette.rightReel.rotation.z -= dt * 2.2;
-        }
-        if (vinyl.group.visible) {
-          vinyl.discMesh.rotation.z -= dt * 0.95;
+          const reelSpeed = deckActiveAudio ? 3.8 : 1.9;
+          cassette.leftReel.rotation.z -= dt * reelSpeed;
+          cassette.rightReel.rotation.z -= dt * reelSpeed;
         }
         if (platinumPlaque.group.visible) {
           platinumPlaque.miniDisc.rotation.z -= dt * 1.2;
