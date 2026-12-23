@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { officialAudio, type PlayerSnapshot } from './utils/audioPlayer';
 import {
   CHRONOLOGICAL_DISCOGRAPHY,
-  DOCK_CYCLE_ERA_IDS,
   type AlbumItem,
   type EssentialTrack,
   type Lang,
@@ -48,46 +47,30 @@ export default function App() {
     );
   }, [activeAlbumId]);
 
+  const isLightSection = activeSection === 'biografia' || activeSection === 'hazanas';
+
   // Sync <html lang>
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Sync dynamic CSS era variables to each distinct section palette
+  // Strict pure Black & White editorial theme tokens
   useEffect(() => {
     const root = document.documentElement;
-    if (activeSection === 'discografia') {
-      root.style.setProperty('--era-bg', '#0b101b');
-      root.style.setProperty('--era-surface', '#131b2b');
-      root.style.setProperty('--era-accent', activeAlbum.theme.accent);
-      root.style.setProperty('--era-secondary', activeAlbum.theme.secondary);
-      root.style.setProperty('--era-ink-on-accent', activeAlbum.theme.inkOnAccent);
-    } else if (activeSection === 'hazanas') {
-      root.style.setProperty('--era-bg', '#18110c');
-      root.style.setProperty('--era-surface', '#241a13');
-      root.style.setProperty('--era-accent', '#e5b869');
-      root.style.setProperty('--era-secondary', '#c8a679');
-      root.style.setProperty('--era-ink-on-accent', '#160f0a');
-    } else if (activeSection === 'colaboraciones') {
-      root.style.setProperty('--era-bg', '#0b171c');
-      root.style.setProperty('--era-surface', '#12242b');
-      root.style.setProperty('--era-accent', '#86cde0');
-      root.style.setProperty('--era-secondary', '#a6cad6');
-      root.style.setProperty('--era-ink-on-accent', '#081318');
-    } else if (activeSection === 'biografia') {
-      root.style.setProperty('--era-bg', '#f4eee4');
-      root.style.setProperty('--era-surface', '#ebe3d5');
-      root.style.setProperty('--era-accent', '#9e4b28');
-      root.style.setProperty('--era-secondary', '#4a453e');
-      root.style.setProperty('--era-ink-on-accent', '#f4f3f0');
+    if (isLightSection) {
+      root.style.setProperty('--era-bg', '#ffffff');
+      root.style.setProperty('--era-surface', '#f3f3f3');
+      root.style.setProperty('--era-accent', '#050505');
+      root.style.setProperty('--era-secondary', '#3a3a3a');
+      root.style.setProperty('--era-ink-on-accent', '#ffffff');
     } else {
-      root.style.setProperty('--era-bg', '#080706');
-      root.style.setProperty('--era-surface', '#11100e');
-      root.style.setProperty('--era-accent', '#f4f3f0');
-      root.style.setProperty('--era-secondary', '#c7c5c0');
-      root.style.setProperty('--era-ink-on-accent', '#090909');
+      root.style.setProperty('--era-bg', '#050505');
+      root.style.setProperty('--era-surface', '#111111');
+      root.style.setProperty('--era-accent', '#ffffff');
+      root.style.setProperty('--era-secondary', '#b8b8b8');
+      root.style.setProperty('--era-ink-on-accent', '#050505');
     }
-  }, [activeAlbum, activeSection]);
+  }, [isLightSection]);
 
   // Subscribe to official audio player snapshots
   useEffect(() => {
@@ -127,7 +110,7 @@ export default function App() {
     }
   }, [activeSection, activeAlbum, deckMuted]);
 
-  // If browser autoplay policy initially blocked sound before first tap, unlock immediately on first gesture inside #discografia
+  // Unlock autoplay immediately on first gesture inside #discografia if blocked by browser policy
   useEffect(() => {
     if (activeSection !== 'discografia' || player.status !== 'blocked' || deckMuted) return;
 
@@ -279,12 +262,6 @@ export default function App() {
     });
   }, [activeAlbum]);
 
-  const handleCycleAlbumColor = useCallback(() => {
-    const idx = DOCK_CYCLE_ERA_IDS.indexOf(activeAlbum.id as (typeof DOCK_CYCLE_ERA_IDS)[number]);
-    const nextId = DOCK_CYCLE_ERA_IDS[(idx + 1) % DOCK_CYCLE_ERA_IDS.length];
-    setActiveAlbumId(nextId);
-  }, [activeAlbum.id]);
-
   const handleToggleLang = useCallback(() => {
     setLang((prev) => (prev === 'es' ? 'en' : 'es'));
   }, []);
@@ -310,18 +287,18 @@ export default function App() {
         onToggleSound={handleToggleGlobalSound}
         activeSection={activeSection}
         activeAlbumTitle={activeAlbum.title}
-        isLightSection={activeSection === 'biografia'}
+        isLightSection={isLightSection}
       />
 
       {/* No z-index on <main> so sections participate in root stacking context */}
       <main id="main-content">
-        {/* ACT I: Full-bleed HD concert opening dissolving smoothly on scroll */}
+        {/* ACT I (BLACK): Full-bleed HD concert opening dissolving smoothly on scroll */}
         <ConcertHeroSection lang={lang} />
 
-        {/* ACT II: Warm Mallorcan Limestone Editorial Biography + Photo-Paired Quotes */}
+        {/* ACT II (WHITE): Pure Monochrome Swiss Editorial Biography + Photo-Paired Quotes */}
         <BiographySection lang={lang} />
 
-        {/* ACT III: Deep Midnight Studio 14-Album 3D Flipping Chronology + Auto-Playing Cassette Deck */}
+        {/* ACT III (BLACK): 14-Album 3D Flipping Chronology + Auto-Playing Cassette Deck */}
         <DiscographyChronology
           lang={lang}
           activeAlbum={activeAlbum}
@@ -335,10 +312,10 @@ export default function App() {
           onUnlockDeckAudio={handleUnlockDeckAudio}
         />
 
-        {/* ACT IV: Warm Espresso Bronze & Gold Monumental Achievements + Interactive Tour Map */}
+        {/* ACT IV (WHITE): Neue Montreal-Inspired Kinetic Typography Achievements & Scroll Counters */}
         <AchievementsSection lang={lang} />
 
-        {/* ACT V: Deep Balearic Sea-Teal Collaborations Hairline Index + Playable Anthems */}
+        {/* ACT V (BLACK): Pure Monochrome Collaborations Hairline Index + Playable Anthems */}
         <CollaboratorsSection
           lang={lang}
           playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
@@ -347,7 +324,7 @@ export default function App() {
         />
       </main>
 
-      {/* Emotional Closing Curtain in Pure 35mm Pitch Black ("gracias x venir / os amo <3") */}
+      {/* ACT VI (PURE BLACK): Emotional Closing Curtain ("gracias x venir / os amo <3") */}
       <Footer lang={lang} />
 
       <FloatingDock
@@ -356,7 +333,6 @@ export default function App() {
         activeAlbum={activeAlbum}
         player={player}
         onTogglePlay={handleToggleGlobalSound}
-        onCycleAlbumColor={handleCycleAlbumColor}
       />
     </div>
   );

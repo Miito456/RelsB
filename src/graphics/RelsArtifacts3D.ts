@@ -133,9 +133,9 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const warmGoldMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xd9b372,
-      metalness: 0.92,
-      roughness: 0.2,
+      color: 0xd9d9d9,
+      metalness: 0.94,
+      roughness: 0.18,
     })
   );
 
@@ -253,7 +253,7 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const deckChassisMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x1a1d24,
+      color: 0x141414,
       metalness: 0.72,
       roughness: 0.28,
       clearcoat: 0.35,
@@ -263,7 +263,7 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const deckFaceplateMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x262c38,
+      color: 0x242424,
       metalness: 0.84,
       roughness: 0.24,
     })
@@ -271,7 +271,7 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const deckRecessMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x090b0f,
+      color: 0x070707,
       metalness: 0.25,
       roughness: 0.6,
     })
@@ -346,7 +346,7 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const doorGlassMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x0e131c,
+      color: 0x0a0a0a,
       metalness: 0.25,
       roughness: 0.1,
       clearcoat: 1.0,
@@ -386,12 +386,12 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
   doorRightBar.position.set(1.16, 0.74, 0.01);
   doorPivot.add(doorTopBar, doorBottomBar, doorLeftBar, doorRightBar);
 
-  // Warm illuminated analog VU meters on right console
+  // Crisp monochrome backlit analog VU meters on right console
   const vuBackMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x2a2012,
-      emissive: 0x996524,
-      emissiveIntensity: 0.7,
+      color: 0x1c1c1c,
+      emissive: 0x8a8a8a,
+      emissiveIntensity: 0.45,
       roughness: 0.4,
     })
   );
@@ -404,8 +404,8 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
 
   const needleMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xffd78c,
-      emissive: 0xffb347,
+      color: 0xffffff,
+      emissive: 0xffffff,
       emissiveIntensity: 0.65,
       roughness: 0.3,
     })
@@ -426,11 +426,11 @@ export function buildRelsArtifacts(maxAnisotropy: number): RelsArtifactsBundle {
   const vuNeedleR = createVuNeedle(1.58);
   deckGroup.add(vuNeedleL, vuNeedleR);
 
-  // PLAY status LED (lights bright warm amber-gold when cassette is docked & playing)
+  // PLAY status LED (crisp pure white glow when docked & playing)
   const playLedMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x2c3038,
-      emissive: 0x52f29b,
+      color: 0x2a2a2a,
+      emissive: 0xffffff,
       emissiveIntensity: 0.0,
       roughness: 0.2,
     })

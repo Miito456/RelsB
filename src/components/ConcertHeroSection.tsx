@@ -93,13 +93,13 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
           />
         </motion.div>
 
-        {/* Warm Mallorcan Limestone dissolve bridge into Act II Biography */}
+        {/* Crisp White dissolve bridge into Act II Biography */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             opacity: bioBridgeOpacity,
-            backgroundColor: 'var(--bg-limestone)',
+            backgroundColor: 'var(--bg-paper)',
           }}
         />
 

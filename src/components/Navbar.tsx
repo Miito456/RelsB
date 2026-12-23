@@ -66,8 +66,8 @@ export function Navbar({
   const navBg = !scrolled
     ? 'transparent'
     : isLightSection
-      ? 'rgba(244, 238, 228, 0.92)'
-      : 'color-mix(in srgb, var(--era-bg) 90%, transparent)';
+      ? 'rgba(255, 255, 255, 0.92)'
+      : 'rgba(5, 5, 5, 0.9)';
   const navBorder = !scrolled
     ? 'transparent'
     : isLightSection

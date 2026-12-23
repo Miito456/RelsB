@@ -143,7 +143,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
       id="biografia"
       className="relative py-24 sm:py-32 lg:py-40"
       style={{
-        backgroundColor: 'var(--bg-limestone)',
+        backgroundColor: 'var(--bg-paper)',
         color: 'var(--ink-dark)',
       }}
     >
@@ -206,7 +206,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <motion.div
               style={{
                 clipPath: primaryClipPath,
-                backgroundColor: 'var(--bg-limestone-soft)',
+                backgroundColor: 'var(--bg-paper-soft)',
               }}
               className="overflow-hidden aspect-[3/4] w-full rounded-[4px] will-change-transform"
             >
@@ -252,7 +252,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
           >
             <div
               className="overflow-hidden aspect-square w-full rounded-[4px]"
-              style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
+              style={{ backgroundColor: 'var(--bg-paper-soft)' }}
             >
               <motion.div
                 style={{ y: leftImageY, scale: leftImageScale }}
@@ -291,7 +291,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
           >
             <div
               className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
-              style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
+              style={{ backgroundColor: 'var(--bg-paper-soft)' }}
             >
               <motion.div
                 style={{ y: rightImageY, scale: rightImageScale }}
@@ -353,7 +353,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     className="min-h-[44px] py-2 text-sm sm:text-base font-medium border-b-2 cursor-pointer transition-colors duration-200 hover:text-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-dark)]"
                     style={{
                       backgroundColor: 'transparent',
-                      borderColor: isCurrent ? 'var(--accent-terracotta)' : 'transparent',
+                      borderColor: isCurrent ? 'var(--ink-dark)' : 'transparent',
                       color: isCurrent ? 'var(--ink-dark)' : 'var(--ink-dark-muted)',
                     }}
                   >
@@ -415,7 +415,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 <figure className="m-0 min-w-0 w-full max-w-[400px]">
                   <div
                     className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
-                    style={{ backgroundColor: 'var(--bg-limestone-soft)' }}
+                    style={{ backgroundColor: 'var(--bg-paper-soft)' }}
                   >
                     <img
                       src={activeVisual.image}
@@ -450,7 +450,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
 
                   <figcaption
                     className="text-sm sm:text-base font-medium leading-relaxed"
-                    style={{ color: 'var(--accent-terracotta)' }}
+                    style={{ color: 'var(--ink-dark-secondary)' }}
                   >
                     {activeQuote.source[lang]}
                   </figcaption>

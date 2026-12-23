@@ -124,18 +124,18 @@ export default function SilencioStage3D({
     );
     camera.position.set(0, 0, 6.4);
 
-    // 3-Point Cinema Studio Lighting
+    // Pure Monochrome 3-Point Cinema Studio Lighting
     scene.add(new THREE.AmbientLight(0xffffff, 0.62));
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.35);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
     keyLight.position.set(5, 6, 7);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd4e2ff, 1.1);
+    const fillLight = new THREE.DirectionalLight(0xe6e6e6, 1.1);
     fillLight.position.set(-6, 2, 5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffb570, 1.85);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.6);
     rimLight.position.set(0, -4, -4);
     scene.add(rimLight);
 
@@ -319,7 +319,7 @@ export default function SilencioStage3D({
         targetLedIntensity,
         0.14
       );
-      cassetteDeck.playLedMat.emissive.setHex(deckActiveAudio ? 0x52f29b : 0xf5b044);
+      cassetteDeck.playLedMat.emissive.setHex(deckActiveAudio ? 0xffffff : 0x8a8a8a);
 
       if (!prefersReduced && deckActiveAudio) {
         const pulseL =

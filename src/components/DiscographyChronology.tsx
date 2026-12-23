@@ -234,7 +234,7 @@ function AlbumSlide({
       aria-hidden={!isActive}
       className="absolute inset-0 flex items-center will-change-[opacity]"
     >
-      {/* Full-Bleed Atmospheric Midnight Studio Album Wash (Translucent in center so 3D Cassette Deck shines behind) */}
+      {/* Full-Bleed Atmospheric Monochrome Album Wash (Translucent in center so 3D Cassette Deck shines behind) */}
       <motion.div
         aria-hidden="true"
         style={{ scale: bgScale }}
@@ -243,20 +243,20 @@ function AlbumSlide({
         <img
           src={album.coverImage}
           alt=""
-          className="w-full h-full object-cover object-center opacity-22 grayscale-[55%] contrast-125"
+          className="w-full h-full object-cover object-center opacity-22 grayscale contrast-125"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(125deg, rgba(11,16,27,0.72) 0%, rgba(11,16,27,0.28) 48%, rgba(15,23,38,0.72) 100%)',
+              'linear-gradient(125deg, rgba(5,5,5,0.74) 0%, rgba(5,5,5,0.3) 48%, rgba(5,5,5,0.74) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,16,27,0.58) 0%, transparent 32%, rgba(11,16,27,0.76) 100%)',
+              'linear-gradient(180deg, rgba(5,5,5,0.6) 0%, transparent 32%, rgba(5,5,5,0.78) 100%)',
           }}
         />
       </motion.div>
@@ -314,8 +314,8 @@ function AlbumSlide({
                   className="album-face-back absolute inset-0 flex flex-col justify-between p-4 sm:p-5 border overflow-hidden"
                   style={{
                     borderRadius: 'var(--radius-sm)',
-                    backgroundColor: 'var(--bg-discog-surface)',
-                    borderColor: `color-mix(in srgb, ${album.theme.accent} 55%, rgba(244,243,240,0.22))`,
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-strong)',
                     boxShadow: 'var(--shadow-stage)',
                   }}
                 >
@@ -330,10 +330,7 @@ function AlbumSlide({
                       </p>
                       <p className="text-xs text-[var(--ink-muted)] truncate">{album.label}</p>
                     </div>
-                    <span
-                      className="text-xs font-semibold tabular-nums shrink-0"
-                      style={{ color: album.theme.accent }}
-                    >
+                    <span className="text-xs font-semibold tabular-nums shrink-0 text-[var(--ink-primary)]">
                       {tracks.length} {lang === 'es' ? 'temas' : 'tracks'}
                     </span>
                   </div>
@@ -371,7 +368,7 @@ function AlbumSlide({
                                   className="w-4 text-xs tabular-nums shrink-0"
                                   style={{
                                     color: isThisTrackPlaying
-                                      ? album.theme.accent
+                                      ? 'var(--ink-primary)'
                                       : 'var(--ink-muted)',
                                   }}
                                 >
@@ -385,9 +382,9 @@ function AlbumSlide({
                                   className="text-xs truncate transition-colors duration-150 group-hover:text-[var(--ink-primary)]"
                                   style={{
                                     color: isThisTrackPlaying
-                                      ? album.theme.accent
-                                      : 'var(--ink-primary)',
-                                    fontWeight: isThisTrackPlaying ? 600 : 400,
+                                      ? 'var(--ink-primary)'
+                                      : 'var(--ink-secondary)',
+                                    fontWeight: isThisTrackPlaying ? 700 : 400,
                                   }}
                                 >
                                   {track.title}
@@ -433,7 +430,7 @@ function AlbumSlide({
               </motion.div>
             </div>
 
-            {/* Flip Toggle + Subtle Pigment Swatch */}
+            {/* Flip Toggle */}
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
@@ -452,17 +449,6 @@ function AlbumSlide({
                       : 'Flip sleeve — View tracklist'}
                 </span>
               </button>
-
-              <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                <span
-                  className="w-4 h-1 rounded-full"
-                  style={{ backgroundColor: album.theme.accent }}
-                />
-                <span
-                  className="w-4 h-1 rounded-full"
-                  style={{ backgroundColor: album.theme.secondary }}
-                />
-              </div>
             </div>
           </div>
 
@@ -483,7 +469,7 @@ function AlbumSlide({
                 style={{
                   x: yearX,
                   fontSize: 'clamp(2.5rem, 5.2vw, 4.4rem)',
-                  color: album.theme.accent,
+                  color: 'var(--ink-primary)',
                 }}
                 className="font-display font-extrabold tabular-nums leading-none tracking-[-0.04em] will-change-transform inline-block"
               >
@@ -659,7 +645,7 @@ export function DiscographyChronology({
     if (!ctx) return;
 
     let rafId: number | null = null;
-    const accent = currentAlbum.theme.accent;
+    const accent = '#ffffff';
 
     const draw = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -717,8 +703,8 @@ export function DiscographyChronology({
       aria-label={UI_COPY.chronology.heading[lang]}
       className="relative border-t"
       style={{
-        backgroundColor: 'var(--bg-discog)',
-        borderColor: 'rgba(134, 175, 224, 0.16)',
+        backgroundColor: 'var(--bg-obsidian)',
+        borderColor: 'var(--border-subtle)',
       }}
     >
       {/* Editorial Intro Header */}
@@ -804,7 +790,7 @@ export function DiscographyChronology({
                     className="block h-[2px] rounded-full transition-transform duration-300 origin-right"
                     style={{
                       width: isCurrent ? '26px' : '12px',
-                      backgroundColor: isCurrent ? album.theme.accent : 'rgba(244,243,240,0.36)',
+                      backgroundColor: isCurrent ? '#ffffff' : 'rgba(255,255,255,0.34)',
                     }}
                   />
                 </button>
@@ -818,7 +804,7 @@ export function DiscographyChronology({
               <motion.div
                 style={{
                   scaleX: railProgressScale,
-                  backgroundColor: currentAlbum.theme.accent,
+                  backgroundColor: '#ffffff',
                 }}
                 className="h-full w-full origin-left will-change-transform"
               />
@@ -830,12 +816,12 @@ export function DiscographyChronology({
                 onClick={onUnlockDeckAudio}
                 className="inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-full text-xs font-semibold border cursor-pointer shrink-0 interactive-lift"
                 style={{
-                  backgroundColor: 'var(--bg-discog-surface)',
-                  borderColor: currentAlbum.theme.accent,
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-strong)',
                   color: 'var(--ink-primary)',
                 }}
               >
-                <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: currentAlbum.theme.accent }} />
+                <Volume2 className="w-3.5 h-3.5 shrink-0 text-[var(--ink-primary)]" />
                 <span>
                   {lang === 'es' ? 'Activar casetera' : 'Enable deck audio'}
                 </span>

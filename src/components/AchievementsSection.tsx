@@ -2,15 +2,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import { Compass, MapPin } from 'lucide-react';
 import {
   ACHIEVEMENTS,
   TOUR_MILESTONES,
   UI_COPY,
+  type AchievementItem,
   type Lang,
   type TourMilestone,
 } from '../data/artistData';
@@ -20,7 +24,7 @@ type RegionFilter = 'all' | TourMilestone['region'];
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface TourGeoVisual {
-  x: number; // SVG 640x310 coordinate
+  x: number;
   y: number;
   coords: string;
   image: string;
@@ -28,7 +32,6 @@ interface TourGeoVisual {
   shortLabel: { es: string; en: string };
 }
 
-// Home origin in Palma de Mallorca on the 640x310 transatlantic coordinate map
 const PALMA_HUB = { x: 472, y: 112 };
 
 const TOUR_GEO_VISUALS: Record<string, TourGeoVisual> = {
@@ -108,24 +111,25 @@ function buildFlightArc(from: { x: number; y: number }, to: { x: number; y: numb
   return `M ${from.x} ${from.y} Q ${mx} ${my} ${to.x} ${to.y}`;
 }
 
+function formatGroupedNumber(value: number, lang: Lang): string {
+  return Math.round(value).toLocaleString(lang === 'es' ? 'es-ES' : 'en-US');
+}
+
 function localizeTourLocation(milestone: TourMilestone, lang: Lang): string {
   if (lang === 'es') {
     return `${milestone.city}, ${milestone.country}`;
   }
-
   const cityMap: Record<string, string> = {
     'Ciudad de México': 'Mexico City',
     Sudamérica: 'South America',
     'América y Europa': 'Americas & Europe',
   };
-
   const countryMap: Record<string, string> = {
     España: 'Spain',
     México: 'Mexico',
     'Argentina, Chile y Colombia': 'Argentina, Chile & Colombia',
     Internacional: 'International',
   };
-
   const city = cityMap[milestone.city] ?? milestone.city;
   const country = countryMap[milestone.country] ?? milestone.country;
   return `${city}, ${country}`;
@@ -144,6 +148,331 @@ function localizeVenue(venue: string, lang: Lang): string {
   return venue
     .replace('Buenos Aires, Santiago y Bogotá', 'Buenos Aires, Santiago & Bogotá')
     .replace('Lima, Quito y EE. UU.', 'Lima, Quito & United States');
+}
+
+// Per-achievement Neue Montreal-inspired typographic specimen & scroll-scrubbed counter config
+interface SpecimenConfig {
+  from: number;
+  to: number;
+  format: (val: number, lang: Lang) => string;
+  secondaryCounter?: {
+    from: number;
+    to: number;
+    format: (val: number, lang: Lang) => string;
+  };
+  fontFamily: 'grotesk' | 'serif' | 'display';
+  italic?: boolean;
+  fontSizeClamp: string;
+  weightRange: [number, number]; // Variable wght axis scrubbed on scroll!
+  scaleRange: [number, number];
+  letterSpacingRange: [string, string];
+  xDriftRange: [number, number];
+  unitSuffix?: { es: string; en: string };
+}
+
+const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
+  'foro-sol': {
+    from: 0,
+    to: 65000,
+    format: (v, lang) => formatGroupedNumber(v, lang),
+    unitSuffix: { es: 'personas', en: 'people' },
+    fontFamily: 'grotesk',
+    fontSizeClamp: 'clamp(3.6rem, 10.5vw, 8.8rem)',
+    weightRange: [150, 900],
+    scaleRange: [0.84, 1.03],
+    letterSpacingRange: ['0.06em', '-0.055em'],
+    xDriftRange: [-26, 16],
+  },
+  'palacio-seis-noches': {
+    from: 0,
+    to: 6,
+    format: (v, lang) => `${Math.round(v)} ${lang === 'es' ? 'noches' : 'nights'}`,
+    secondaryCounter: {
+      from: 0,
+      to: 100000,
+      format: (v, lang) =>
+        `+${formatGroupedNumber(v, lang)} ${lang === 'es' ? 'asistentes' : 'attendees'}`,
+    },
+    fontFamily: 'serif',
+    italic: true,
+    fontSizeClamp: 'clamp(3.4rem, 8.6vw, 7.2rem)',
+    weightRange: [400, 400],
+    scaleRange: [0.88, 1.04],
+    letterSpacingRange: ['0.03em', '-0.03em'],
+    xDriftRange: [28, -18],
+  },
+  'metropolitano-2026': {
+    from: 0,
+    to: 60000,
+    format: (v, lang) => `+${formatGroupedNumber(v, lang)}`,
+    unitSuffix: { es: 'Madrid · 2026', en: 'Madrid · 2026' },
+    fontFamily: 'display',
+    fontSizeClamp: 'clamp(3.2rem, 9vw, 7.8rem)',
+    weightRange: [400, 800],
+    scaleRange: [0.85, 1.02],
+    letterSpacingRange: ['0.08em', '-0.045em'],
+    xDriftRange: [-22, 22],
+  },
+  'spotify-global-no1': {
+    from: 10,
+    to: 1,
+    format: (v) => `#${Math.max(1, Math.round(v))} Global`,
+    secondaryCounter: {
+      from: 0,
+      to: 1100,
+      format: (v, lang) =>
+        `+${formatGroupedNumber(v, lang)}M ${lang === 'es' ? 'streams en «A Mí»' : 'streams on "A Mí"'}`,
+    },
+    fontFamily: 'grotesk',
+    italic: true,
+    fontSizeClamp: 'clamp(3.2rem, 8.2vw, 6.8rem)',
+    weightRange: [200, 900],
+    scaleRange: [0.86, 1.04],
+    letterSpacingRange: ['0.05em', '-0.045em'],
+    xDriftRange: [24, -14],
+  },
+  'exportacion-global': {
+    from: 0,
+    to: 80,
+    format: (v) => `>${Math.round(v)}%`,
+    secondaryCounter: {
+      from: 0,
+      to: 14500,
+      format: (v, lang) =>
+        `+${formatGroupedNumber(v, lang)}M ${lang === 'es' ? 'streams globales' : 'global streams'}`,
+    },
+    fontFamily: 'grotesk',
+    fontSizeClamp: 'clamp(3.8rem, 10vw, 8.6rem)',
+    weightRange: [120, 900],
+    scaleRange: [0.82, 1.03],
+    letterSpacingRange: ['0.07em', '-0.06em'],
+    xDriftRange: [-28, 18],
+  },
+  'mallorca-son-moix': {
+    from: 0,
+    to: 20000,
+    format: (v, lang) => formatGroupedNumber(v, lang),
+    unitSuffix: { es: 'Son Moix', en: 'Son Moix' },
+    fontFamily: 'serif',
+    italic: false,
+    fontSizeClamp: 'clamp(3.4rem, 9vw, 7.6rem)',
+    weightRange: [400, 400],
+    scaleRange: [0.87, 1.04],
+    letterSpacingRange: ['0.04em', '-0.03em'],
+    xDriftRange: [22, -22],
+  },
+};
+
+// Reactive scroll-scrubbed number renderer (0 -> target smoothly tied to scroll position)
+function ScrollScrubbedText({
+  progress,
+  from,
+  to,
+  format,
+  lang,
+  prefersReduced,
+}: {
+  progress: MotionValue<number>;
+  from: number;
+  to: number;
+  format: (v: number, lang: Lang) => string;
+  lang: Lang;
+  prefersReduced: boolean;
+}) {
+  const [display, setDisplay] = useState<string>(() =>
+    format(prefersReduced ? to : from, lang)
+  );
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplay(format(to, lang));
+    }
+  }, [prefersReduced, to, format, lang]);
+
+  useMotionValueEvent(progress, 'change', (p) => {
+    if (prefersReduced) return;
+    // Count completes cleanly by the time the item hits viewport center (p = 0.46)
+    const t = Math.min(1, Math.max(0, (p - 0.04) / 0.42));
+    // Quintic ease-out for crisp Swiss mechanical deceleration
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = from + (to - from) * eased;
+    setDisplay(format(val, lang));
+  });
+
+  return <>{display}</>;
+}
+
+// Kinetic Neue Montreal-inspired Achievement Row with variable weight, scale, tracking & live scroll counter
+function KineticAchievementRow({
+  item,
+  index,
+  lang,
+  prefersReduced,
+}: {
+  item: AchievementItem;
+  index: number;
+  lang: Lang;
+  prefersReduced: boolean;
+}) {
+  const rowRef = useRef<HTMLElement>(null);
+  const specimen = ACHIEVEMENT_SPECIMENS[item.id] ?? ACHIEVEMENT_SPECIMENS['foro-sol'];
+
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  // Variable font weight scrubbed continuously on scroll (Hairline -> Black!)
+  const wght = useTransform(
+    smoothProgress,
+    [0.04, 0.48],
+    prefersReduced ? [specimen.weightRange[1], specimen.weightRange[1]] : specimen.weightRange
+  );
+  const fontVariationSettings = useTransform(wght, (w) => `'wght' ${Math.round(w)}`);
+
+  // Dynamic scale & tracking morphing on scroll
+  const figureScale = useTransform(
+    smoothProgress,
+    [0.04, 0.48, 0.92],
+    prefersReduced
+      ? [1, 1, 1]
+      : [specimen.scaleRange[0], specimen.scaleRange[1], specimen.scaleRange[1] - 0.03]
+  );
+
+  const figureTracking = useTransform(
+    smoothProgress,
+    [0.05, 0.48],
+    prefersReduced
+      ? [specimen.letterSpacingRange[1], specimen.letterSpacingRange[1]]
+      : specimen.letterSpacingRange
+  );
+
+  const figureX = useTransform(
+    smoothProgress,
+    [0.04, 0.88],
+    prefersReduced ? [0, 0] : specimen.xDriftRange
+  );
+
+  // Opposing subtle kinetic drift on title & story block
+  const titleX = useTransform(
+    smoothProgress,
+    [0.06, 0.85],
+    prefersReduced ? [0, 0] : index % 2 === 0 ? [18, -12] : [-18, 12]
+  );
+
+  const fontClass =
+    specimen.fontFamily === 'serif'
+      ? 'font-serif-editorial'
+      : specimen.fontFamily === 'display'
+        ? 'font-display'
+        : 'font-grotesk';
+
+  const isRightAligned = index % 2 === 1;
+
+  return (
+    <article
+      ref={rowRef}
+      className="py-12 sm:py-16 lg:py-20 border-b border-[var(--border-dark-subtle)] overflow-x-clip"
+    >
+      {/* Top Monumental Variable-Weight Scroll Counter Band */}
+      <div
+        className={`flex flex-col gap-3 ${
+          isRightAligned ? 'lg:items-end lg:text-right' : 'lg:items-start lg:text-left'
+        }`}
+      >
+        <motion.div
+          style={{
+            x: figureX,
+            scale: figureScale,
+            letterSpacing: figureTracking,
+            fontVariationSettings,
+            transformOrigin: isRightAligned ? 'right center' : 'left center',
+            fontSize: specimen.fontSizeClamp,
+          }}
+          className={`${fontClass} ${
+            specimen.italic ? 'italic' : ''
+          } m-0 tabular-nums leading-[0.9] text-[var(--ink-dark)] will-change-transform select-none flex flex-wrap items-baseline gap-x-4 gap-y-1 ${
+            isRightAligned ? 'lg:justify-end' : 'lg:justify-start'
+          }`}
+        >
+          <span>
+            <ScrollScrubbedText
+              progress={smoothProgress}
+              from={specimen.from}
+              to={specimen.to}
+              format={specimen.format}
+              lang={lang}
+              prefersReduced={prefersReduced}
+            />
+          </span>
+
+          {specimen.unitSuffix && (
+            <span
+              className="font-serif-editorial italic font-normal tracking-[-0.015em] text-[var(--ink-dark-secondary)]"
+              style={{ fontSize: 'clamp(1.35rem, 3.2vw, 2.75rem)' }}
+            >
+              {specimen.unitSuffix[lang]}
+            </span>
+          )}
+        </motion.div>
+
+        {specimen.secondaryCounter && (
+          <p className="m-0 tabular-nums text-sm sm:text-base font-semibold text-[var(--ink-dark-secondary)] tracking-[-0.01em]">
+            <ScrollScrubbedText
+              progress={smoothProgress}
+              from={specimen.secondaryCounter.from}
+              to={specimen.secondaryCounter.to}
+              format={specimen.secondaryCounter.format}
+              lang={lang}
+              prefersReduced={prefersReduced}
+            />
+          </p>
+        )}
+      </div>
+
+      {/* Bottom Architectural Metadata & Editorial Narrative */}
+      <motion.div
+        style={{ x: titleX }}
+        className={`mt-7 sm:mt-9 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-y-4 lg:gap-x-12 items-baseline will-change-transform ${
+          isRightAligned ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''
+        }`}
+      >
+        <div className="min-w-0">
+          <h3
+            className={`m-0 ${
+              index % 3 === 1 ? 'font-serif-editorial italic font-normal' : 'font-display font-bold'
+            } tracking-[-0.02em] leading-[1.12] text-[var(--ink-dark)] min-w-0 break-words`}
+            style={{
+              fontSize: index % 3 === 1 ? 'clamp(1.65rem, 2.8vw, 2.35rem)' : 'clamp(1.3rem, 2.2vw, 1.75rem)',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {item.title[lang]}
+          </h3>
+
+          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[var(--ink-dark-muted)]">
+            <span className="inline-flex items-center gap-1.5 min-w-0">
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--ink-dark)]" aria-hidden="true" />
+              <span>{item.location[lang]}</span>
+            </span>
+            <span className="tabular-nums font-semibold text-[var(--ink-dark)]">
+              {item.year}
+            </span>
+          </div>
+        </div>
+
+        <p className="m-0 text-sm sm:text-base text-[var(--ink-dark-secondary)] leading-relaxed min-w-0 max-w-2xl">
+          {item.detail[lang]}
+        </p>
+      </motion.div>
+    </article>
+  );
 }
 
 export function AchievementsSection({ lang }: { lang: Lang }) {
@@ -184,6 +513,16 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
     prefersReducedMotion ? [0, 0] : [-28, 24]
   );
 
+  const overlayHeadingWeight = useTransform(
+    scrollYProgress,
+    [0.06, 0.45],
+    prefersReducedMotion ? [800, 800] : [400, 800]
+  );
+  const overlayHeadingVariation = useTransform(
+    overlayHeadingWeight,
+    (w) => `'wght' ${Math.round(w)}`
+  );
+
   const overlayIntroX = useTransform(
     scrollYProgress,
     [0.08, 0.85],
@@ -212,7 +551,6 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
     return TOUR_MILESTONES.filter((item) => item.region === regionFilter);
   }, [regionFilter]);
 
-  // Keep selected milestone in sync when region filter changes
   useEffect(() => {
     if (!filteredMilestones.some((m) => m.id === selectedMilestoneId)) {
       const first = filteredMilestones[0];
@@ -231,14 +569,14 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="hazanas"
-      className="relative bg-[var(--bg-achievements)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[rgba(229,184,105,0.18)]"
+      className="relative bg-[var(--bg-paper)] text-[var(--ink-dark)] py-24 lg:py-36 border-t border-[var(--border-dark-subtle)]"
     >
       <div className="site-container relative z-10">
-        {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo with Scrubbed Theater Aperture */}
+        {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo */}
         <figure ref={stageRef} className="m-0">
           <motion.div
             style={{ clipPath: stageClipPath }}
-            className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[rgba(229,184,105,0.22)] bg-[var(--bg-achievements-surface)] will-change-transform"
+            className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--border-dark-subtle)] bg-[var(--bg-obsidian)] will-change-transform"
           >
             <motion.div
               style={{ scale: stageScale, y: stageY }}
@@ -257,26 +595,27 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
               />
             </motion.div>
 
-            {/* Warm Espresso Bronze bottom legibility scrim */}
+            {/* Pure Black legibility scrim */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to top, color-mix(in srgb, var(--bg-achievements) 96%, transparent) 0%, color-mix(in srgb, var(--bg-achievements) 78%, transparent) 32%, color-mix(in srgb, var(--bg-achievements) 22%, transparent) 62%, transparent 100%)',
+                  'linear-gradient(to top, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.72) 34%, rgba(5,5,5,0.18) 64%, transparent 100%)',
               }}
             />
 
-            {/* Overlay Display Heading & Intro with Kinetic Horizontal Drift */}
+            {/* Overlay Display Heading with Variable Weight & Horizontal Drift */}
             <div className="relative z-10 flex flex-col justify-end min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] p-6 sm:p-10 lg:p-14">
               <div className="max-w-3xl min-w-0 overflow-hidden">
                 <motion.h2
                   style={{
                     x: overlayHeadingX,
-                    fontSize: 'clamp(2.1rem, 4.8vw, 4.1rem)',
+                    fontVariationSettings: overlayHeadingVariation,
+                    fontSize: 'clamp(2.2rem, 5vw, 4.35rem)',
                     overflowWrap: 'break-word',
                   }}
-                  className="font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[var(--ink-primary)] min-w-0 break-words will-change-transform"
+                  className="font-display tracking-[-0.03em] leading-[1.0] text-[var(--ink-primary)] min-w-0 break-words will-change-transform"
                 >
                   {UI_COPY.achievements.heading[lang]}
                 </motion.h2>
@@ -291,76 +630,37 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
           </motion.div>
         </figure>
 
-        {/* Monumental Achievements Ledger — Warm Antique Gold Figures + Hairline Rows */}
-        <div className="mt-16 lg:mt-24 border-t border-[rgba(229,184,105,0.2)]">
+        {/* Neue Montreal-Inspired Swiss Kinetic Achievements Ledger (Variable Fonts + Scroll Counters 0 -> N) */}
+        <div className="mt-16 lg:mt-24 border-t border-[var(--border-dark-strong)]">
           {ACHIEVEMENTS.map((item, idx) => (
-            <motion.article
+            <KineticAchievementRow
               key={item.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.65,
-                delay: prefersReducedMotion ? 0 : idx * 0.05,
-                ease: EASE_EXPO,
-              }}
-              className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.05fr)_minmax(0,1.22fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-8 sm:py-10 lg:py-12 border-b border-[rgba(229,184,105,0.16)]"
-            >
-              {/* Left Column: Giant Tabular Figure in Antique Gold */}
-              <div className="min-w-0">
-                <p
-                  className="m-0 font-display font-extrabold tabular-nums tracking-[-0.03em] leading-[0.98] text-[var(--accent-gold)] min-w-0 break-words"
-                  style={{ fontSize: 'clamp(2rem, 3.8vw, 3.2rem)' }}
-                >
-                  {item.figure[lang]}
-                </p>
-              </div>
-
-              {/* Middle Column: Title + Location & Year */}
-              <div className="min-w-0">
-                <h3
-                  className="m-0 font-display font-bold text-xl sm:text-2xl tracking-[-0.015em] leading-snug text-[var(--ink-primary)] min-w-0 break-words"
-                  style={{ overflowWrap: 'break-word' }}
-                >
-                  {item.title[lang]}
-                </h3>
-                <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[var(--ink-muted)]">
-                  <span className="inline-flex items-center gap-1.5 min-w-0">
-                    <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
-                    <span>{item.location[lang]}</span>
-                  </span>
-                  <span className="tabular-nums font-medium text-[var(--ink-secondary)]">
-                    {item.year}
-                  </span>
-                </div>
-              </div>
-
-              {/* Right Column: Verified Editorial Story */}
-              <p className="m-0 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed min-w-0">
-                {item.detail[lang]}
-              </p>
-            </motion.article>
+              item={item}
+              index={idx}
+              lang={lang}
+              prefersReduced={prefersReducedMotion}
+            />
           ))}
         </div>
 
-        {/* Dynamic Interactive "Mapa de Noches Memorables" — Transatlantic Route Map + Live Concert Photo + Hairline Ledger */}
-        <div className="mt-20 lg:mt-28 pt-14 border-t border-[rgba(229,184,105,0.22)]">
+        {/* Interactive Swiss Monochrome "Mapa de Noches Memorables" */}
+        <div className="mt-20 lg:mt-28 pt-14 border-t border-[var(--border-dark-strong)]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10">
             <div className="min-w-0">
               <h3
-                className="m-0 font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)] min-w-0 break-words"
+                className="m-0 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--ink-dark)] min-w-0 break-words"
                 style={{ overflowWrap: 'break-word' }}
               >
                 {UI_COPY.achievements.tourLedgerHeading[lang]}
               </h3>
-              <p className="m-0 mt-2.5 text-sm sm:text-base text-[var(--ink-secondary)] max-w-xl">
+              <p className="m-0 mt-2.5 text-sm sm:text-base text-[var(--ink-dark-secondary)] max-w-xl">
                 {lang === 'es'
                   ? 'Selecciona una parada o explora los puntos del mapa para recorrer la ruta desde Palma de Mallorca hasta los grandes estadios de España y América.'
                   : 'Select a stop or tap any coordinate pin to trace the route from Palma de Mallorca to iconic stadiums across Spain and the Americas.'}
               </p>
             </div>
 
-            {/* Understated Architectural Underline Region Tabs */}
+            {/* Pure Monochrome Architectural Underline Region Tabs */}
             <div
               role="tablist"
               aria-label={
@@ -368,7 +668,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                   ? 'Filtrar conciertos por región'
                   : 'Filter concert milestones by region'
               }
-              className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 border-b border-[rgba(229,184,105,0.2)]"
+              className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 border-b border-[var(--border-dark-subtle)]"
             >
               {regionTabs.map((tab) => {
                 const isActive = regionFilter === tab.id;
@@ -379,10 +679,10 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setRegionFilter(tab.id)}
-                    className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)] ${
+                    className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-dark)] ${
                       isActive
-                        ? 'text-[var(--ink-primary)]'
-                        : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                        ? 'text-[var(--ink-dark)]'
+                        : 'text-[var(--ink-dark-muted)] hover:text-[var(--ink-dark)]'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -394,7 +694,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 420, damping: 34 }
                         }
-                        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--accent-gold)]"
+                        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--ink-dark)]"
                       />
                     )}
                   </button>
@@ -403,18 +703,17 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* 2-Column Editorial Atlas Layout (Sticky Map + Real Concert Photograph | Interactive Stop Index) */}
+          {/* 2-Column Monochrome Atlas Layout (Sticky Map + Live Concert Photo | Interactive Stop Ledger) */}
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] gap-10 lg:gap-14 items-start">
-            {/* Left Column: Transatlantic SVG Flight Map + Cross-Fading Real Concert Photo */}
             <div className="lg:sticky lg:top-28 flex flex-col gap-6 min-w-0">
-              {/* Interactive Vector Coordinate Atlas */}
-              <div className="relative overflow-hidden border-y border-[rgba(229,184,105,0.22)] py-4 bg-[var(--bg-achievements-surface)]/55">
-                <div className="flex items-center justify-between gap-3 px-2 pb-3 text-xs text-[var(--ink-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-gold)]">
+              {/* Crisp Black & White Coordinate Route Atlas */}
+              <div className="relative overflow-hidden border-y border-[var(--border-dark-strong)] py-4 bg-[var(--bg-paper-soft)]">
+                <div className="flex items-center justify-between gap-3 px-3 pb-3 text-xs text-[var(--ink-dark-secondary)]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-dark)]">
                     <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{activeGeo.shortLabel[lang]}</span>
                   </span>
-                  <span className="tabular-nums text-[var(--ink-muted)]">
+                  <span className="tabular-nums text-[var(--ink-dark-muted)]">
                     {activeGeo.coords}
                   </span>
                 </div>
@@ -429,7 +728,6 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                   }
                   className="w-full h-auto block select-none"
                 >
-                  {/* Subtle lat/lon cartographic grid lines */}
                   {[62, 124, 186, 248].map((yLine) => (
                     <line
                       key={`lat-${yLine}`}
@@ -437,7 +735,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                       y1={yLine}
                       x2="640"
                       y2={yLine}
-                      stroke="rgba(229,184,105,0.08)"
+                      stroke="rgba(5,5,5,0.08)"
                       strokeWidth="1"
                     />
                   ))}
@@ -448,20 +746,16 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                       y1="0"
                       x2={xLine}
                       y2="310"
-                      stroke="rgba(229,184,105,0.08)"
+                      stroke="rgba(5,5,5,0.08)"
                       strokeWidth="1"
                     />
                   ))}
 
-                  {/* Minimalist editorial continent silhouettes (North America, South America, Europe/Iberia, North Africa) */}
-                  <g fill="rgba(229,184,105,0.11)" stroke="rgba(229,184,105,0.22)" strokeWidth="1">
-                    {/* North & Central America */}
+                  {/* Pure monochrome land silhouettes */}
+                  <g fill="rgba(5,5,5,0.08)" stroke="rgba(5,5,5,0.24)" strokeWidth="1">
                     <path d="M 48 44 L 154 32 L 244 48 L 228 92 L 198 122 L 172 134 L 166 158 L 194 176 L 178 186 L 146 168 L 128 134 L 84 96 Z" />
-                    {/* South America */}
                     <path d="M 196 186 L 246 182 L 296 206 L 284 248 L 254 286 L 226 296 L 214 260 L 204 222 Z" />
-                    {/* Western Europe & Iberian Peninsula */}
                     <path d="M 426 62 L 474 44 L 548 52 L 564 88 L 520 104 L 484 102 L 466 122 L 434 124 L 424 100 L 444 88 Z" />
-                    {/* North Africa coastline */}
                     <path d="M 418 144 L 494 134 L 576 154 L 598 206 L 520 228 L 436 204 L 408 170 Z" />
                   </g>
 
@@ -477,15 +771,15 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                         key={`arc-${m.id}`}
                         d={arcPath}
                         fill="none"
-                        stroke={isSelected ? '#e5b869' : 'rgba(229,184,105,0.28)'}
-                        strokeWidth={isSelected ? 2 : 1.1}
+                        stroke={isSelected ? '#050505' : 'rgba(5,5,5,0.25)'}
+                        strokeWidth={isSelected ? 2 : 1}
                         strokeDasharray={isSelected ? undefined : '4 5'}
                       />
                     );
                   })}
 
                   {/* Origin marker: Palma de Mallorca */}
-                  <circle cx={PALMA_HUB.x} cy={PALMA_HUB.y} r="3.5" fill="#f4eee4" />
+                  <circle cx={PALMA_HUB.x} cy={PALMA_HUB.y} r="3.5" fill="#050505" />
 
                   {/* Interactive Concert Stop Pins */}
                   {filteredMilestones.map((m) => {
@@ -513,27 +807,27 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                             cx={geo.x}
                             cy={geo.y}
                             r="13"
-                            fill="rgba(229,184,105,0.22)"
-                            stroke="#e5b869"
-                            strokeWidth="1.2"
+                            fill="rgba(5,5,5,0.1)"
+                            stroke="#050505"
+                            strokeWidth="1.25"
                           />
                         )}
                         <circle
                           cx={geo.x}
                           cy={geo.y}
                           r={isSelected ? 5.5 : 4}
-                          fill={isSelected ? '#e5b869' : '#f4f3f0'}
-                          stroke="#18110c"
-                          strokeWidth="1.5"
+                          fill={isSelected ? '#050505' : '#ffffff'}
+                          stroke="#050505"
+                          strokeWidth="1.75"
                         />
                         {isSelected && (
                           <text
                             x={geo.x > 400 ? geo.x - 12 : geo.x + 12}
                             y={geo.y - 10}
                             textAnchor={geo.x > 400 ? 'end' : 'start'}
-                            fill="#f4f3f0"
+                            fill="#050505"
                             fontSize="11"
-                            fontWeight="600"
+                            fontWeight="700"
                           >
                             {geo.shortLabel[lang]}
                           </text>
@@ -544,9 +838,9 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                 </svg>
               </div>
 
-              {/* Borderless Cross-Fading Concert Photograph Matched to Active Location */}
+              {/* Borderless Cross-Fading Real Concert Photo */}
               <figure className="m-0">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[rgba(229,184,105,0.24)] bg-[var(--bg-achievements-surface)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--border-dark-subtle)] bg-[var(--bg-obsidian)]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeMilestone.id}
@@ -566,7 +860,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
                     style={{
                       background:
-                        'linear-gradient(to top, rgba(24,17,12,0.92) 0%, rgba(24,17,12,0.5) 55%, transparent 100%)',
+                        'linear-gradient(to top, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.48) 55%, transparent 100%)',
                     }}
                   />
 
@@ -575,11 +869,11 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                       <p className="m-0 font-display font-bold text-base sm:text-lg text-[var(--ink-primary)] truncate">
                         {localizeVenue(activeMilestone.venue, lang)}
                       </p>
-                      <p className="m-0 text-xs text-[var(--accent-gold)] truncate">
+                      <p className="m-0 text-xs text-[var(--ink-secondary)] truncate">
                         {localizeTourLocation(activeMilestone, lang)}
                       </p>
                     </div>
-                    <span className="text-xs tabular-nums text-[var(--ink-secondary)] shrink-0">
+                    <span className="text-xs tabular-nums text-[var(--ink-primary)] shrink-0">
                       {activeMilestone.dateLabel[lang]}
                     </span>
                   </figcaption>
@@ -587,8 +881,8 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
               </figure>
             </div>
 
-            {/* Right Column: Interactive Hairline Concert Stop Ledger */}
-            <div className="border-t border-[rgba(229,184,105,0.2)] min-w-0">
+            {/* Right Column: Interactive Pure Monochrome Hairline Stop Index */}
+            <div className="border-t border-[var(--border-dark-strong)] min-w-0">
               <AnimatePresence mode="popLayout" initial={false}>
                 {filteredMilestones.map((milestone) => {
                   const isSelected = milestone.id === activeMilestone.id;
@@ -608,41 +902,48 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
                       onMouseEnter={() => setSelectedMilestoneId(milestone.id)}
                       onFocus={() => setSelectedMilestoneId(milestone.id)}
                       aria-pressed={isSelected}
-                      className={`w-full text-left py-5 sm:py-6 px-3 sm:px-4 border-b border-[rgba(229,184,105,0.16)] transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
+                      className={`w-full text-left py-5 sm:py-6 px-3 sm:px-4 border-b border-[var(--border-dark-subtle)] transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
                         isSelected
-                          ? 'bg-[var(--bg-achievements-surface)]'
-                          : 'hover:bg-[var(--bg-achievements-surface)]/55'
+                          ? 'bg-[var(--ink-dark)] text-[var(--ink-primary)]'
+                          : 'bg-transparent text-[var(--ink-dark)] hover:bg-[var(--bg-paper-soft)]'
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span
-                          className="tabular-nums text-xs font-semibold"
-                          style={{
-                            color: isSelected ? 'var(--accent-gold)' : 'var(--ink-muted)',
-                          }}
+                          className={`tabular-nums text-xs font-semibold ${
+                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-muted)]'
+                          }`}
                         >
                           {milestone.dateLabel[lang]}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
-                          <MapPin
-                            className="w-3 h-3 shrink-0"
-                            style={{ color: isSelected ? 'var(--accent-gold)' : 'var(--ink-muted)' }}
-                            aria-hidden="true"
-                          />
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-xs ${
+                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                          }`}
+                        >
+                          <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>{localizeTourLocation(milestone, lang)}</span>
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <p className="m-0 font-display font-bold text-lg sm:text-xl text-[var(--ink-primary)] leading-snug break-words">
+                        <p className="m-0 font-display font-bold text-lg sm:text-xl leading-snug break-words">
                           {localizeVenue(milestone.venue, lang)}
                         </p>
-                        <p className="m-0 mt-0.5 font-serif-editorial italic text-base text-[var(--accent-gold)]/90 leading-snug">
+                        <p
+                          className={`m-0 mt-0.5 font-serif-editorial italic text-base leading-snug ${
+                            isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                          }`}
+                        >
                           {localizeTourName(milestone.tourName, lang)}
                         </p>
                       </div>
 
-                      <p className="m-0 text-sm text-[var(--ink-secondary)] leading-relaxed">
+                      <p
+                        className={`m-0 text-sm leading-relaxed ${
+                          isSelected ? 'text-[var(--ink-secondary)]' : 'text-[var(--ink-dark-secondary)]'
+                        }`}
+                      >
                         {milestone.highlight[lang]}
                       </p>
                     </motion.button>

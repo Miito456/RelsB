@@ -1,56 +1,37 @@
 :root {
-  /* Distinct Complementary Editorial Palettes Across All 6 Acts */
-  --bg-obsidian: #080706;
-  --bg-surface: #12100e;
-  --bg-elevated: #1c1916;
+  /* Strict Swiss Monochrome Palette — Pure Black & White Only */
+  --bg-obsidian: #050505;
+  --bg-surface: #0e0e0e;
+  --bg-elevated: #171717;
+  --bg-paper: #ffffff;
+  --bg-paper-soft: #f3f3f3;
 
-  /* Act II: Warm Mallorcan Limestone */
-  --bg-limestone: #f4eee4;
-  --bg-limestone-soft: #eae2d5;
-  --accent-terracotta: #9e4b28;
+  /* Dynamic Monochrome Era Tokens (Strictly Black & White) */
+  --era-bg: #050505;
+  --era-surface: #111111;
+  --era-accent: #ffffff;
+  --era-secondary: #b8b8b8;
+  --era-ink-on-accent: #050505;
+  --era-glow: rgba(255, 255, 255, 0.12);
 
-  /* Act III: Deep Midnight Vinyl Studio (cool navy-obsidian contrasting with warm limestone) */
-  --bg-discog: #0b101b;
-  --bg-discog-surface: #131b2b;
+  /* Ink — High-Contrast Pure White on Black & Pure Black on White */
+  --ink-primary: #ffffff;
+  --ink-secondary: #b8b8b8;
+  --ink-muted: #8a8a8a;
+  --ink-dark: #050505;
+  --ink-dark-secondary: #3a3a3a;
+  --ink-dark-muted: #595959;
 
-  /* Act IV: Warm Espresso Bronze & Antique Gold (Hazañas & World Map) */
-  --bg-achievements: #18110c;
-  --bg-achievements-surface: #241a13;
-  --accent-gold: #e5b869;
+  /* Architectural Hairlines & Borders */
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.36);
+  --border-warm: rgba(255, 255, 255, 0.28);
+  --border-dark-subtle: rgba(5, 5, 5, 0.14);
+  --border-dark-strong: rgba(5, 5, 5, 0.34);
 
-  /* Act V: Deep Balearic Sea-Teal Nocturne (Colaboraciones) */
-  --bg-collabs: #0b171c;
-  --bg-collabs-surface: #12242b;
-  --accent-sea: #86cde0;
-
-  /* Finale: Pure 35mm Silver-Gelatin Pitch Black ("gracias x venir / os amo <3") */
-  --bg-finale: #060606;
-
-  /* Dynamic Subtle Album Whisper Tokens */
-  --era-bg: #0b101b;
-  --era-surface: #131b2b;
-  --era-accent: #f4f3f0;
-  --era-secondary: #c8c6c1;
-  --era-ink-on-accent: #090909;
-  --era-glow: rgba(244, 243, 240, 0.12);
-
-  /* Ink — High-Contrast Silver/Ivory on Dark & Espresso on Limestone */
-  --ink-primary: #f4f3f0;
-  --ink-secondary: #c7c5c0;
-  --ink-muted: #a1a09b;
-  --ink-dark: #13110f;
-  --ink-dark-secondary: #433c36;
-  --ink-dark-muted: #5a5149;
-
-  /* Hairlines & Borders */
-  --border-subtle: rgba(244, 243, 240, 0.14);
-  --border-strong: rgba(244, 243, 240, 0.3);
-  --border-warm: color-mix(in srgb, var(--era-accent) 48%, rgba(244, 243, 240, 0.22));
-  --border-dark-subtle: rgba(19, 17, 15, 0.15);
-  --border-dark-strong: rgba(19, 17, 15, 0.32);
-
-  /* Typography — Niche Editorial Monograph Pairing */
+  /* Typography — Swiss Neo-Grotesk Variable + Editorial Serif + Display */
   --font-display: 'Syne', sans-serif;
+  --font-grotesk: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -69,8 +50,8 @@
   --dur-med: 460ms;
   --dur-slow: 900ms;
 
-  /* Natural Depth Shadows */
+  /* Natural Neutral Depth Shadows */
   --shadow-stage: 0 32px 76px rgba(0, 0, 0, 0.72);
   --shadow-vinyl: 0 24px 54px rgba(0, 0, 0, 0.78);
-  --shadow-paper: 0 18px 44px rgba(19, 17, 15, 0.12);
+  --shadow-paper: 0 18px 44px rgba(0, 0, 0, 0.1);
 }

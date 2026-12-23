@@ -113,6 +113,10 @@
   font-family: var(--font-display);
 }
 
+.font-grotesk {
+  font-family: var(--font-grotesk);
+}
+
 .font-serif-editorial {
   font-family: var(--font-serif);
 }

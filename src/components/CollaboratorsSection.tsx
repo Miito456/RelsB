@@ -86,7 +86,7 @@ export function CollaboratorsSection({
   return (
     <section
       id="colaboraciones"
-      className="relative bg-[var(--bg-collabs)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[rgba(134,205,224,0.16)]"
+      className="relative bg-[var(--bg-obsidian)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
     >
       <div className="site-container relative z-10">
         {/* Header + Understated Underline Category Tabs */}
@@ -143,7 +143,7 @@ export function CollaboratorsSection({
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 420, damping: 34 }
                       }
-                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--accent-sea)]"
+                      className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--ink-primary)]"
                     />
                   )}
                 </button>
@@ -176,7 +176,7 @@ export function CollaboratorsSection({
               >
                 {/* Name with subtle rightward hover glide */}
                 <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="tabular-nums text-xs font-medium text-[var(--accent-sea)] shrink-0">
+                  <span className="tabular-nums text-xs font-medium text-[var(--ink-muted)] shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h3
@@ -264,8 +264,8 @@ export function CollaboratorsSection({
                   }}
                   className={`relative group grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:grid-cols-[2.25rem_3rem_2.75rem_minmax(0,1.25fr)_4.25rem_minmax(0,0.9fr)_minmax(0,1.55fr)_auto] gap-x-4 sm:gap-x-5 gap-y-2.5 items-center py-4 sm:py-5 border-b border-[var(--border-subtle)] transition-colors duration-200 ${
                     isPlaying
-                      ? 'bg-[var(--bg-collabs-surface)]'
-                      : 'hover:bg-[var(--bg-collabs-surface)]/70'
+                      ? 'bg-[var(--bg-elevated)]'
+                      : 'hover:bg-[var(--bg-surface)]'
                   }`}
                 >
                   {/* 01..06 index (desktop) */}
@@ -379,7 +379,7 @@ export function CollaboratorsSection({
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--border-subtle)] overflow-hidden"
                     >
                       <div
-                        className="h-full w-full origin-left bg-[var(--accent-sea)] transition-transform duration-150 ease-linear"
+                        className="h-full w-full origin-left bg-[var(--ink-primary)] transition-transform duration-150 ease-linear"
                         style={{
                           transform: `scaleX(${clampedProgress})`,
                         }}
