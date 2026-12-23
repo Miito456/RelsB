@@ -183,8 +183,8 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
       const damp = prefersReduced ? 1 : 0.12;
 
       const w = window.innerWidth;
-      const vScale = w < 640 ? 0.64 : w < 1024 ? 0.88 : 1.12;
-      const xSpan = w < 640 ? 0.95 : w < 1024 ? 1.75 : 2.35;
+      const vScale = w < 640 ? 0.52 : w < 1024 ? 0.72 : 0.86;
+      const xSpan = w < 640 ? 0.95 : w < 1024 ? 1.85 : 2.65;
 
       // Live section DOM queries
       const bioEl = document.getElementById('biografia');
@@ -193,89 +193,89 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
       const collabsEl = document.getElementById('colaboraciones');
 
       // -----------------------------------------------------------------------
-      // 1. BEATMAKER CASSETTE 3D (#biografia) — real Rels B candid + Change or Die
+      // 1. BEATMAKER CASSETTE 3D (#biografia) — glides gracefully behind prose & portraits
       // -----------------------------------------------------------------------
       const pBio = getSectionProgress(bioEl);
       const bioVis =
-        smoothstep(0.02, 0.14, pBio) * (1 - smoothstep(0.84, 0.96, pBio));
+        smoothstep(0.04, 0.16, pBio) * (1 - smoothstep(0.82, 0.94, pBio));
       const pBioClamped = clamp01(pBio);
       applySmooth(
         cassette.group,
         stCassette,
         {
-          x: lerp(xSpan * 0.92, -xSpan * 0.92, pBioClamped),
-          y: lerp(0.75, -0.65, pBioClamped) + Math.sin(pBioClamped * Math.PI) * 0.25,
-          z: lerp(-0.2, 0.85, Math.sin(pBioClamped * Math.PI)),
-          rx: lerp(0.18, 0.36, pBioClamped),
-          ry: lerp(-0.55, Math.PI * 2.25, pBioClamped),
-          rz: lerp(-0.22, 0.24, pBioClamped),
-          scale: bioVis * 1.05 * vScale,
+          x: lerp(xSpan * 0.98, -xSpan * 0.92, pBioClamped),
+          y: lerp(0.85, -0.75, pBioClamped) + Math.sin(pBioClamped * Math.PI) * 0.2,
+          z: -0.95,
+          rx: lerp(0.18, 0.34, pBioClamped),
+          ry: lerp(-0.55, Math.PI * 2.15, pBioClamped),
+          rz: lerp(-0.2, 0.22, pBioClamped),
+          scale: bioVis * 0.88 * vScale,
         },
         damp
       );
 
       // -----------------------------------------------------------------------
-      // 2. 12-INCH MICRO-GROOVED VINYL LP 3D (#discografia) — live active album cover!
+      // 2. 12-INCH MICRO-GROOVED VINYL LP 3D (#discografia) — atmospheric depth behind sleeves
       // -----------------------------------------------------------------------
       const pDisc = getSectionProgress(discogEl);
       const discVis =
-        smoothstep(0.015, 0.045, pDisc) * (1 - smoothstep(0.955, 0.985, pDisc));
+        smoothstep(0.02, 0.05, pDisc) * (1 - smoothstep(0.95, 0.98, pDisc));
       const pDiscClamped = clamp01(pDisc);
       applySmooth(
         vinyl.group,
         stVinyl,
         {
-          x: Math.cos(pDiscClamped * Math.PI) * xSpan * 1.02,
-          y: Math.sin(pDiscClamped * Math.PI * 2) * 0.72,
-          z: -0.65,
-          rx: 0.28 * Math.cos(pDiscClamped * Math.PI * 2),
-          ry: lerp(-0.45, Math.PI * 3.6, pDiscClamped),
-          rz: lerp(-0.18, 0.22, pDiscClamped),
-          scale: discVis * 0.74 * vScale,
+          x: Math.cos(pDiscClamped * Math.PI) * xSpan * 0.98,
+          y: Math.sin(pDiscClamped * Math.PI * 2) * 0.65,
+          z: -1.15,
+          rx: 0.24 * Math.cos(pDiscClamped * Math.PI * 2),
+          ry: lerp(-0.45, Math.PI * 3.4, pDiscClamped),
+          rz: lerp(-0.16, 0.18, pDiscClamped),
+          scale: discVis * 0.78 * vScale,
         },
         damp
       );
 
       // -----------------------------------------------------------------------
-      // 3. CHROME "A NEW ★ STAR" MONOLITH 3D (#hazanas) — real Rels B star medallion
+      // 3. CHROME "A NEW ★ STAR" MONOLITH 3D (#hazanas) — sweeps behind stage & ledger
       // -----------------------------------------------------------------------
       const pHaz = getSectionProgress(hazanasEl);
       const hazVis =
-        smoothstep(0.03, 0.15, pHaz) * (1 - smoothstep(0.84, 0.96, pHaz));
+        smoothstep(0.04, 0.16, pHaz) * (1 - smoothstep(0.82, 0.94, pHaz));
       const pHazClamped = clamp01(pHaz);
       applySmooth(
         chromeStar.group,
         stStar,
         {
-          x: lerp(-xSpan * 0.92, xSpan * 0.92, pHazClamped),
-          y: lerp(0.7, -0.55, pHazClamped),
-          z: lerp(-0.1, 0.9, Math.sin(pHazClamped * Math.PI)),
-          rx: lerp(-0.22, 0.34, pHazClamped),
-          ry: lerp(-0.45, Math.PI * 2.5, pHazClamped),
-          rz: lerp(0.22, -0.26, pHazClamped),
-          scale: hazVis * 1.06 * vScale,
+          x: lerp(-xSpan * 0.95, xSpan * 0.95, pHazClamped),
+          y: lerp(0.75, -0.65, pHazClamped),
+          z: -0.9,
+          rx: lerp(-0.2, 0.3, pHazClamped),
+          ry: lerp(-0.4, Math.PI * 2.4, pHazClamped),
+          rz: lerp(0.2, -0.22, pHazClamped),
+          scale: hazVis * 0.92 * vScale,
         },
         damp
       );
 
       // -----------------------------------------------------------------------
-      // 4. PLATINUM RECORD PLAQUE 3D (#colaboraciones) — "A Mí" disc + B&W portrait
+      // 4. PLATINUM RECORD PLAQUE 3D (#colaboraciones) — glides behind hairline credits
       // -----------------------------------------------------------------------
       const pCol = getSectionProgress(collabsEl);
       const colVis =
-        smoothstep(0.04, 0.16, pCol) * (1 - smoothstep(0.78, 0.91, pCol));
+        smoothstep(0.04, 0.16, pCol) * (1 - smoothstep(0.76, 0.9, pCol));
       const pColClamped = clamp01(pCol);
       applySmooth(
         platinumPlaque.group,
         stPlaque,
         {
-          x: lerp(xSpan * 0.9, -xSpan * 0.88, pColClamped),
-          y: lerp(0.65, -0.5, pColClamped),
-          z: lerp(-0.1, 0.8, Math.sin(pColClamped * Math.PI)),
-          rx: lerp(0.14, -0.18, pColClamped),
-          ry: lerp(-0.55, Math.PI * 1.95, pColClamped),
-          rz: lerp(-0.12, 0.14, pColClamped),
-          scale: colVis * 0.96 * vScale,
+          x: lerp(xSpan * 0.95, -xSpan * 0.92, pColClamped),
+          y: lerp(0.7, -0.55, pColClamped),
+          z: -0.95,
+          rx: lerp(0.12, -0.16, pColClamped),
+          ry: lerp(-0.5, Math.PI * 1.9, pColClamped),
+          rz: lerp(-0.1, 0.12, pColClamped),
+          scale: colVis * 0.84 * vScale,
         },
         damp
       );
@@ -321,7 +321,7 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-40 pointer-events-none w-full h-full"
+      className="fixed inset-0 z-[1] pointer-events-none w-full h-full opacity-75"
     />
   );
 }

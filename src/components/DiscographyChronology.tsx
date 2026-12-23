@@ -241,20 +241,20 @@ function AlbumSlide({
         <img
           src={album.coverImage}
           alt=""
-          className="w-full h-full object-cover object-center opacity-24 grayscale-[68%] contrast-125"
+          className="w-full h-full object-cover object-center opacity-16 grayscale-[68%] contrast-125"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(125deg, rgba(7,7,7,0.92) 0%, rgba(7,7,7,0.66) 46%, rgba(12,12,12,0.92) 100%)',
+              'linear-gradient(125deg, rgba(7,7,7,0.72) 0%, rgba(7,7,7,0.42) 46%, rgba(12,12,12,0.74) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(7,7,7,0.78) 0%, transparent 30%, rgba(7,7,7,0.96) 100%)',
+              'linear-gradient(180deg, rgba(7,7,7,0.62) 0%, transparent 30%, rgba(7,7,7,0.78) 100%)',
           }}
         />
       </motion.div>
@@ -712,7 +712,7 @@ export function DiscographyChronology({
       id="discografia"
       aria-label={UI_COPY.chronology.heading[lang]}
       className="relative"
-      style={{ backgroundColor: 'var(--bg-obsidian)' }}
+      style={{ backgroundColor: 'transparent' }}
     >
       {/* Editorial Intro Header */}
       <div

@@ -161,7 +161,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
       id="biografia"
       className="relative py-24 sm:py-32 lg:py-40"
       style={{
-        backgroundColor: 'var(--bg-limestone)',
+        backgroundColor: 'transparent',
         color: 'var(--ink-dark)',
       }}
     >

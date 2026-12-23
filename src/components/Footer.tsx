@@ -37,7 +37,7 @@ export function Footer({ lang }: { lang: Lang }) {
   };
 
   return (
-    <footer className="relative bg-[var(--bg-obsidian)] text-[var(--ink-primary)] border-t border-[var(--border-subtle)]">
+    <footer className="relative z-10 bg-[var(--bg-obsidian)] text-[var(--ink-primary)] border-t border-[var(--border-subtle)]">
       {/* Emotional Peak-End Closing Curtain — Real Concert Photo ("gracias x venir / os amo <3") */}
       <div
         ref={curtainRef}

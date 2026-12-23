@@ -190,14 +190,25 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-obsidian)' }}>
+    <div className="relative min-h-screen">
+      {/* z-0: Smoothly morphing base canvas (warm Mallorcan Limestone in Bio, matte 35mm Obsidian elsewhere) */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none era-morph"
+        style={{
+          backgroundColor:
+            activeSection === 'biografia' ? 'var(--bg-limestone)' : 'var(--bg-obsidian)',
+        }}
+      />
+
+      {/* z-[1]: 3D WebGL Artifacts strictly ABOVE base background and strictly BEHIND all text & images */}
+      <SilencioStage3D activeAlbumCover={activeAlbum.coverImage} />
+
       <a href="#main-content" className="skip-to-main">
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
 
       <div aria-hidden="true" className="film-grain" />
-
-      <SilencioStage3D activeAlbumCover={activeAlbum.coverImage} />
 
       <Navbar
         lang={lang}
@@ -209,7 +220,7 @@ export default function App() {
         isLightSection={activeSection === 'biografia'}
       />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         {/* ACT I: Full-bleed Photo 5 concert opening dissolving smoothly on scroll */}
         <ConcertHeroSection lang={lang} />
 

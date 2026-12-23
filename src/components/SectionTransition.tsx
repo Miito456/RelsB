@@ -28,7 +28,7 @@ export function SectionTransition({ leftWord, rightWord, caption }: SectionTrans
       aria-hidden="true"
       className="relative py-14 sm:py-20 lg:py-24 overflow-hidden select-none border-y"
       style={{
-        backgroundColor: 'var(--bg-obsidian)',
+        backgroundColor: 'transparent',
         borderColor: 'var(--border-subtle)',
       }}
     >

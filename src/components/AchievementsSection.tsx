@@ -126,7 +126,7 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="hazanas"
-      className="relative bg-[var(--bg-obsidian)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
+      className="relative bg-transparent text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
     >
       <div className="site-container">
         {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo with Scrubbed Theater Aperture */}
