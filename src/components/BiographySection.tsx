@@ -159,11 +159,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
   return (
     <section
       id="biografia"
-      className="relative py-24 sm:py-32 lg:py-40 border-t"
+      className="relative py-24 sm:py-32 lg:py-40"
       style={{
-        backgroundColor: 'var(--bg-obsidian)',
-        color: 'var(--ink-primary)',
-        borderColor: 'var(--border-subtle)',
+        backgroundColor: 'var(--bg-limestone)',
+        color: 'var(--ink-dark)',
       }}
     >
       <div className="site-container">
@@ -181,7 +180,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   scale: headingScale,
                   opacity: headingOpacity,
                   fontSize: 'clamp(2.35rem, 4.6vw, 4.1rem)',
-                  color: 'var(--ink-primary)',
+                  color: 'var(--ink-dark)',
                   overflowWrap: 'break-word',
                   transformOrigin: 'left center',
                 }}
@@ -197,25 +196,25 @@ export function BiographySection({ lang }: { lang: Lang }) {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, delay: 0.08, ease: EASE_EXPO }}
               className="mt-10 lg:mt-14 pt-8 lg:pt-10 border-t flex flex-col gap-6 max-w-[39rem]"
-              style={{ borderColor: 'var(--border-subtle)' }}
+              style={{ borderColor: 'var(--border-dark-subtle)' }}
             >
               <p
                 className="m-0 text-xl sm:text-[1.35rem] leading-[1.48] font-medium"
-                style={{ color: 'var(--ink-primary)' }}
+                style={{ color: 'var(--ink-dark)' }}
               >
                 {UI_COPY.biography.lead[lang]}
               </p>
 
               <p
                 className="m-0 text-base sm:text-[1.0625rem] leading-[1.72]"
-                style={{ color: 'var(--ink-secondary)' }}
+                style={{ color: 'var(--ink-dark-secondary)' }}
               >
                 {UI_COPY.biography.body[lang]}
               </p>
 
               <p
                 className="m-0 text-base sm:text-[1.0625rem] leading-[1.72]"
-                style={{ color: 'var(--ink-secondary)' }}
+                style={{ color: 'var(--ink-dark-secondary)' }}
               >
                 {UI_COPY.biography.secondBody[lang]}
               </p>
@@ -227,10 +226,9 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <motion.div
               style={{
                 clipPath: primaryClipPath,
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-limestone-soft)',
               }}
-              className="overflow-hidden aspect-[3/4] w-full rounded-[4px] border will-change-transform"
+              className="overflow-hidden aspect-[3/4] w-full rounded-[4px] will-change-transform"
             >
               <motion.div
                 style={{ y: primaryImageY, scale: primaryImageScale }}
@@ -253,8 +251,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <figcaption
               className="mt-4 pt-3 border-t flex items-baseline justify-between gap-4 text-sm"
               style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-muted)',
+                borderColor: 'var(--border-dark-subtle)',
+                color: 'var(--ink-dark-muted)',
               }}
             >
               <span>Daniel Heredia Vidal</span>
@@ -266,7 +264,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
         {/* Biographical Hairline Coordinates Ledger (Zero Boxes) */}
         <dl
           className="mt-20 lg:mt-28 m-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-dark-subtle)' }}
         >
           {BIO_COORDINATES.map((item, idx) => {
             const dividerClasses = [
@@ -292,17 +290,17 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   ease: EASE_EXPO,
                 }}
                 className={`py-6 lg:py-7 flex flex-col gap-2 min-w-0 ${dividerClasses}`}
-                style={{ borderColor: 'var(--border-subtle)' }}
+                style={{ borderColor: 'var(--border-dark-subtle)' }}
               >
                 <dt
                   className="text-sm font-normal"
-                  style={{ color: 'var(--ink-muted)' }}
+                  style={{ color: 'var(--ink-dark-muted)' }}
                 >
                   {item.label[lang]}
                 </dt>
                 <dd
                   className="m-0 font-display font-bold text-lg sm:text-[1.15rem] tracking-[-0.02em] leading-snug tabular-nums"
-                  style={{ color: 'var(--ink-primary)' }}
+                  style={{ color: 'var(--ink-dark)' }}
                 >
                   {item.value[lang]}
                 </dd>
@@ -311,7 +309,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
           })}
         </dl>
 
-        {/* Horizontal Scroll-Parallax Diptych — Rich Color Museum Prints Against Pitch-Black Obsidian */}
+        {/* Horizontal Scroll-Parallax Diptych — Warm Limestone Editorial Gallery */}
         <div
           ref={diptychRef}
           className="mt-20 lg:mt-32 py-4 md:py-10 grid grid-cols-1 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 items-end"
@@ -322,10 +320,9 @@ export function BiographySection({ lang }: { lang: Lang }) {
             className="m-0 min-w-0 w-full will-change-transform"
           >
             <div
-              className="overflow-hidden aspect-square w-full rounded-[4px] border"
+              className="overflow-hidden aspect-square w-full rounded-[4px]"
               style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-limestone-soft)',
               }}
             >
               <motion.div
@@ -349,8 +346,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <figcaption
               className="mt-4 pt-3 border-t text-sm"
               style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-muted)',
+                borderColor: 'var(--border-dark-subtle)',
+                color: 'var(--ink-dark-muted)',
               }}
             >
               {lang === 'es'
@@ -365,10 +362,9 @@ export function BiographySection({ lang }: { lang: Lang }) {
             className="m-0 min-w-0 w-full md:pb-10 lg:pb-16 will-change-transform"
           >
             <div
-              className="overflow-hidden aspect-[4/5] w-full rounded-[4px] border"
+              className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
               style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-limestone-soft)',
               }}
             >
               <motion.div
@@ -392,8 +388,8 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <figcaption
               className="mt-4 pt-3 border-t text-sm"
               style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-muted)',
+                borderColor: 'var(--border-dark-subtle)',
+                color: 'var(--ink-dark-muted)',
               }}
             >
               {lang === 'es'
@@ -403,15 +399,15 @@ export function BiographySection({ lang }: { lang: Lang }) {
           </motion.figure>
         </div>
 
-        {/* Giant Verified Quotes Moment (Full-Width Hairline-Delimited Darkroom Monochrome) */}
+        {/* Giant Verified Quotes Moment (Full-Width Hairline-Delimited Limestone Edition) */}
         <div
           className="mt-20 lg:mt-32 pt-10 lg:pt-14 pb-12 lg:pb-16 border-t border-b"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-dark-subtle)' }}
         >
           {/* Editorial Source Tabs + Prev/Next 44x44 Controls */}
           <div
             className="flex flex-wrap items-center justify-between gap-6 pb-8 border-b"
-            style={{ borderColor: 'var(--border-subtle)' }}
+            style={{ borderColor: 'var(--border-dark-subtle)' }}
           >
             <div
               role="tablist"
@@ -434,15 +430,15 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     role="tab"
                     aria-selected={isCurrent}
                     onClick={() => setQuoteIndex(idx)}
-                    className="min-h-[44px] py-2 text-sm sm:text-base font-medium border-b-2 cursor-pointer transition-colors duration-200 hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]"
+                    className="min-h-[44px] py-2 text-sm sm:text-base font-medium border-b-2 cursor-pointer transition-colors duration-200 hover:text-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-dark)]"
                     style={{
                       backgroundColor: 'transparent',
                       borderColor: isCurrent
-                        ? 'var(--ink-primary)'
+                        ? 'var(--ink-dark)'
                         : 'transparent',
                       color: isCurrent
-                        ? 'var(--ink-primary)'
-                        : 'var(--ink-muted)',
+                        ? 'var(--ink-dark)'
+                        : 'var(--ink-dark-muted)',
                     }}
                   >
                     {tabLabel}
@@ -454,7 +450,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
             <div className="flex items-center gap-3">
               <span
                 className="text-sm tabular-nums mr-2"
-                style={{ color: 'var(--ink-muted)' }}
+                style={{ color: 'var(--ink-dark-muted)' }}
               >
                 {String(quoteIndex + 1).padStart(2, '0')} /{' '}
                 {String(ARTIST_QUOTES.length).padStart(2, '0')}
@@ -466,10 +462,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 aria-label={
                   lang === 'es' ? 'Cita anterior' : 'Previous quote'
                 }
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                 style={{
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
+                  borderColor: 'var(--border-dark-subtle)',
+                  color: 'var(--ink-dark)',
                   backgroundColor: 'transparent',
                 }}
               >
@@ -480,10 +476,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={handleNextQuote}
                 aria-label={lang === 'es' ? 'Siguiente cita' : 'Next quote'}
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center border cursor-pointer interactive-lift hover:border-[var(--ink-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-dark)]"
                 style={{
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
+                  borderColor: 'var(--border-dark-subtle)',
+                  color: 'var(--ink-dark)',
                   backgroundColor: 'transparent',
                 }}
               >
@@ -514,7 +510,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   className="font-serif-editorial m-0 leading-[1.12] tracking-[-0.015em] max-w-[60rem]"
                   style={{
                     fontSize: 'clamp(2rem, 4.2vw, 3.5rem)',
-                    color: 'var(--ink-primary)',
+                    color: 'var(--ink-dark)',
                   }}
                 >
                   {activeQuote.text[lang]}
@@ -522,7 +518,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
 
                 <figcaption
                   className="text-sm sm:text-base leading-relaxed"
-                  style={{ color: 'var(--ink-muted)' }}
+                  style={{ color: 'var(--ink-dark-muted)' }}
                 >
                   {activeQuote.source[lang]}
                 </figcaption>

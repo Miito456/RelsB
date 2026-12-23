@@ -9,7 +9,23 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { ExternalLink, Loader2, Pause, Play, RotateCw } from 'lucide-react';
+import { Loader2, Pause, Play, RotateCw } from 'lucide-react';
+
+function SpotifyIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.5-.6 11.66 1.33.36.22.47.68.25 1.03zm1.22-2.72a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.8c4.36-1.32 9.79-.68 13.5 1.6.44.27.58.85.31 1.29zm.1-2.83C14.03 8.57 7.64 8.36 3.94 9.48a1.12 1.12 0 0 1-.65-2.15c4.25-1.29 11.31-1.04 15.77 1.61a1.12 1.12 0 0 1-1.16 1.93z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.6 28.6 0 0 0 1.96 12a28.6 28.6 0 0 0 .46 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95c.46-1.71.46-4.81.46-4.81s0-3.1-.46-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
+    </svg>
+  );
+}
 import {
   CHRONOLOGICAL_DISCOGRAPHY,
   UI_COPY,
@@ -506,53 +522,9 @@ function AlbumSlide({
               {album.summary[lang]}
             </p>
 
-            {/* Expanded Album Metadata Ledger */}
-            <dl
-              className={`w-full grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t m-0 ${
-                isOdd ? 'lg:text-right' : 'lg:text-left'
-              }`}
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              <div className="min-w-0">
-                <dt className="text-xs text-[var(--ink-muted)]">
-                  {lang === 'es' ? 'Sello y era' : 'Label & era'}
-                </dt>
-                <dd className="m-0 mt-1 text-sm font-medium text-[var(--ink-primary)]">
-                  {album.label}
-                </dd>
-              </div>
-
-              <div className="min-w-0">
-                <dt className="text-xs text-[var(--ink-muted)]">
-                  {lang === 'es' ? 'Colaboraciones' : 'Collaborations'}
-                </dt>
-                <dd className="m-0 mt-1 text-sm font-medium text-[var(--ink-primary)]">
-                  {album.collaborators.join(', ')}
-                </dd>
-              </div>
-
-              <div className="min-w-0">
-                <dt className="text-xs text-[var(--ink-muted)]">
-                  {lang === 'es' ? 'Vista del vinilo' : 'Sleeve view'}
-                </dt>
-                <dd
-                  className="m-0 mt-1 text-sm font-medium"
-                  style={{ color: album.theme.accent }}
-                >
-                  {showingBack
-                    ? lang === 'es'
-                      ? `Contraportada (${tracks.length} temas)`
-                      : `Back sleeve (${tracks.length} tracks)`
-                    : lang === 'es'
-                      ? 'Portada — baja para girar'
-                      : 'Front cover — scroll to flip'}
-                </dd>
-              </div>
-            </dl>
-
-            {/* Clean Playback & Streaming Links */}
+            {/* Minimalist Icon-Only Playback & Streaming Controls */}
             <div
-              className={`flex flex-wrap items-center gap-4 pt-2 ${
+              className={`flex items-center gap-3 pt-2 ${
                 isOdd ? 'lg:justify-end' : 'lg:justify-start'
               }`}
             >
@@ -561,7 +533,17 @@ function AlbumSlide({
                 tabIndex={isActive ? 0 : -1}
                 onClick={handleToggleMainPlay}
                 aria-pressed={isAlbumOrTrackPlaying}
-                className="inline-flex items-center gap-2.5 rounded-full min-h-[44px] px-5 py-2.5 text-sm font-semibold interactive-lift cursor-pointer"
+                aria-label={
+                  isAlbumOrTrackPlaying
+                    ? `${lang === 'es' ? 'Pausar' : 'Pause'} ${album.title}`
+                    : `Play ${album.title}`
+                }
+                title={
+                  isAlbumOrTrackPlaying
+                    ? `${lang === 'es' ? 'Pausar' : 'Pause'} ${album.title}`
+                    : `Play ${album.title}`
+                }
+                className="w-12 h-12 rounded-full inline-flex items-center justify-center interactive-lift cursor-pointer"
                 style={{
                   backgroundColor: 'var(--ink-primary)',
                   color: 'var(--ink-dark)',
@@ -574,13 +556,6 @@ function AlbumSlide({
                 ) : (
                   <Play className="w-4 h-4 ml-0.5 shrink-0" />
                 )}
-                <span>
-                  {isAlbumOrTrackPlaying
-                    ? UI_COPY.chronology.stopPreview[lang]
-                    : album.previewTrack
-                      ? `${UI_COPY.chronology.listenPreview[lang]}: ${album.previewTrack}`
-                      : UI_COPY.chronology.listenPreview[lang]}
-                </span>
               </button>
 
               <a
@@ -588,10 +563,11 @@ function AlbumSlide({
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={isActive ? 0 : -1}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 text-sm font-medium text-[var(--ink-primary)] border-b border-white/30 hover:border-white transition-colors duration-200"
+                aria-label={`Spotify — ${album.title}`}
+                title={`Spotify — ${album.title}`}
+                className="w-12 h-12 rounded-full inline-flex items-center justify-center border border-white/25 text-[var(--ink-primary)] hover:border-white hover:bg-white/10 transition-colors duration-200"
               >
-                <span>{UI_COPY.chronology.openSpotify[lang]}</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <SpotifyIcon className="w-5 h-5" />
               </a>
 
               <a
@@ -599,10 +575,11 @@ function AlbumSlide({
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={isActive ? 0 : -1}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border-b border-transparent hover:border-white/40 transition-colors duration-200"
+                aria-label={`YouTube — ${album.title}`}
+                title={`YouTube — ${album.title}`}
+                className="w-12 h-12 rounded-full inline-flex items-center justify-center border border-white/25 text-[var(--ink-primary)] hover:border-white hover:bg-white/10 transition-colors duration-200"
               >
-                <span>{UI_COPY.chronology.openYoutube[lang]}</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <YouTubeIcon className="w-5 h-5" />
               </a>
             </div>
           </div>

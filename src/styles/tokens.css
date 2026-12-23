@@ -1,10 +1,12 @@
 :root {
-  /* 35mm Silver-Gelatin Monochrome Nocturne (inspired by "gracias x venir / os amo <3") */
+  /* 35mm Silver-Gelatin Monochrome Nocturne + Complementary Mallorcan Limestone */
   --bg-obsidian: #070707;
   --bg-surface: #101010;
   --bg-elevated: #181817;
+  --bg-limestone: #f4eee4;
+  --bg-limestone-soft: #eae2d5;
 
-  /* Dynamic Subtle Album Whisper Tokens (canvas remains deeply monochrome noir) */
+  /* Dynamic Subtle Album Whisper Tokens */
   --era-bg: #070707;
   --era-surface: #101010;
   --era-accent: #f4f3f0;
@@ -12,16 +14,20 @@
   --era-ink-on-accent: #090909;
   --era-glow: rgba(244, 243, 240, 0.12);
 
-  /* Ink — High-Contrast Photographic Silver & Ivory (WCAG AA >= 6.2:1) */
+  /* Ink — High-Contrast Silver/Ivory on Dark & Espresso on Limestone */
   --ink-primary: #f4f3f0;
   --ink-secondary: #c7c5c0;
   --ink-muted: #9e9d98;
-  --ink-dark: #0a0a0a;
+  --ink-dark: #13110f;
+  --ink-dark-secondary: #433c36;
+  --ink-dark-muted: #5a5149;
 
   /* Hairlines & Borders */
   --border-subtle: rgba(244, 243, 240, 0.13);
   --border-strong: rgba(244, 243, 240, 0.3);
   --border-warm: color-mix(in srgb, var(--era-accent) 48%, rgba(244, 243, 240, 0.2));
+  --border-dark-subtle: rgba(19, 17, 15, 0.15);
+  --border-dark-strong: rgba(19, 17, 15, 0.32);
 
   /* Typography — Niche Editorial Monograph Pairing */
   --font-display: 'Syne', sans-serif;
@@ -46,4 +52,5 @@
   /* Natural Depth Shadows */
   --shadow-stage: 0 32px 76px rgba(0, 0, 0, 0.72);
   --shadow-vinyl: 0 24px 54px rgba(0, 0, 0, 0.78);
+  --shadow-paper: 0 18px 44px rgba(19, 17, 15, 0.12);
 }

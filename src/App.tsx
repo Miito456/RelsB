@@ -203,7 +203,7 @@ export default function App() {
         onToggleSound={handleToggleGlobalSound}
         activeSection={activeSection}
         activeAlbumTitle={activeAlbum.title}
-        isLightSection={false}
+        isLightSection={activeSection === 'biografia'}
       />
 
       <main id="main-content">

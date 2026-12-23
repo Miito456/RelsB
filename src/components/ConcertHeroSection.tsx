@@ -16,38 +16,44 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     offset: ['start start', 'end start'],
   });
 
-  // Scroll-scrubbed cinema dissolve of Photo 5 into deep 35mm monochrome obsidian
+  // Scroll-scrubbed cinema dissolve of the live fire concert photo
   const photoOpacity = useTransform(
     scrollYProgress,
-    [0, 0.55, 0.94],
-    prefersReduced ? [1, 1, 0.25] : [1, 0.68, 0]
+    [0, 0.54, 0.92],
+    prefersReduced ? [1, 1, 0.25] : [1, 0.7, 0]
   );
   const photoScale = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [1, 1] : [1.01, 1.18]
+    prefersReduced ? [1, 1] : [1.01, 1.16]
   );
   const photoBlur = useTransform(
     scrollYProgress,
     [0, 0.45, 0.95],
-    prefersReduced ? ['blur(0px)', 'blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(3px)', 'blur(16px)']
+    prefersReduced ? ['blur(0px)', 'blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(3px)', 'blur(15px)']
   );
 
-  // Kinetic parting typography as user scrolls down
   const titleOpacity = useTransform(
     scrollYProgress,
-    [0, 0.42, 0.72],
+    [0, 0.4, 0.7],
     prefersReduced ? [1, 1, 0.4] : [1, 0.85, 0]
   );
   const titleY = useTransform(
     scrollYProgress,
     [0, 0.75],
-    prefersReduced ? ['0%', '0%'] : ['0%', '-22%']
+    prefersReduced ? ['0%', '0%'] : ['0%', '-20%']
   );
   const titleScale = useTransform(
     scrollYProgress,
     [0, 0.75],
-    prefersReduced ? [1, 1] : [1, 0.92]
+    prefersReduced ? [1, 1] : [1, 0.93]
+  );
+
+  // Smooth warm Mallorcan Limestone veil rising as the concert photo dissolves into Biography
+  const bioBridgeOpacity = useTransform(
+    scrollYProgress,
+    [0.58, 0.98],
+    prefersReduced ? [0, 0] : [0, 1]
   );
 
   const scrollToBio = () => {
@@ -63,7 +69,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
       style={{ backgroundColor: 'var(--bg-obsidian)' }}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">
-        {/* Full-bleed Photo 5: Flakk's Tour monochrome concert sea of lights */}
+        {/* Full-bleed Opening Concert Photo: Rels B mid-leap with stage fire */}
         <motion.div
           aria-hidden="true"
           className="absolute inset-0 will-change-transform"
@@ -74,20 +80,30 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
           }}
         >
           <img
-            src="/images/user/rels-concert-hero.jpg"
+            src="/images/user/rels-concert-fire-hero.jpg"
             alt=""
-            className="w-full h-full object-cover object-[center_42%]"
+            className="w-full h-full object-cover object-[center_34%]"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(7,7,7,0.48) 0%, rgba(7,7,7,0.12) 34%, rgba(7,7,7,0.34) 64%, rgba(7,7,7,0.92) 100%)',
+                'linear-gradient(180deg, rgba(7,7,7,0.46) 0%, rgba(7,7,7,0.1) 34%, rgba(7,7,7,0.34) 64%, rgba(7,7,7,0.9) 100%)',
             }}
           />
         </motion.div>
 
-        {/* Monumental Opening Typography — pure 35mm monochrome */}
+        {/* Warm Mallorcan Limestone dissolve bridge into Act II Biography */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: bioBridgeOpacity,
+            backgroundColor: 'var(--bg-limestone)',
+          }}
+        />
+
+        {/* Monumental Opening Typography */}
         <motion.div
           style={{ opacity: titleOpacity, y: titleY, scale: titleScale }}
           className="relative z-10 site-container pb-10 sm:pb-14 lg:pb-16 origin-bottom-left will-change-transform"
@@ -120,7 +136,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col lg:items-end gap-5"
             >
-              <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-md lg:text-right">
+              <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-primary)]/90 max-w-md lg:text-right">
                 {UI_COPY.hero.subtitle[lang]}
               </p>
 

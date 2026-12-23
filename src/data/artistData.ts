@@ -743,7 +743,7 @@ export const DISCOGRAPHY: AlbumItem[] = [
     },
     mood: 'boomBap',
     moodLabel: { es: 'Rap lo-fi y boom bap noventero', en: 'Lo-fi rap and 90s boom bap' },
-    coverImage: '/images/user/rels-flakk-candid.jpg',
+    coverImage: '/images/albums/change-or-die.jpg',
     summary: {
       es: 'Su carta de presentación formal al micrófono tras sus años iniciales como productor en Palma de Mallorca. Boom bap crudo que encendió su camino en la escena underground.',
       en: 'His formal debut behind the mic after early years producing in Palma de Mallorca—raw 90s boom bap that sparked his underground rise.',
