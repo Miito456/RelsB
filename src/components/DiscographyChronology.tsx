@@ -823,7 +823,7 @@ export function DiscographyChronology({
               >
                 <Volume2 className="w-3.5 h-3.5 shrink-0 text-[var(--ink-primary)]" />
                 <span>
-                  {lang === 'es' ? 'Activar casetera' : 'Enable deck audio'}
+                  {lang === 'es' ? 'Activar audio' : 'Enable audio'}
                 </span>
               </button>
             )}

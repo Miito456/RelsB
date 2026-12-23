@@ -18,7 +18,6 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
-import SilencioStage3D from './components/SilencioStage3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -268,12 +267,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-obsidian)' }}>
-      {/* z-[2]: 3D WebGL Artifacts strictly ABOVE section backgrounds (layer 0) and strictly BEHIND all text & images (z-10) */}
-      <SilencioStage3D
-        activeAlbumCover={activeAlbum.coverImage}
-        isDeckPlaying={player.isPlaying}
-      />
-
       <a href="#main-content" className="skip-to-main">
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
