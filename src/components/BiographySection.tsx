@@ -49,16 +49,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   const primarySpreadRef = useRef<HTMLDivElement>(null);
-  const diptychRef = useRef<HTMLDivElement>(null);
   const interludeRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: primaryProgress } = useScroll({
     target: primarySpreadRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const { scrollYProgress: diptychProgress } = useScroll({
-    target: diptychRef,
     offset: ['start end', 'end start'],
   });
 
@@ -99,38 +93,6 @@ export function BiographySection({ lang }: { lang: Lang }) {
     primaryProgress,
     [0, 1],
     shouldReduceMotion ? [1, 1] : [1.14, 1.05]
-  );
-
-  const leftFigureY = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [20, -20]
-  );
-  const leftImageY = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['-5%', '5%']
-  );
-  const leftImageScale = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? [1, 1] : [1.12, 1.04]
-  );
-
-  const rightFigureY = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [-28, 28]
-  );
-  const rightImageY = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['5%', '-5%']
-  );
-  const rightImageScale = useTransform(
-    diptychProgress,
-    [0, 1],
-    shouldReduceMotion ? [1, 1] : [1.05, 1.13]
   );
 
   const profileSilhouetteY = useTransform(
@@ -298,90 +260,6 @@ export function BiographySection({ lang }: { lang: Lang }) {
               <span className="tabular-nums">Palma de Mallorca</span>
             </figcaption>
           </figure>
-        </div>
-
-        {/* Horizontal Scroll-Parallax Diptych */}
-        <div
-          ref={diptychRef}
-          className="mt-20 lg:mt-32 py-4 md:py-10 grid grid-cols-1 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 items-end"
-        >
-          <motion.figure
-            style={{ y: leftFigureY }}
-            className="m-0 min-w-0 w-full will-change-transform"
-          >
-            <div
-              className="overflow-hidden aspect-square w-full rounded-[4px]"
-              style={{ backgroundColor: 'var(--page-surface)' }}
-            >
-              <motion.div
-                style={{ y: leftImageY, scale: leftImageScale }}
-                className="w-full h-full will-change-transform"
-              >
-                <img
-                  src="/images/user/rels-mallorca-smiley.jpg"
-                  alt={
-                    lang === 'es'
-                      ? 'Rels B sonriendo bajo palmeras en Palma de Mallorca mostrando su tatuaje en la palma'
-                      : 'Rels B smiling under palms in Palma de Mallorca showing his palm tattoo'
-                  }
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center"
-                />
-              </motion.div>
-            </div>
-
-            <figcaption
-              className="mt-4 pt-3 border-t text-sm"
-              style={{
-                borderColor: 'var(--page-border)',
-                color: 'var(--page-ink-muted)',
-              }}
-            >
-              {lang === 'es'
-                ? 'Palma de Mallorca — Raíz e identidad'
-                : 'Palma de Mallorca — Roots and identity'}
-            </figcaption>
-          </motion.figure>
-
-          <motion.figure
-            style={{ y: rightFigureY }}
-            className="m-0 min-w-0 w-full md:pb-10 lg:pb-16 will-change-transform"
-          >
-            <div
-              className="overflow-hidden aspect-[4/5] w-full rounded-[4px]"
-              style={{ backgroundColor: 'var(--page-surface)' }}
-            >
-              <motion.div
-                style={{ y: rightImageY, scale: rightImageScale }}
-                className="w-full h-full will-change-transform"
-              >
-                <img
-                  src="/images/user/rels-snow-horizon.jpg"
-                  alt={
-                    lang === 'es'
-                      ? 'Retrato de perfil de Rels B frente a un horizonte nevado'
-                      : 'Profile portrait of Rels B against a snow horizon'
-                  }
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-[50%_28%]"
-                />
-              </motion.div>
-            </div>
-
-            <figcaption
-              className="mt-4 pt-3 border-t text-sm"
-              style={{
-                borderColor: 'var(--page-border)',
-                color: 'var(--page-ink-muted)',
-              }}
-            >
-              {lang === 'es'
-                ? 'Del Mediterráneo a cualquier horizonte'
-                : 'From the Mediterranean to any horizon'}
-            </figcaption>
-          </motion.figure>
         </div>
 
         {/* Illustrated Press & Quotes Spread (Paired with Real Foro Sol, Forbes & Backstage Photos!) */}

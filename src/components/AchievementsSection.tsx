@@ -9,7 +9,8 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { Compass, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { MonochromeTourAtlas, type AtlasStop } from './MonochromeTourAtlas';
 import {
   ACHIEVEMENTS,
   TOUR_MILESTONES,
@@ -24,92 +25,80 @@ type RegionFilter = 'all' | TourMilestone['region'];
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface TourGeoVisual {
-  x: number;
-  y: number;
+  lon: number;
+  lat: number;
   coords: string;
   image: string;
   objectPosition: string;
   shortLabel: { es: string; en: string };
 }
 
-const PALMA_HUB = { x: 472, y: 112 };
-
 const TOUR_GEO_VISUALS: Record<string, TourGeoVisual> = {
   'madrid-metropolitano-2026': {
-    x: 446,
-    y: 109,
+    lon: -3.5995,
+    lat: 40.4362,
     coords: '40.4362° N, 3.5995° W',
     image: '/images/user/rels-concert-fire-hero.jpg',
     objectPosition: 'center 32%',
-    shortLabel: { es: 'Madrid', en: 'Madrid' },
+    shortLabel: { es: 'Madrid — Metropolitano', en: 'Madrid — Metropolitano' },
   },
   'mallorca-son-moix-2025': {
-    x: 472,
-    y: 112,
+    lon: 2.63,
+    lat: 39.59,
     coords: '39.5900° N, 2.6300° E',
     image: '/images/user/rels-mallorca-smiley.jpg',
     objectPosition: 'center 28%',
-    shortLabel: { es: 'Palma', en: 'Palma' },
+    shortLabel: { es: 'Palma de Mallorca', en: 'Palma de Mallorca' },
   },
   'madrid-movistar-2025': {
-    x: 443,
-    y: 116,
+    lon: -3.6717,
+    lat: 40.424,
     coords: '40.4240° N, 3.6717° W',
     image: '/images/user/rels-backstage-crown.jpg',
     objectPosition: 'center 24%',
-    shortLabel: { es: 'Madrid Arena', en: 'Madrid Arena' },
+    shortLabel: { es: 'Madrid — Arena', en: 'Madrid — Arena' },
   },
   'barcelona-sant-jordi-2025': {
-    x: 468,
-    y: 102,
+    lon: 2.1526,
+    lat: 41.3634,
     coords: '41.3634° N, 2.1526° E',
     image: '/images/user/rels-concert-hero.jpg',
     objectPosition: 'center 42%',
     shortLabel: { es: 'Barcelona', en: 'Barcelona' },
   },
   'cdmx-palacio-2025': {
-    x: 158,
-    y: 154,
+    lon: -99.0996,
+    lat: 19.4051,
     coords: '19.4051° N, 99.0996° W',
     image: '/images/user/rels-anewstar-stage.jpg',
     objectPosition: 'center 52%',
-    shortLabel: { es: 'CDMX (6 noches)', en: 'Mexico City (6 nights)' },
+    shortLabel: { es: 'CDMX — 6 noches', en: 'Mexico City — 6 nights' },
   },
   'cdmx-foro-sol-2023': {
-    x: 150,
-    y: 162,
+    lon: -99.0956,
+    lat: 19.4044,
     coords: '19.4044° N, 99.0956° W',
     image: '/images/user/rels-forosol-press.jpg',
     objectPosition: 'center 22%',
-    shortLabel: { es: 'Foro Sol', en: 'Foro Sol' },
+    shortLabel: { es: 'CDMX — Foro Sol', en: 'CDMX — Foro Sol' },
   },
   'sudamerica-2025': {
-    x: 248,
-    y: 256,
+    lon: -58.4478,
+    lat: -34.5944,
     coords: '34.5944° S, 58.4478° W',
     image: '/images/user/rels-concert-hero.jpg',
     objectPosition: 'center 50%',
     shortLabel: { es: 'Sudamérica', en: 'South America' },
   },
   'internacional-2025-2026': {
-    x: 186,
-    y: 116,
-    coords: '33.9416° N, 118.4085° W',
+    lon: -118.2437,
+    lat: 34.0522,
+    coords: '34.0522° N, 118.2437° W',
     image: '/images/user/rels-anewstar-stage.jpg',
     objectPosition: 'center 45%',
     shortLabel: { es: 'América y Europa', en: 'Americas & Europe' },
   },
 };
-
-function buildFlightArc(from: { x: number; y: number }, to: { x: number; y: number }): string {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const dist = Math.hypot(dx, dy);
-  if (dist < 6) return '';
-  const mx = (from.x + to.x) / 2;
-  const my = (from.y + to.y) / 2 - Math.min(72, dist * 0.24);
-  return `M ${from.x} ${from.y} Q ${mx} ${my} ${to.x} ${to.y}`;
-}
 
 function formatGroupedNumber(value: number, lang: Lang): string {
   return Math.round(value).toLocaleString(lang === 'es' ? 'es-ES' : 'en-US');
@@ -583,6 +572,23 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   const activeGeo =
     TOUR_GEO_VISUALS[activeMilestone.id] ?? TOUR_GEO_VISUALS['madrid-metropolitano-2026'];
 
+  const atlasStops: AtlasStop[] = useMemo(
+    () =>
+      filteredMilestones.map((m) => {
+        const geo = TOUR_GEO_VISUALS[m.id] ?? TOUR_GEO_VISUALS['madrid-metropolitano-2026'];
+        return {
+          id: m.id,
+          lon: geo.lon,
+          lat: geo.lat,
+          coordsLabel: geo.coords,
+          shortLabel: geo.shortLabel,
+          venueLabel: localizeVenue(m.venue, lang),
+          locationLabel: localizeTourLocation(m, lang),
+        };
+      }),
+    [filteredMilestones, lang]
+  );
+
   return (
     <section
       id="hazanas"
@@ -770,140 +776,17 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* 2-Column Monochrome Atlas Layout (Sticky Map + Live Concert Photo | Interactive Stop Ledger) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] gap-10 lg:gap-14 items-start">
+          {/* 2-Column Monochrome Atlas Layout (Sticky Dotted World Atlas + Live Concert Photo | Interactive Stop Ledger) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-10 lg:gap-14 items-start">
             <div className="lg:sticky lg:top-28 flex flex-col gap-6 min-w-0">
-              {/* Crisp Black & White Coordinate Route Atlas */}
-              <div className="relative overflow-hidden border-y border-[var(--page-border-strong)] py-4 bg-[var(--page-surface)]">
-                <div className="flex items-center justify-between gap-3 px-3 pb-3 text-xs text-[var(--page-ink-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--page-ink)]">
-                    <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{activeGeo.shortLabel[lang]}</span>
-                  </span>
-                  <span className="tabular-nums text-[var(--page-ink-muted)]">
-                    {activeGeo.coords}
-                  </span>
-                </div>
-
-                <svg
-                  viewBox="0 0 640 310"
-                  role="img"
-                  aria-label={
-                    lang === 'es'
-                      ? 'Mapa interactivo de rutas de conciertos de Rels B entre España y América'
-                      : 'Interactive concert route map of Rels B across Spain and the Americas'
-                  }
-                  className="w-full h-auto block select-none"
-                >
-                  {[62, 124, 186, 248].map((yLine) => (
-                    <line
-                      key={`lat-${yLine}`}
-                      x1="0"
-                      y1={yLine}
-                      x2="640"
-                      y2={yLine}
-                      stroke="rgba(5,5,5,0.08)"
-                      strokeWidth="1"
-                    />
-                  ))}
-                  {[128, 256, 384, 512].map((xLine) => (
-                    <line
-                      key={`lon-${xLine}`}
-                      x1={xLine}
-                      y1="0"
-                      x2={xLine}
-                      y2="310"
-                      stroke="rgba(5,5,5,0.08)"
-                      strokeWidth="1"
-                    />
-                  ))}
-
-                  {/* Pure monochrome land silhouettes */}
-                  <g fill="rgba(5,5,5,0.08)" stroke="rgba(5,5,5,0.24)" strokeWidth="1">
-                    <path d="M 48 44 L 154 32 L 244 48 L 228 92 L 198 122 L 172 134 L 166 158 L 194 176 L 178 186 L 146 168 L 128 134 L 84 96 Z" />
-                    <path d="M 196 186 L 246 182 L 296 206 L 284 248 L 254 286 L 226 296 L 214 260 L 204 222 Z" />
-                    <path d="M 426 62 L 474 44 L 548 52 L 564 88 L 520 104 L 484 102 L 466 122 L 434 124 L 424 100 L 444 88 Z" />
-                    <path d="M 418 144 L 494 134 L 576 154 L 598 206 L 520 228 L 436 204 L 408 170 Z" />
-                  </g>
-
-                  {/* Curved Flight Arcs radiating from Palma de Mallorca */}
-                  {filteredMilestones.map((m) => {
-                    const geo = TOUR_GEO_VISUALS[m.id];
-                    if (!geo) return null;
-                    const arcPath = buildFlightArc(PALMA_HUB, geo);
-                    if (!arcPath) return null;
-                    const isSelected = m.id === activeMilestone.id;
-                    return (
-                      <path
-                        key={`arc-${m.id}`}
-                        d={arcPath}
-                        fill="none"
-                        stroke={isSelected ? '#050505' : 'rgba(5,5,5,0.25)'}
-                        strokeWidth={isSelected ? 2 : 1}
-                        strokeDasharray={isSelected ? undefined : '4 5'}
-                      />
-                    );
-                  })}
-
-                  {/* Origin marker: Palma de Mallorca */}
-                  <circle cx={PALMA_HUB.x} cy={PALMA_HUB.y} r="3.5" fill="#050505" />
-
-                  {/* Interactive Concert Stop Pins */}
-                  {filteredMilestones.map((m) => {
-                    const geo = TOUR_GEO_VISUALS[m.id];
-                    if (!geo) return null;
-                    const isSelected = m.id === activeMilestone.id;
-                    return (
-                      <g
-                        key={`pin-${m.id}`}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${localizeVenue(m.venue, lang)} — ${localizeTourLocation(m, lang)}`}
-                        onClick={() => setSelectedMilestoneId(m.id)}
-                        onMouseEnter={() => setSelectedMilestoneId(m.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setSelectedMilestoneId(m.id);
-                          }
-                        }}
-                        className="cursor-pointer focus:outline-none"
-                      >
-                        {isSelected && (
-                          <circle
-                            cx={geo.x}
-                            cy={geo.y}
-                            r="13"
-                            fill="rgba(5,5,5,0.1)"
-                            stroke="#050505"
-                            strokeWidth="1.25"
-                          />
-                        )}
-                        <circle
-                          cx={geo.x}
-                          cy={geo.y}
-                          r={isSelected ? 5.5 : 4}
-                          fill={isSelected ? '#050505' : '#ffffff'}
-                          stroke="#050505"
-                          strokeWidth="1.75"
-                        />
-                        {isSelected && (
-                          <text
-                            x={geo.x > 400 ? geo.x - 12 : geo.x + 12}
-                            y={geo.y - 10}
-                            textAnchor={geo.x > 400 ? 'end' : 'start'}
-                            fill="#050505"
-                            fontSize="11"
-                            fontWeight="700"
-                          >
-                            {geo.shortLabel[lang]}
-                          </text>
-                        )}
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
+              {/* Precision Dotted Halftone Transatlantic World Atlas */}
+              <MonochromeTourAtlas
+                stops={atlasStops}
+                activeStopId={activeMilestone.id}
+                onSelectStop={setSelectedMilestoneId}
+                lang={lang}
+                prefersReducedMotion={prefersReducedMotion}
+              />
 
               {/* Borderless Cross-Fading Real Concert Photo */}
               <figure className="m-0">
