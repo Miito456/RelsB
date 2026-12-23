@@ -161,7 +161,7 @@ export function CollaboratorsSection({
                   delay: prefersReducedMotion ? 0 : Math.min(idx * 0.045, 0.27),
                   ease: EASE_EXPO,
                 }}
-                className="group row-invert-sweep grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-baseline py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 border-b border-[var(--page-border)] transition-colors duration-300"
+                className="group row-invert-sweep grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.82fr)_minmax(0,1.25fr)] gap-y-4 lg:gap-x-10 xl:gap-x-12 items-start py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 border-b border-[var(--page-border)] transition-colors duration-300"
               >
                 {/* Name with NOTHIN' vertical rolling slot hover & full-row inversion */}
                 <div className="flex items-center gap-4 min-w-0">
