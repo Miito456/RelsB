@@ -10,14 +10,14 @@ interface NavbarProps {
   onToggleSound: () => void;
   activeSection: string;
   activeAlbumTitle: string;
+  isLightSection: boolean;
 }
 
 const NAV_ITEMS = [
-  { id: 'origenes', key: 'origins' as const },
-  { id: 'trayectoria', key: 'timeline' as const },
-  { id: 'discografia', key: 'discography' as const },
+  { id: 'biografia', key: 'origins' as const },
+  { id: 'discografia', key: 'chronology' as const },
+  { id: 'hazanas', key: 'achievements' as const },
   { id: 'colaboraciones', key: 'collaborators' as const },
-  { id: 'directo', key: 'live' as const },
 ];
 
 export function Navbar({
@@ -27,6 +27,7 @@ export function Navbar({
   onToggleSound,
   activeSection,
   activeAlbumTitle,
+  isLightSection,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -39,9 +40,7 @@ export function Navbar({
   });
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 48);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -59,29 +58,37 @@ export function Navbar({
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  const fgPrimary = isLightSection ? 'var(--ink-dark)' : 'var(--ink-primary)';
+  const fgSecondary = isLightSection ? 'var(--ink-dark-secondary)' : 'var(--ink-secondary)';
+  const navBg = !scrolled
+    ? 'transparent'
+    : isLightSection
+      ? 'rgba(244, 238, 228, 0.9)'
+      : 'color-mix(in srgb, var(--era-bg) 88%, transparent)';
+  const navBorder = !scrolled
+    ? 'transparent'
+    : isLightSection
+      ? 'var(--border-dark-subtle)'
+      : 'var(--border-subtle)';
 
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 era-morph"
       style={{
-        backgroundColor: scrolled
-          ? 'color-mix(in srgb, var(--era-bg) 90%, transparent)'
-          : 'transparent',
+        backgroundColor: navBg,
         backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
+        borderBottom: `1px solid ${navBorder}`,
       }}
     >
-      {/* Dynamic album-tinted scroll progress hairline */}
       <motion.div
         aria-hidden="true"
         className="h-[2px] origin-left era-morph"
         style={{
           scaleX,
-          backgroundColor: 'var(--era-accent)',
+          backgroundColor: isLightSection ? 'var(--ink-dark)' : 'var(--era-accent)',
         }}
       />
 
@@ -93,29 +100,32 @@ export function Navbar({
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] interactive-lift shrink-0"
+            className="font-display text-lg font-extrabold tracking-[-0.03em] interactive-lift shrink-0"
+            style={{ color: fgPrimary }}
           >
             RELS B
           </a>
-          <span
-            className="hidden xl:inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs border era-morph truncate"
-            style={{
-              backgroundColor: 'color-mix(in srgb, var(--era-surface) 82%, transparent)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--ink-secondary)',
-            }}
-          >
+
+          {activeSection === 'discografia' && (
             <span
-              aria-hidden="true"
-              className="w-2 h-2 rounded-full shrink-0 era-morph"
-              style={{ backgroundColor: 'var(--era-accent)' }}
-            />
-            <span className="truncate">{activeAlbumTitle}</span>
-          </span>
+              className="hidden md:inline-flex items-center gap-2 text-xs font-medium truncate"
+              style={{ color: fgSecondary }}
+            >
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: 'var(--era-accent)' }}
+              />
+              <span className="truncate">{activeAlbumTitle}</span>
+            </span>
+          )}
         </div>
 
-        {/* Streamlined 5-item Desktop Navigation */}
-        <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'} className="hidden lg:flex items-center gap-7">
+        {/* Clean 4-Chapter Desktop Navigation */}
+        <nav
+          aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}
+          className="hidden lg:flex items-center gap-8"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -125,15 +135,21 @@ export function Navbar({
                 onClick={() => handleNavClick(item.id)}
                 className="relative py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
                 style={{
-                  color: isActive ? 'var(--era-accent)' : 'var(--ink-secondary)',
+                  color: isActive
+                    ? isLightSection
+                      ? 'var(--ink-dark)'
+                      : 'var(--era-accent)'
+                    : fgSecondary,
                 }}
               >
                 {UI_COPY.nav[item.key][lang]}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full era-morph"
-                    style={{ backgroundColor: 'var(--era-accent)' }}
+                    className="absolute left-0 right-0 bottom-0 h-[1.5px] rounded-full"
+                    style={{
+                      backgroundColor: isLightSection ? 'var(--ink-dark)' : 'var(--era-accent)',
+                    }}
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                   />
                 )}
@@ -142,7 +158,7 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Controls: Active Audio Indicator (only when playing) + ES/EN Toggle + Mobile Drawer */}
+        {/* Minimal Right Controls */}
         <div className="flex items-center gap-2">
           <AnimatePresence>
             {isSoundPlaying && (
@@ -153,12 +169,12 @@ export function Navbar({
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.2 }}
                 onClick={onToggleSound}
-                aria-label={lang === 'es' ? 'Detener reproducción de audio' : 'Stop audio playback'}
-                className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-4 text-xs font-semibold border interactive-lift era-morph cursor-pointer"
+                aria-label={lang === 'es' ? 'Detener audio' : 'Stop audio'}
+                className="inline-flex items-center gap-2 rounded-full min-h-[44px] px-4 text-xs font-semibold border interactive-lift cursor-pointer"
                 style={{
-                  backgroundColor: 'var(--era-surface)',
-                  borderColor: 'var(--era-accent)',
-                  color: 'var(--era-accent)',
+                  backgroundColor: isLightSection ? 'var(--ink-dark)' : 'var(--era-surface)',
+                  borderColor: isLightSection ? 'var(--ink-dark)' : 'var(--era-accent)',
+                  color: isLightSection ? 'var(--ink-primary)' : 'var(--era-accent)',
                 }}
               >
                 <Volume2 className="w-4 h-4 shrink-0" />
@@ -171,11 +187,11 @@ export function Navbar({
             type="button"
             onClick={onToggleLang}
             aria-label={lang === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish'}
-            className="inline-flex items-center justify-center rounded-full min-h-[44px] px-4 text-xs font-semibold border interactive-lift era-morph cursor-pointer tabular-nums"
+            className="inline-flex items-center justify-center rounded-full min-h-[44px] px-3.5 text-xs font-semibold border interactive-lift cursor-pointer tabular-nums"
             style={{
-              backgroundColor: 'color-mix(in srgb, var(--era-surface) 80%, transparent)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--ink-primary)',
+              backgroundColor: 'transparent',
+              borderColor: isLightSection ? 'var(--border-dark-strong)' : 'var(--border-subtle)',
+              color: fgPrimary,
             }}
           >
             {lang === 'es' ? 'ES / EN' : 'EN / ES'}
@@ -196,9 +212,8 @@ export function Navbar({
             aria-expanded={mobileOpen}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border cursor-pointer"
             style={{
-              backgroundColor: 'var(--era-surface)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--ink-primary)',
+              borderColor: isLightSection ? 'var(--border-dark-strong)' : 'var(--border-subtle)',
+              color: fgPrimary,
             }}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -217,7 +232,7 @@ export function Navbar({
             aria-label={lang === 'es' ? 'Menú móvil' : 'Mobile menu'}
             className="lg:hidden border-t era-morph"
             style={{
-              backgroundColor: 'var(--era-bg)',
+              backgroundColor: 'var(--bg-obsidian)',
               borderColor: 'var(--border-subtle)',
             }}
           >

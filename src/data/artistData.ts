@@ -100,6 +100,15 @@ export interface ArtistQuote {
   source: LocalizedText;
 }
 
+export interface AchievementItem {
+  id: string;
+  figure: LocalizedText;
+  title: LocalizedText;
+  location: LocalizedText;
+  year: string;
+  detail: LocalizedText;
+}
+
 export interface SocialLink {
   id: string;
   label: string;
@@ -109,122 +118,92 @@ export interface SocialLink {
 
 export const UI_COPY = {
   nav: {
-    postcards: { es: 'Postales', en: 'Postcards' },
-    origins: { es: 'Orígenes', en: 'Origins' },
-    timeline: { es: 'Trayectoria', en: 'Timeline' },
-    discography: { es: 'Discografía', en: 'Discography' },
+    origins: { es: 'Biografía', en: 'Biography' },
+    chronology: { es: 'Discografía', en: 'Discography' },
+    achievements: { es: 'Hazañas', en: 'Milestones' },
     collaborators: { es: 'Colaboraciones', en: 'Collaborations' },
-    live: { es: 'En directo', en: 'Live' },
     soundOn: { es: 'Sonando', en: 'Playing' },
     soundOff: { es: 'Escuchar', en: 'Listen' },
   },
   hero: {
     subtitle: {
-      es: 'De Son Gotleu en Palma de Mallorca a agotar seis noches en el Palacio de los Deportes y estadios ante más de 60.000 personas. Explora cada etapa y siente cómo evoluciona su universo visual.',
-      en: 'From Son Gotleu in Palma de Mallorca to six sold-out Palacio de los Deportes nights and 60,000-seat stadiums. Pick any album era and watch his visual world transform.',
+      es: 'De Son Gotleu, Palma de Mallorca, a iluminar estadios frente a decenas de miles de voces.',
+      en: 'From Son Gotleu, Palma de Mallorca, to illuminating stadiums before tens of thousands of voices.',
     },
-    ctaPrimary: { es: 'Explorar discografía', en: 'Explore discography' },
-    ctaSecondary: { es: 'Escuchar preview', en: 'Play preview' },
-    pausePreview: { es: 'Pausar preview', en: 'Pause preview' },
-    palettePickerLabel: {
-      es: 'Elige una era para cambiar la paleta de toda la página',
-      en: 'Pick an era to shift the palette across the entire site',
-    },
+    scrollHint: { es: 'Desliza para recorrer la historia', en: 'Scroll to enter the archive' },
     location: { es: 'Palma de Mallorca,\u00A01993', en: 'Palma de Mallorca,\u00A01993' },
-  },
-  postcards: {
-    heading: {
-      es: 'Universo visual en movimiento',
-      en: 'Living visual discography',
-    },
-    intro: {
-      es: 'Cada portada oficial de Rels B abre un estado de ánimo distinto. Pasa el cursor para inclinarlas en 3D o pulsa cualquiera para transformar los colores de la web y escuchar su preview oficial.',
-      en: 'Every official Rels B cover unlocks a distinct world. Hover to tilt in 3D or click any sleeve to transform the site colors and play its official preview.',
-    },
   },
   biography: {
     heading: {
-      es: 'Daniel Heredia: del cuarto de beats a la voz del Mediterráneo',
-      en: 'Daniel Heredia: from bedroom beatmaker to the Mediterranean voice',
+      es: 'Daniel Heredia Vidal: del cuarto de beats a la voz del Mediterráneo',
+      en: 'Daniel Heredia Vidal: from bedroom beatmaker to the Mediterranean voice',
     },
     lead: {
-      es: 'Nacido el 18 de octubre de 1993 en Palma de Mallorca, Daniel Heredia Vidal —Rels B, Skinny Flakk— creció en Son Gotleu y se independizó muy joven trabajando como camarero y albañil mientras producía instrumentales bajo el nombre de Rels Beats.',
-      en: 'Born on October 18, 1993 in Palma de Mallorca, Daniel Heredia Vidal—Rels B, Skinny Flakk—grew up in Son Gotleu, left home young, and worked as a waiter and bricklayer while crafting instrumentals as Rels Beats.',
+      es: 'Nacido el 18 de octubre de 1993 en Palma de Mallorca, Daniel Heredia —Rels B, Skinny Flakk— creció en Son Gotleu, se independizó muy joven y trabajó como camarero y albañil mientras producía instrumentales bajo el alias de Rels Beats.',
+      en: 'Born on October 18, 1993 in Palma de Mallorca, Daniel Heredia—Rels B, Skinny Flakk—grew up in Son Gotleu, left home young, and worked as a waiter and bricklayer while crafting beats as Rels Beats.',
     },
     body: {
-      es: 'Tras forjar un fenómeno independiente junto a Itchy & Buco Sounds y pasar brevemente por Sony Music, recuperó el control absoluto con Flakk Team y una alianza estratégica junto a Dale Play Records. Hoy supera los 14.500 millones de reproducciones en Spotify —más del 80% fuera de España— y en 2026 firmó dos discos el mismo año: «love love FLAKK» y «fill de la mar».',
-      en: 'After sparking an independent movement alongside Itchy & Buco Sounds and a brief Sony Music chapter, he reclaimed full creative autonomy through Flakk Team and a strategic alliance with Dale Play Records. Today he surpasses 14.5 billion Spotify streams—over 80% outside Spain—and delivered two landmark 2026 albums: "love love FLAKK" and "fill de la mar".',
+      es: 'Sin renunciar nunca a la calma de su isla ni a su libertad creativa, construyó un universo propio junto a Itchy & Buco Sounds, recuperó las riendas bajo Flakk Team con Dale Play Records y superó los 14.500 millones de escuchas en Spotify, con más del 80% de su público fuera de España.',
+      en: 'Never surrendering his island calm or creative autonomy, he built a singular sound with Itchy & Buco Sounds, reclaimed full independence under Flakk Team with Dale Play Records, and surpassed 14.5 billion Spotify streams—over 80% outside Spain.',
     },
-    dnaHeading: {
-      es: 'ADN sonoro',
-      en: 'Sonic DNA',
-    },
-    dnaSub: {
-      es: 'Selecciona cada pilar para escuchar su pulso armónico sintetizado y recorrer sus canciones clave.',
-      en: 'Select each pillar to preview its synthesized harmonic mood and explore its signature songs.',
+    secondBody: {
+      es: 'De sus primeras cintas boom bap al R&B aterciopelado, el afrobeat solar de AfroLOVA y la bossa nova íntima de «fill de la mar» (2026), su discografía es un diario vivo de evolución sin artificio.',
+      en: 'From early boom-bap tapes to velvet R&B, the sunlit groove of AfroLOVA, and the intimate bossa nova of "fill de la mar" (2026), his catalog reads like an unguarded journal of relentless evolution.',
     },
   },
-  timeline: {
+  chronology: {
     heading: {
-      es: 'Cuatro capítulos de una trayectoria sin freno',
-      en: 'Four chapters of relentless evolution',
+      es: 'Cronología discográfica',
+      en: 'Discography chronology',
     },
     intro: {
-      es: 'Al recorrer cada etapa, la paleta y las portadas oficiales cambian contigo: de la maqueta balear a las noches de estadio.',
-      en: 'As you scroll through each chapter, the color world and official photography shift with you—from Balearic tapes to stadium nights.',
-    },
-  },
-  discography: {
-    heading: {
-      es: 'Archivo discográfico oficial',
-      en: 'Official discography vault',
-    },
-    intro: {
-      es: 'Catorce referencias esenciales entre 2014 y 2026 con portadas oficiales y previews de 30 segundos que transforman el color de toda la web.',
-      en: 'Fourteen essential releases from 2014 to 2026 featuring official cover art and 30-second previews that shift the site palette.',
+      es: 'Catorce obras entre 2014 y 2026. Al bajar, cada disco disuelve el anterior y transforma la colorimetría completa del espacio.',
+      en: 'Fourteen works spanning 2014 to 2026. Scroll to dissolve seamlessly from record to record as each album shifts the entire colorimetry.',
     },
     listenPreview: { es: 'Escuchar preview oficial', en: 'Play official preview' },
-    listenMood: { es: 'Activar atmósfera del disco', en: 'Play album atmosphere' },
-    stopMood: { es: 'Detener reproducción', en: 'Stop playback' },
-    keyTracksLabel: { es: 'Temas clave', en: 'Key tracks' },
-    collabsLabel: { es: 'Sello y créditos', en: 'Label and credits' },
-    openSpotify: { es: 'Buscar en Spotify', en: 'Find on Spotify' },
-    openYoutube: { es: 'Ver en YouTube', en: 'Watch on YouTube' },
+    stopPreview: { es: 'Detener preview', en: 'Stop preview' },
+    keyTracksLabel: { es: 'Canciones esenciales', en: 'Essential tracks' },
+    openSpotify: { es: 'Spotify', en: 'Spotify' },
+    openYoutube: { es: 'YouTube', en: 'YouTube' },
+  },
+  achievements: {
+    heading: {
+      es: 'Las grandes hazañas de Skinny Flakk',
+      en: 'The defining milestones of Skinny Flakk',
+    },
+    intro: {
+      es: 'De soñar con llenar una sola sala en Madrid a conquistar estadios emblemáticos en México, España y toda América Latina.',
+      en: 'From dreaming of selling out one club in Madrid to commanding landmark stadiums across Mexico, Spain, and Latin America.',
+    },
+    tourLedgerHeading: {
+      es: 'Mapa de noches memorables',
+      en: 'Ledger of unforgettable nights',
+    },
   },
   collaborators: {
     heading: {
-      es: 'El círculo creativo de Flakk',
-      en: 'The Flakk creative circle',
+      es: 'Colaboraciones y cómplices creativos',
+      en: 'Collaborations and creative circle',
     },
     intro: {
-      es: 'Productores que moldearon su sonido desde Mallorca, voces internacionales y los himnos que definieron una década con reproducción directa.',
-      en: 'Producers who shaped his sound from Mallorca, international voices, and decade-defining anthems with instant preview playback.',
+      es: 'Productores que forjaron su lenguaje en Mallorca y artistas internacionales con los que cruzó géneros y fronteras.',
+      en: 'Producers who shaped his language in Mallorca alongside international artists across genres and borders.',
     },
     essentialsHeading: {
-      es: 'Himnos esenciales',
-      en: 'Essential anthems',
-    },
-  },
-  tour: {
-    heading: {
-      es: 'Noches históricas en directo',
-      en: 'Historic nights on stage',
-    },
-    intro: {
-      es: 'Del hito de 65.000 personas en el Foro Sol de Ciudad de México al «A New Star World Tour» (2025–2026), con seis noches en el Palacio de los Deportes y clausura en el Riyadh Air Metropolitano.',
-      en: 'From 65,000 fans at Mexico City\'s Foro Sol to the "A New Star World Tour" (2025–2026), including six nights at Palacio de los Deportes and a finale at Riyadh Air Metropolitano.',
+      es: 'Himnos con escucha directa',
+      en: 'Anthems with instant preview',
     },
   },
   footer: {
-    tagline: {
-      es: 'Archivo editorial interactivo dedicado a la obra, historia y universo cromático de Daniel Heredia Vidal (Rels B / Skinny Flakk).',
-      en: 'Interactive editorial archive dedicated to the music, story, and chromatic universe of Daniel Heredia Vidal (Rels B / Skinny Flakk).',
+    closingNote: {
+      es: 'Monografía editorial interactiva dedicada a la música, historia y universo cromático de Daniel Heredia Vidal (Rels B).',
+      en: 'Interactive editorial monograph dedicated to the music, story, and chromatic universe of Daniel Heredia Vidal (Rels B).',
     },
-    channels: { es: 'Escucha y canales oficiales', en: 'Official streaming and channels' },
+    channels: { es: 'Canales oficiales', en: 'Official channels' },
     navigate: { es: 'Capítulos', en: 'Chapters' },
     credits: {
-      es: 'Archivo editorial y sonoro no oficial en homenaje a la trayectoria de Daniel Heredia Vidal (Palma de Mallorca, 1993–2026).',
-      en: 'Editorial and sonic tribute archive celebrating the career of Daniel Heredia Vidal (Palma de Mallorca, 1993–2026).',
+      es: 'Archivo editorial y sonoro en homenaje a la trayectoria de Daniel Heredia Vidal — Palma de Mallorca (1993–2026).',
+      en: 'Editorial and sonic tribute archive celebrating Daniel Heredia Vidal — Palma de Mallorca (1993–2026).',
     },
   },
 };
@@ -764,7 +743,7 @@ export const DISCOGRAPHY: AlbumItem[] = [
     },
     mood: 'boomBap',
     moodLabel: { es: 'Rap lo-fi y boom bap noventero', en: 'Lo-fi rap and 90s boom bap' },
-    coverImage: '/images/mallorca-origins.jpg',
+    coverImage: '/images/user/rels-flakk-candid.jpg',
     summary: {
       es: 'Su carta de presentación formal al micrófono tras sus años iniciales como productor en Palma de Mallorca. Boom bap crudo que encendió su camino en la escena underground.',
       en: 'His formal debut behind the mic after early years producing in Palma de Mallorca—raw 90s boom bap that sparked his underground rise.',
@@ -773,6 +752,78 @@ export const DISCOGRAPHY: AlbumItem[] = [
     collaborators: ['Cráneo', 'Nelo'],
     spotifyQuery: 'Rels B Change or Die',
     youtubeQuery: 'Rels B Change or Die',
+  },
+];
+
+// Chronological order (2014 -> 2026) for the full-viewport scroll-dissolving discography cinema
+export const CHRONOLOGICAL_DISCOGRAPHY: AlbumItem[] = [...DISCOGRAPHY].reverse();
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 'foro-sol',
+    figure: { es: '65.000', en: '65,000' },
+    title: { es: 'Sold out histórico en el Foro Sol', en: 'Historic Foro Sol sellout' },
+    location: { es: 'Ciudad de México', en: 'Mexico City' },
+    year: '2023',
+    detail: {
+      es: 'El 6 de mayo de 2023 se convirtió en uno de los artistas españoles más jóvenes en llenar el mítico estadio mexicano, inmortalizado después en el tema «FORO SOL».',
+      en: 'On May 6, 2023 he became one of the youngest Spanish artists to sell out the iconic Mexico City stadium, later immortalized on the track "FORO SOL".',
+    },
+  },
+  {
+    id: 'palacio-seis-noches',
+    figure: { es: '6 noches', en: '6 nights' },
+    title: { es: 'Residencia agotada en el Palacio de los Deportes', en: 'Sold-out Palacio de los Deportes run' },
+    location: { es: 'Ciudad de México', en: 'Mexico City' },
+    year: '2025',
+    detail: {
+      es: 'Seis fechas consecutivas con entradas agotadas en el Domo de Cobre durante septiembre de 2025, reuniendo a más de 100.000 asistentes.',
+      en: 'Six consecutive sold-out dates at the Copper Dome in September 2025, gathering more than 100,000 fans.',
+    },
+  },
+  {
+    id: 'metropolitano-2026',
+    figure: { es: '+60.000', en: '60,000+' },
+    title: { es: 'Clausura mundial en el Riyadh Air Metropolitano', en: 'World tour finale at Riyadh Air Metropolitano' },
+    location: { es: 'Madrid, España', en: 'Madrid, Spain' },
+    year: '2026',
+    detail: {
+      es: 'El mayor concierto de su carrera en España el 4 de julio de 2026, despedido con emoción en el cierre «4 julio madrid» de «fill de la mar».',
+      en: 'The biggest Spanish show of his career on July 4, 2026, captured on "4 julio madrid" closing "fill de la mar".',
+    },
+  },
+  {
+    id: 'spotify-global-no1',
+    figure: { es: '#1 Global', en: '#1 Global' },
+    title: { es: 'Debut mundial con «a new star (1 9 9 3)»', en: 'Global #1 debut with "a new star (1 9 9 3)"' },
+    location: { es: 'Spotify Global Charts', en: 'Spotify Global Charts' },
+    year: '2024',
+    detail: {
+      es: 'Su álbum más autobiográfico alcanzó el primer puesto global en Spotify en su semana de estreno, respaldado por himnos como «A Mí» (+1.100M de streams).',
+      en: 'His most autobiographical album debuted at #1 Global on Spotify, joining catalog landmarks like "A Mí" (over 1.1B streams).',
+    },
+  },
+  {
+    id: 'exportacion-global',
+    figure: { es: '>80%', en: '>80%' },
+    title: { es: 'Artista español líder en exportación', en: 'Spain\'s leading global export voice' },
+    location: { es: '+14.500M de reproducciones', en: '14.5B+ total streams' },
+    year: '2019–2026',
+    detail: {
+      es: 'Más de cuatro quintas partes de sus oyentes globales escuchan desde fuera de España, liderados por México, Argentina, Colombia y Estados Unidos.',
+      en: 'Over four-fifths of his global audience listens from outside Spain, led by Mexico, Argentina, Colombia, and the United States.',
+    },
+  },
+  {
+    id: 'mallorca-son-moix',
+    figure: { es: 'Son Moix', en: 'Son Moix' },
+    title: { es: 'Estadio en casa e Hijo Predilecto de Mallorca', en: 'Hometown stadium & Hijo Predilecto of Mallorca' },
+    location: { es: 'Palma de Mallorca', en: 'Palma de Mallorca' },
+    year: '2025–2026',
+    detail: {
+      es: 'Llenó el Estadi Mallorca Son Moix ante cerca de 20.000 personas en su isla natal y en 2026 recibió la máxima distinción cultural de Mallorca.',
+      en: 'Filled Estadi Mallorca Son Moix before nearly 20,000 hometown fans and received Mallorca\'s highest civic cultural honor in 2026.',
+    },
   },
 ];
 
