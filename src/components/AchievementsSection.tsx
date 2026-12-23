@@ -480,11 +480,28 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
   const [selectedMilestoneId, setSelectedMilestoneId] = useState<string>(TOUR_MILESTONES[0].id);
   const stageRef = useRef<HTMLDivElement>(null);
+  const micStudyRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
   });
+
+  const { scrollYProgress: micProgress } = useScroll({
+    target: micStudyRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const micSilhouetteY = useTransform(
+    micProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [24, -24]
+  );
+  const micSilhouetteScale = useTransform(
+    micProgress,
+    [0, 0.5, 1],
+    prefersReducedMotion ? [1, 1, 1] : [0.96, 1.02, 1]
+  );
 
   // Scroll-scrubbed theater aperture reveal on "A NEW ★ STAR" live stadium photo
   const stageClipPath = useTransform(
@@ -631,8 +648,57 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
           </motion.div>
         </figure>
 
+        {/* Subtle Monochrome Stage Silhouette Interlude (mix-blend-multiply ink print on white canvas) */}
+        <div
+          ref={micStudyRef}
+          className="mt-16 lg:mt-24 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-14 items-center"
+        >
+          <div className="min-w-0 max-w-xl">
+            <p
+              className="m-0 font-serif-editorial italic leading-[1.18] tracking-[-0.015em] text-[var(--page-ink)]"
+              style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.65rem)' }}
+            >
+              {lang === 'es'
+                ? 'Una sola voz al micrófono, multiplicada por decenas de miles de gargantas en cada estadio.'
+                : 'One voice at the microphone, multiplied by tens of thousands across every arena.'}
+            </p>
+            <p className="m-0 mt-3 text-sm text-[var(--page-ink-muted)]">
+              {lang === 'es'
+                ? 'Desliza para ver cómo crecen las cifras verificadas de su trayectoria.'
+                : 'Scroll to watch the verified milestones of his career unfold.'}
+            </p>
+          </div>
+
+          <motion.figure
+            style={{ y: micSilhouetteY, scale: micSilhouetteScale }}
+            className="m-0 w-[210px] sm:w-[255px] lg:w-[295px] mx-auto md:mx-0 shrink-0 will-change-transform"
+          >
+            <div
+              className="overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to top, transparent 0%, black 16%, black 92%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to top, transparent 0%, black 16%, black 92%, transparent 100%)',
+              }}
+            >
+              <img
+                src="/images/user/rels-silhouette-mic.png"
+                alt={
+                  lang === 'es'
+                    ? 'Silueta monocromática de Rels B de pie frente al micrófono'
+                    : 'Monochrome silhouette of Rels B standing at the microphone'
+                }
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block mix-blend-multiply grayscale contrast-125 select-none"
+              />
+            </div>
+          </motion.figure>
+        </div>
+
         {/* Neue Montreal-Inspired Swiss Kinetic Achievements Ledger (Variable Fonts + Scroll Counters 0 -> N) */}
-        <div className="mt-16 lg:mt-24 border-t border-[var(--page-border-strong)]">
+        <div className="mt-10 lg:mt-14 border-t border-[var(--page-border-strong)]">
           {ACHIEVEMENTS.map((item, idx) => (
             <KineticAchievementRow
               key={item.id}

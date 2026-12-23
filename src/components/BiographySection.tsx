@@ -50,6 +50,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
 
   const primarySpreadRef = useRef<HTMLDivElement>(null);
   const diptychRef = useRef<HTMLDivElement>(null);
+  const interludeRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: primaryProgress } = useScroll({
     target: primarySpreadRef,
@@ -58,6 +59,11 @@ export function BiographySection({ lang }: { lang: Lang }) {
 
   const { scrollYProgress: diptychProgress } = useScroll({
     target: diptychRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const { scrollYProgress: interludeProgress } = useScroll({
+    target: interludeRef,
     offset: ['start end', 'end start'],
   });
 
@@ -125,6 +131,23 @@ export function BiographySection({ lang }: { lang: Lang }) {
     diptychProgress,
     [0, 1],
     shouldReduceMotion ? [1, 1] : [1.05, 1.13]
+  );
+
+  const profileSilhouetteY = useTransform(
+    primaryProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [20, -20]
+  );
+
+  const interludeY = useTransform(
+    interludeProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [24, -22]
+  );
+  const interludeScale = useTransform(
+    interludeProgress,
+    [0, 0.55, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1.04, 1, 0.98]
   );
 
   const activeQuote = ARTIST_QUOTES[quoteIndex] ?? ARTIST_QUOTES[0];
@@ -200,6 +223,42 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 {UI_COPY.biography.secondBody[lang]}
               </p>
             </motion.div>
+
+            {/* Subtle Unboxed Monochrome Profile Silhouette (mix-blend-multiply melts into white canvas) */}
+            <motion.figure
+              style={{ y: profileSilhouetteY }}
+              className="m-0 mt-10 lg:mt-14 flex items-end gap-5 will-change-transform"
+            >
+              <div
+                className="w-[168px] sm:w-[205px] shrink-0 overflow-hidden"
+                style={{
+                  maskImage:
+                    'linear-gradient(to top, transparent 0%, black 18%, black 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to top, transparent 0%, black 18%, black 100%)',
+                }}
+              >
+                <img
+                  src="/images/user/rels-silhouette-profile.png"
+                  alt={
+                    lang === 'es'
+                      ? 'Silueta de perfil en blanco y negro de Rels B'
+                      : 'Monochrome profile silhouette of Rels B'
+                  }
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block mix-blend-multiply grayscale contrast-125 select-none"
+                />
+              </div>
+              <figcaption
+                className="pb-4 font-serif-editorial italic text-base sm:text-lg leading-snug"
+                style={{ color: 'var(--page-ink-muted)' }}
+              >
+                {lang === 'es'
+                  ? '«De Son Gotleu al mundo, sin perder el perfil.»'
+                  : '"From Son Gotleu to the world, staying true to the silhouette."'}
+              </figcaption>
+            </motion.figure>
           </div>
 
           <figure className="m-0 min-w-0 w-full">
@@ -458,6 +517,47 @@ export function BiographySection({ lang }: { lang: Lang }) {
               </motion.div>
             </AnimatePresence>
           </div>
+        </div>
+
+        {/* Quiet Negative-Space Gallery Interlude ("por ti" chair study dissolving into the white page) */}
+        <div
+          ref={interludeRef}
+          className="mt-20 lg:mt-28 flex flex-col items-center text-center"
+        >
+          <motion.figure
+            style={{ y: interludeY, scale: interludeScale }}
+            className="m-0 w-full max-w-[270px] sm:max-w-[325px] will-change-transform"
+          >
+            <div
+              className="overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%)',
+              }}
+            >
+              <img
+                src="/images/user/rels-por-ti-chair.png"
+                alt={
+                  lang === 'es'
+                    ? 'Rels B sentado frente a un muro blanco minimalista con la frase por ti'
+                    : 'Rels B seated facing a minimalist white gallery wall reading por ti'
+                }
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block mix-blend-multiply grayscale contrast-115 select-none"
+              />
+            </div>
+            <figcaption
+              className="mt-3 font-serif-editorial italic text-sm sm:text-base"
+              style={{ color: 'var(--page-ink-muted)' }}
+            >
+              {lang === 'es'
+                ? 'Pausa antes de la obra — 2014 a 2026'
+                : 'A quiet pause before the catalog — 2014 to 2026'}
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
     </section>
