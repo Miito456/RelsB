@@ -184,39 +184,50 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* NOTHIN'-inspired vertical split-slot rolling hover text */
+/* Crisp vertical slot rolling hover text (identical font metrics -> zero wrap/clip glitch) */
 .roll-slot {
   position: relative;
   display: inline-grid;
   overflow: hidden;
   vertical-align: baseline;
-  line-height: 1.15;
+  line-height: 1.32;
+  padding-block: 0.04em;
+  margin-block: -0.04em;
 }
 
 .roll-slot-primary,
 .roll-slot-clone {
   grid-area: 1 / 1;
+  white-space: nowrap;
   transition-property: transform, opacity;
-  transition-duration: 420ms;
+  transition-duration: 360ms;
   transition-timing-function: var(--ease-expo);
-  will-change: transform;
+  will-change: transform, opacity;
+}
+
+.roll-slot-primary {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .roll-slot-clone {
-  transform: translate3d(0, 115%, 0);
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
 }
 
-.group:hover .roll-slot-primary,
-.group:focus-visible .roll-slot-primary,
-button:hover > .roll-slot .roll-slot-primary,
-a:hover > .roll-slot .roll-slot-primary {
-  transform: translate3d(0, -115%, 0);
+a:hover .roll-slot-primary,
+a:focus-visible .roll-slot-primary,
+button:hover .roll-slot-primary,
+button:focus-visible .roll-slot-primary {
+  opacity: 0;
+  transform: translate3d(0, -110%, 0);
 }
 
-.group:hover .roll-slot-clone,
-.group:focus-visible .roll-slot-clone,
-button:hover > .roll-slot .roll-slot-clone,
-a:hover > .roll-slot .roll-slot-clone {
+a:hover .roll-slot-clone,
+a:focus-visible .roll-slot-clone,
+button:hover .roll-slot-clone,
+button:focus-visible .roll-slot-clone {
+  opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 

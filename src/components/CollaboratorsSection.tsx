@@ -15,7 +15,6 @@ import {
 } from '../data/artistData';
 import {
   MaskedKineticHeading,
-  RollingText,
   ScrollAppearText,
 } from './EditorialMotion';
 
@@ -169,10 +168,12 @@ export function CollaboratorsSection({
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h3
-                    className="m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-colors duration-300 min-w-0 break-words"
+                    className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-w-0 break-words ${
+                      prefersReducedMotion ? '' : 'group-hover:translate-x-2'
+                    }`}
                     style={{ overflowWrap: 'break-word' }}
                   >
-                    <RollingText text={collab.name} hoverItalic />
+                    {collab.name}
                   </h3>
                 </div>
 
@@ -316,7 +317,7 @@ export function CollaboratorsSection({
                         {indexLabel}
                       </span>
                       <p className="m-0 font-display text-lg sm:text-xl font-bold text-[var(--page-ink)] leading-snug truncate">
-                        <RollingText text={track.title} hoverItalic />
+                        {track.title}
                       </p>
                     </div>
                     {track.featuring && (

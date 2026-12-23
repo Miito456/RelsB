@@ -11,12 +11,11 @@ import {
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /**
- * NOTHIN'-inspired vertical split-slot rolling hover text.
- * Resting text glides up and out while an italic/accent clone rolls seamlessly from below.
+ * Crisp single-line vertical slot rolling hover text.
+ * Uses the exact same typeface/metrics on primary & clone so there is zero width jump or accent clipping.
  */
 export function RollingText({
   text,
-  hoverItalic = true,
   className = '',
 }: {
   text: string;
@@ -26,10 +25,7 @@ export function RollingText({
   return (
     <span className={`roll-slot ${className}`}>
       <span className="roll-slot-primary">{text}</span>
-      <span
-        aria-hidden="true"
-        className={`roll-slot-clone ${hoverItalic ? 'font-serif-editorial italic font-normal' : ''}`}
-      >
+      <span aria-hidden="true" className="roll-slot-clone">
         {text}
       </span>
     </span>

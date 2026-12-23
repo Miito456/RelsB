@@ -104,9 +104,9 @@ export function Footer({ lang }: { lang: Lang }) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center min-h-[36px] font-grotesk font-semibold text-xl sm:text-2xl tracking-[-0.02em] text-[#ffffff] hover:opacity-80 transition-opacity duration-200"
+                    className="inline-flex items-center min-h-[38px] font-display font-semibold text-lg sm:text-xl tracking-[-0.015em] text-[#ffffff] hover:opacity-80 transition-opacity duration-200"
                   >
-                    <RollingText text={link.label} hoverItalic />
+                    <RollingText text={link.label} />
                   </a>
                 </li>
               ))}
@@ -136,10 +136,9 @@ export function Footer({ lang }: { lang: Lang }) {
                       : { y: -12, scale: 1.03 }
                   }
                   transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                  className="font-grotesk font-black leading-[0.78] tracking-[-0.055em] text-[#ffffff] cursor-default inline-block will-change-transform"
+                  className="font-display font-extrabold leading-[0.84] tracking-[-0.04em] text-[#ffffff] cursor-default inline-block will-change-transform"
                   style={{
-                    fontSize: 'clamp(4.6rem, 23.2vw, 24rem)',
-                    fontVariationSettings: "'wght' 900",
+                    fontSize: 'clamp(3.6rem, 16.2vw, 15.5rem)',
                   }}
                 >
                   {char}
