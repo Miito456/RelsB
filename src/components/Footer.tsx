@@ -45,28 +45,28 @@ export function Footer({ lang }: { lang: Lang }) {
       data-theme="dark"
       className="relative z-10 bg-[#050505] text-[#ffffff] overflow-hidden min-h-[88svh] sm:min-h-[96svh] flex flex-col justify-between"
     >
-      {/* Full-Bleed Emotional Concert Photograph ("gracias x venir / os amo <3") Integrated Directly Into Footer */}
+      {/* Full-Bleed Emotional Concert Photograph ("gracias x venir / os amo <3") Framed Above RELS B */}
       <motion.div
         aria-hidden="true"
         style={{ scale: imageScale, opacity: imageOpacity }}
-        className="pointer-events-none absolute inset-0 will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] sm:h-[74%] will-change-transform"
       >
         <img
           src="/images/user/rels-gracias-closing.jpg"
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[42%_44%]"
+          className="w-full h-full object-cover object-[40%_72%]"
         />
       </motion.div>
 
-      {/* Atmospheric Monochrome Vignettes preserving "gracias x venir / os amo <3" while ensuring crisp contrast for links & RELS B */}
+      {/* Atmospheric Monochrome Vignettes keeping both "gracias x venir" and "os amo <3" completely clear above RELS B */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.25) 26%, rgba(5, 5, 5, 0.34) 56%, rgba(5, 5, 5, 0.88) 82%, #050505 100%)',
+            'linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.14) 18%, rgba(5, 5, 5, 0.18) 54%, #050505 74%, #050505 100%)',
         }}
       />
       <div
@@ -103,7 +103,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
 
         {/* Colossal Edge-to-Edge Full-Width Interactive RELS B Wordmark (Syne) */}
-        <div className="mt-24 sm:mt-32 overflow-hidden w-full">
+        <div className="mt-28 sm:mt-40 overflow-hidden w-full">
           <motion.div
             style={{ y: mastheadY, opacity: mastheadOpacity }}
             className="w-full flex items-end justify-between select-none will-change-transform"
