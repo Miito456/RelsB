@@ -61,14 +61,18 @@ export function Navbar({
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const fgPrimary = 'var(--page-ink)';
-  const fgSecondary = 'var(--page-ink-secondary)';
+  const fgPrimary = isLightSection ? 'var(--ink-dark)' : 'var(--ink-primary)';
+  const fgSecondary = isLightSection ? 'var(--ink-dark-secondary)' : 'var(--ink-secondary)';
   const navBg = !scrolled
     ? 'transparent'
-    : 'color-mix(in srgb, var(--page-bg) 86%, transparent)';
+    : isLightSection
+      ? 'rgba(255, 255, 255, 0.92)'
+      : 'rgba(5, 5, 5, 0.9)';
   const navBorder = !scrolled
     ? 'transparent'
-    : 'var(--page-border)';
+    : isLightSection
+      ? 'var(--border-dark-subtle)'
+      : 'var(--border-subtle)';
 
   return (
     <header

@@ -39,7 +39,7 @@ export function Footer({ lang }: { lang: Lang }) {
   return (
     <footer
       data-theme="dark"
-      className="relative z-10 bg-transparent text-[var(--page-ink)]"
+      className="relative z-10 theme-surface-dark"
     >
       {/* Emotional Peak-End Closing Curtain — Real Concert Photo ("gracias x venir / os amo <3") */}
       <div

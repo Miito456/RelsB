@@ -59,7 +59,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
       id="inicio"
       data-theme="dark"
       ref={trackRef}
-      className="relative z-20 h-[200svh] bg-transparent"
+      className="relative z-20 h-[200svh] theme-surface-dark"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">
         {/* Full-bleed Opening Concert Photo: Rels B mid-leap with stage fire */}

@@ -216,10 +216,8 @@ export function MonochromeTourAtlas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
-      // Read live global monochrome theme variable so canvas always matches --page-ink cleanly
-      const rootStyle = getComputedStyle(document.documentElement);
-      const lightMix = parseFloat(rootStyle.getPropertyValue('--ambient-light-mix') || '1');
-      const isLight = Number.isNaN(lightMix) ? true : lightMix >= 0.5;
+      // Detect scoped light/dark monochrome surface cleanly
+      const isLight = Boolean(wrapper.closest('.theme-surface-light'));
       const inkRgb = isLight ? '5, 5, 5' : '255, 255, 255';
 
       const padX = cssW * 0.04;

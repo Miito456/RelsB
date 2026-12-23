@@ -18,7 +18,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
-import { AmbientScrollAtmosphere } from './components/AmbientScrollAtmosphere';
+import { SectionBubbleReveal } from './components/SectionBubbleReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -267,13 +267,15 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-transparent">
-      {/* z-0: Fixed monochrome mesh/aurora atmosphere + SVG grain interpolated via GSAP ScrollTrigger */}
-      <AmbientScrollAtmosphere />
-
+    <div
+      className="relative min-h-screen"
+      style={{ backgroundColor: 'var(--bg-obsidian)' }}
+    >
       <a href="#main-content" className="skip-to-main">
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
+
+      <div aria-hidden="true" className="film-grain" />
 
       <Navbar
         lang={lang}
@@ -285,41 +287,76 @@ export default function App() {
         isLightSection={isLightSection}
       />
 
-      {/* z-10 content above fixed atmosphere; every child section declares data-theme="dark" | "light" with bg-transparent */}
       <main id="main-content" className="relative z-10">
-        {/* ACT I (BLACK): Full-bleed HD concert opening dissolving smoothly on scroll */}
+        {/* ACT I (DARK #050505): Full-bleed HD concert opening */}
         <ConcertHeroSection lang={lang} />
 
-        {/* ACT II (WHITE): Pure Monochrome Swiss Editorial Biography + Photo-Paired Quotes */}
-        <BiographySection lang={lang} />
+        {/* ACT I -> II CUT: Dark (#050505) -> Light (#ffffff) Organic Bubble Reveal */}
+        <SectionBubbleReveal
+          fromTheme="dark"
+          theme="light"
+          originX="50%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <BiographySection lang={lang} />
+        </SectionBubbleReveal>
 
-        {/* ACT III (BLACK): 14-Album 3D Flipping Chronology + Auto-Playing Cassette Deck */}
-        <DiscographyChronology
-          lang={lang}
-          activeAlbum={activeAlbum}
-          onActiveAlbumChange={handleActiveAlbumChange}
-          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
-          audioStatus={player.status}
-          deckMuted={deckMuted}
-          onPlayAlbum={handlePlayAlbum}
-          onPlayTrackFromAlbum={handlePlayTrackFromAlbum}
-          onStopSound={handleStopSound}
-          onUnlockDeckAudio={handleUnlockDeckAudio}
-        />
+        {/* ACT II -> III CUT: Light (#ffffff) -> Dark (#050505) Organic Bubble Reveal */}
+        <SectionBubbleReveal
+          fromTheme="light"
+          theme="dark"
+          originX="36%"
+          originY="1%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <DiscographyChronology
+            lang={lang}
+            activeAlbum={activeAlbum}
+            onActiveAlbumChange={handleActiveAlbumChange}
+            playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+            audioStatus={player.status}
+            deckMuted={deckMuted}
+            onPlayAlbum={handlePlayAlbum}
+            onPlayTrackFromAlbum={handlePlayTrackFromAlbum}
+            onStopSound={handleStopSound}
+            onUnlockDeckAudio={handleUnlockDeckAudio}
+          />
+        </SectionBubbleReveal>
 
-        {/* ACT IV (WHITE): Neue Montreal-Inspired Kinetic Typography Achievements & Scroll Counters */}
-        <AchievementsSection lang={lang} />
+        {/* ACT III -> IV CUT: Dark (#050505) -> Light (#ffffff) Organic Bubble Reveal */}
+        <SectionBubbleReveal
+          fromTheme="dark"
+          theme="light"
+          originX="64%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <AchievementsSection lang={lang} />
+        </SectionBubbleReveal>
 
-        {/* ACT V (BLACK): Pure Monochrome Collaborations Hairline Index + Playable Anthems */}
-        <CollaboratorsSection
-          lang={lang}
-          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
-          playProgress={player.progress}
-          onPlayTrack={handlePlayEssentialTrack}
-        />
+        {/* ACT IV -> V CUT: Light (#ffffff) -> Dark (#050505) Organic Bubble Reveal */}
+        <SectionBubbleReveal
+          fromTheme="light"
+          theme="dark"
+          originX="50%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <CollaboratorsSection
+            lang={lang}
+            playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+            playProgress={player.progress}
+            onPlayTrack={handlePlayEssentialTrack}
+          />
+        </SectionBubbleReveal>
       </main>
 
-      {/* ACT VI (PURE BLACK): Emotional Closing Curtain ("gracias x venir / os amo <3") */}
+      {/* ACT VI (DARK #050505): Emotional Closing Curtain ("gracias x venir / os amo <3") */}
       <Footer lang={lang} />
 
       <FloatingDock
