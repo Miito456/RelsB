@@ -95,9 +95,10 @@ function AlbumSlide({
   const fadeOutStart = isLast ? 0.9999 : end - SLICE * 0.14;
   const fadeOutEnd = isLast ? 1 : Math.min(1, end + SLICE * 0.12);
 
-  // Per-slide 3D flip window (happens calmly in the middle of the album's showcase, never spins backward on exit!)
-  const flipStart = start + SLICE * 0.34;
-  const flipEnd = start + SLICE * 0.62;
+  // Subtle 3D "peek / invite to click" tilt window as each album scrolls into center stage
+  const peekMidA = start + SLICE * 0.28;
+  const peekMidB = start + SLICE * 0.56;
+  const peekEnd = start + SLICE * 0.82;
 
   // 1. Pure GPU Cross-Dissolve Opacity
   const slideOpacity = useTransform(
@@ -136,54 +137,67 @@ function AlbumSlide({
           : ['28px', '0px', '0px', '-24px']
   );
 
-  // 4. Independent per-album scroll-scrubbed 3D rotation (0 deg -> 180 deg)
-  const scrollFlipDeg = useTransform(
+  // 4. Tactile Scroll-Driven 3D Edge-Peek Invitation (teases the back sleeve so the user wants to click!)
+  const scrollPeekDeg = useTransform(
     scrollYProgress,
-    [flipStart, flipEnd],
-    prefersReduced ? [0, 0] : [0, 180]
+    [start, peekMidA, peekMidB, peekEnd, end],
+    prefersReduced ? [0, 0, 0, 0, 0] : [0, -20, 8, -10, 0]
   );
 
-  // Optional manual click flip offset (adds smoothly without ever fighting scroll!)
-  const [manualToggle, setManualToggle] = useState(false);
-  const [scrollPassedMid, setScrollPassedMid] = useState(false);
-  const manualOffsetTarget = useMotionValue(0);
-  const manualOffsetSpring = useSpring(manualOffsetTarget, {
-    stiffness: 180,
-    damping: 26,
-    mass: 0.6,
+  // Subtle specular sheen sliding across the LP cover during scroll peek
+  const sheenX = useTransform(
+    scrollYProgress,
+    [start, peekMidB, end],
+    prefersReduced ? ['-140%', '-140%', '-140%'] : ['-130%', '140%', '220%']
+  );
+
+  // Direct-click 3D flip (0 deg <-> 180 deg) + silky spring hover edge-lift
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const flipTarget = useMotionValue(0);
+  const flipSpring = useSpring(flipTarget, {
+    stiffness: 195,
+    damping: 24,
+    mass: 0.65,
+  });
+  const hoverPeekTarget = useMotionValue(0);
+  const hoverPeekSpring = useSpring(hoverPeekTarget, {
+    stiffness: 240,
+    damping: 22,
+    mass: 0.5,
   });
 
-  // Reset manual toggle cleanly when this slide is no longer active
+  // Reset flip cleanly when scrolling away to another album
   useEffect(() => {
-    if (!isActive && manualToggle) {
-      setManualToggle(false);
-      manualOffsetTarget.set(0);
+    if (!isActive && (isFlipped || isHovered)) {
+      setIsFlipped(false);
+      setIsHovered(false);
+      flipTarget.set(0);
+      hoverPeekTarget.set(0);
     }
-  }, [isActive, manualToggle, manualOffsetTarget]);
-
-  useMotionValueEvent(scrollFlipDeg, 'change', (deg) => {
-    const passed = deg >= 90;
-    setScrollPassedMid((prev) => (prev !== passed ? passed : prev));
-  });
+  }, [isActive, isFlipped, isHovered, flipTarget, hoverPeekTarget]);
 
   const combinedRotateY = useTransform(
-    [scrollFlipDeg, manualOffsetSpring],
-    ([sDeg, mDeg]: number[]) => sDeg + mDeg
+    [scrollPeekDeg, flipSpring, hoverPeekSpring],
+    ([peekDeg, fDeg, hDeg]: number[]) => {
+      // Once flipped open to read tracklist, lock cleanly at 180 deg without wobble
+      const activePeek = isFlipped ? 0 : peekDeg + hDeg;
+      return fDeg + activePeek;
+    }
   );
 
-  const showingBack = manualToggle ? !scrollPassedMid : scrollPassedMid;
-
-  const handleManualFlip = () => {
-    const next = !manualToggle;
-    setManualToggle(next);
-    manualOffsetTarget.set(next ? 180 : 0);
+  const handleToggleFlip = () => {
+    const next = !isFlipped;
+    setIsFlipped(next);
+    flipTarget.set(next ? 180 : 0);
+    hoverPeekTarget.set(0);
   };
 
   // 5. Kinetic Typography transforms (size & side shift smoothly inside this album)
   const titleScale = useTransform(
     scrollYProgress,
-    [start, flipStart, flipEnd, end],
-    prefersReduced ? [1, 1, 1, 1] : [1.04, 1, 0.9, 0.88]
+    [start, peekMidA, peekMidB, end],
+    prefersReduced ? [1, 1, 1, 1] : [1.04, 1, 0.92, 0.9]
   );
   const titleX = useTransform(
     scrollYProgress,
@@ -271,21 +285,51 @@ function AlbumSlide({
             isOdd ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''
           }`}
         >
-          {/* 3D 180-Degree Flipping LP Sleeve */}
+          {/* Direct-Click 3D 180-Degree Flipping LP Sleeve with Scroll Peek Invitation */}
           <div className="min-w-0 flex flex-col gap-4 w-full max-w-[340px] sm:max-w-[440px] mx-auto lg:mx-0">
-            <div className="album-flip-scene relative w-full aspect-square">
+            <div
+              role="button"
+              tabIndex={isActive ? 0 : -1}
+              aria-pressed={isFlipped}
+              aria-label={
+                isFlipped
+                  ? `${lang === 'es' ? 'Volver a la portada frontal de' : 'Flip back to front cover of'} ${album.title}`
+                  : `${lang === 'es' ? 'Pulsa la portada para ver el tracklist de' : 'Click album cover to view tracklist of'} ${album.title}`
+              }
+              onClick={handleToggleFlip}
+              onMouseEnter={() => {
+                setIsHovered(true);
+                if (!isFlipped && !prefersReduced) hoverPeekTarget.set(-14);
+              }}
+              onMouseLeave={() => {
+                setIsHovered(false);
+                hoverPeekTarget.set(0);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleToggleFlip();
+                }
+              }}
+              className="album-flip-scene group relative w-full aspect-square cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[var(--ink-primary)]"
+            >
               <motion.div
                 style={{ rotateY: combinedRotateY }}
+                whileHover={prefersReduced ? undefined : { scale: 1.015 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 className="album-flip-card relative w-full h-full"
               >
-                {/* FRONT FACE (0 deg): Sharp Full-Color Official Album Artwork */}
+                {/* FRONT FACE (0 deg): Sharp Full-Color Official Album Artwork + Specular Glint + Click Invite */}
                 <div
                   className="album-face absolute inset-0 overflow-hidden border"
                   style={{
                     borderRadius: 'var(--radius-sm)',
-                    borderColor: 'rgba(244, 243, 240, 0.24)',
+                    borderColor: isHovered
+                      ? 'rgba(255, 255, 255, 0.52)'
+                      : 'rgba(255, 255, 255, 0.22)',
                     boxShadow: 'var(--shadow-stage)',
                     backgroundColor: 'var(--bg-surface)',
+                    transition: 'border-color 220ms ease',
                   }}
                 >
                   <img
@@ -293,18 +337,36 @@ function AlbumSlide({
                     alt={`${album.title} — Rels B (${album.year})`}
                     className="w-full h-full object-cover"
                   />
+
+                  {/* Scroll-driven light sheen sweeping across sleeve to invite clicking */}
+                  <motion.div
+                    aria-hidden="true"
+                    style={{ x: sheenX }}
+                    className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 will-change-transform"
+                  >
+                    <div
+                      className="w-full h-full"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%)',
+                      }}
+                    />
+                  </motion.div>
+
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(to top, rgba(7,7,7,0.84) 0%, transparent 100%)',
+                        'linear-gradient(to top, rgba(5,5,5,0.88) 0%, transparent 100%)',
                     }}
                   />
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-xs text-[var(--ink-primary)]">
+
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs text-[var(--ink-primary)]">
                     <span className="font-semibold tabular-nums">{catalogNumber}</span>
-                    <span className="text-[var(--ink-secondary)]">
-                      {lang === 'es' ? 'Portada oficial' : 'Official front sleeve'}
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 border border-white/25 backdrop-blur-sm text-[11px] font-medium text-[var(--ink-primary)] group-hover:bg-white group-hover:text-black transition-colors duration-200">
+                      <RotateCw className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{lang === 'es' ? 'Ver contraportada' : 'Flip cover'}</span>
                     </span>
                   </div>
                 </div>
@@ -354,8 +416,11 @@ function AlbumSlide({
                           {hasPreview ? (
                             <button
                               type="button"
-                              tabIndex={isActive && showingBack ? 0 : -1}
-                              onClick={() => onPlayTrackFromAlbum(album, track, trackKey)}
+                              tabIndex={isActive && isFlipped ? 0 : -1}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onPlayTrackFromAlbum(album, track, trackKey);
+                              }}
                               className="w-full flex items-center justify-between gap-2 text-left group cursor-pointer"
                               aria-label={
                                 isThisTrackPlaying
@@ -422,33 +487,15 @@ function AlbumSlide({
                     <span className="tabular-nums">
                       {catalogNumber} — {album.year}
                     </span>
-                    <span>
-                      {lang === 'es' ? 'Pulsa un tema para escuchar' : 'Click a track to preview'}
+                    <span className="inline-flex items-center gap-1.5 text-[var(--ink-primary)]">
+                      <RotateCw className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>
+                        {lang === 'es' ? 'Pulsa para volver' : 'Click to flip back'}
+                      </span>
                     </span>
                   </div>
                 </div>
               </motion.div>
-            </div>
-
-            {/* Flip Toggle */}
-            <div className="flex items-center justify-between gap-3">
-              <button
-                type="button"
-                tabIndex={isActive ? 0 : -1}
-                onClick={handleManualFlip}
-                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-medium text-[var(--ink-primary)] border-b border-white/30 hover:border-white transition-colors duration-200 cursor-pointer"
-              >
-                <RotateCw className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  {showingBack
-                    ? lang === 'es'
-                      ? 'Ver portada frontal'
-                      : 'Show front cover'
-                    : lang === 'es'
-                      ? 'Girar portada — Ver tracklist'
-                      : 'Flip sleeve — View tracklist'}
-                </span>
-              </button>
             </div>
           </div>
 
@@ -709,32 +756,24 @@ export function DiscographyChronology({
         className="site-container relative z-10 pt-20 pb-12 lg:pt-24 lg:pb-14 border-b"
         style={{ borderColor: 'var(--page-border)' }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 items-end">
-          <div className="min-w-0">
-            <p className="font-serif-editorial italic text-xl sm:text-2xl tabular-nums text-[var(--page-ink-secondary)]">
-              2014 — 2026
-            </p>
-            <h2
-              className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] mt-2 text-[var(--page-ink)]"
-              style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}
-            >
-              {UI_COPY.chronology.heading[lang]}
-            </h2>
-          </div>
-
-          <p className="text-base sm:text-lg leading-relaxed text-[var(--page-ink-secondary)] max-w-xl">
-            {lang === 'es'
-              ? 'Cada obra gira suavemente 180° al avanzar el scroll para descubrir su contraportada con el tracklist completo y luego se desvanece limpiamente dando paso al siguiente disco.'
-              : 'Every album rotates smoothly 180° on scroll to reveal its back sleeve with the full tracklist, then cross-dissolves seamlessly into the next release.'}
+        <div className="min-w-0">
+          <p className="font-serif-editorial italic text-xl sm:text-2xl tabular-nums text-[var(--page-ink-secondary)]">
+            2014 — 2026
           </p>
+          <h2
+            className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] mt-2 text-[var(--page-ink)]"
+            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}
+          >
+            {UI_COPY.chronology.heading[lang]}
+          </h2>
         </div>
       </div>
 
-      {/* Pinned 14-Album Cross-Dissolve & 3D Flip Cinema Track */}
+      {/* Pinned 14-Album Cross-Dissolve & Direct-Click 3D Flip Cinema Track */}
       <div
         ref={trackRef}
         className="relative"
-        style={{ height: `${TOTAL * 155}svh` }}
+        style={{ height: `${TOTAL * 115}svh` }}
       >
         <div className="sticky top-0 z-10 h-[100svh] w-full overflow-hidden">
           {/* Windowed Per-Slide Cross-Dissolve Layers (renders active +/- 1 simultaneously for seamless fade!) */}

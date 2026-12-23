@@ -16,6 +16,7 @@ import { BiographySection } from './components/BiographySection';
 import { DiscographyChronology } from './components/DiscographyChronology';
 import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
+import { ForbesQuoteSection } from './components/ForbesQuoteSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
 import { SectionBubbleReveal } from './components/SectionBubbleReveal';
@@ -28,6 +29,7 @@ const SECTION_IDS = [
   'discografia',
   'hazanas',
   'colaboraciones',
+  'forbes',
 ];
 
 export default function App() {
@@ -47,7 +49,10 @@ export default function App() {
     );
   }, [activeAlbumId]);
 
-  const isLightSection = activeSection === 'biografia' || activeSection === 'hazanas';
+  const isLightSection =
+    activeSection === 'biografia' ||
+    activeSection === 'hazanas' ||
+    activeSection === 'forbes';
 
   // Sync <html lang>
   useEffect(() => {
@@ -354,10 +359,31 @@ export default function App() {
             onPlayTrack={handlePlayEssentialTrack}
           />
         </SectionBubbleReveal>
+
+        {/* ACT V -> VI CUT: Dark (#050505) -> Light (#ffffff) Forbes Editorial Closing Quote */}
+        <SectionBubbleReveal
+          fromTheme="dark"
+          theme="light"
+          originX="50%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <ForbesQuoteSection lang={lang} />
+        </SectionBubbleReveal>
       </main>
 
-      {/* ACT VI (DARK #050505): Emotional Closing Curtain ("gracias x venir / os amo <3") */}
-      <Footer lang={lang} />
+      {/* ACT VII (DARK #050505): Emotional Closing Curtain ("gracias x venir / os amo <3") */}
+      <SectionBubbleReveal
+        fromTheme="light"
+        theme="dark"
+        originX="50%"
+        originY="2%"
+        gooey
+        parallaxScale={0.98}
+      >
+        <Footer lang={lang} />
+      </SectionBubbleReveal>
 
       <FloatingDock
         lang={lang}
