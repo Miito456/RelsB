@@ -32,7 +32,7 @@ export function SectionTransition({ leftWord, rightWord, caption }: SectionTrans
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="site-container flex flex-col gap-4">
+      <div className="site-container relative z-10 flex flex-col gap-4">
         <motion.div
           style={{ opacity: textOpacity }}
           className="flex items-baseline justify-between gap-6"

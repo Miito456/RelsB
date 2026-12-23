@@ -321,7 +321,7 @@ export default function SilencioStage3D({ activeAlbumCover }: SilencioStage3DPro
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[1] pointer-events-none w-full h-full opacity-75"
+      className="fixed inset-0 z-[2] pointer-events-none w-full h-full opacity-75"
     />
   );
 }

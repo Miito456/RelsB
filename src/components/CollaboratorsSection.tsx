@@ -86,9 +86,9 @@ export function CollaboratorsSection({
   return (
     <section
       id="colaboraciones"
-      className="relative bg-transparent text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
+      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] py-24 lg:py-36 border-t border-[var(--border-subtle)]"
     >
-      <div className="site-container">
+      <div className="site-container relative z-10">
         {/* Header + Understated Underline Category Tabs */}
         <div
           ref={headerRef}

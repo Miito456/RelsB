@@ -65,7 +65,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     <section
       id="inicio"
       ref={trackRef}
-      className="relative h-[200svh]"
+      className="relative z-20 h-[200svh]"
       style={{ backgroundColor: 'var(--bg-obsidian)' }}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end">

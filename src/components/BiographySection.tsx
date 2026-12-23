@@ -161,11 +161,11 @@ export function BiographySection({ lang }: { lang: Lang }) {
       id="biografia"
       className="relative py-24 sm:py-32 lg:py-40"
       style={{
-        backgroundColor: 'transparent',
+        backgroundColor: 'var(--bg-limestone)',
         color: 'var(--ink-dark)',
       }}
     >
-      <div className="site-container">
+      <div className="site-container relative z-10">
         {/* Chapter I Opening Spread: Architectural Prose + Tall Monochrome Portrait */}
         <div
           ref={primarySpreadRef}

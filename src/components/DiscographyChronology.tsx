@@ -716,7 +716,7 @@ export function DiscographyChronology({
     >
       {/* Editorial Intro Header */}
       <div
-        className="site-container pt-16 pb-12 lg:pt-20 lg:pb-14 border-b"
+        className="site-container relative z-10 pt-16 pb-12 lg:pt-20 lg:pb-14 border-b"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 items-end">
@@ -746,7 +746,7 @@ export function DiscographyChronology({
         className="relative"
         style={{ height: `${TOTAL * 155}svh` }}
       >
-        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+        <div className="sticky top-0 z-10 h-[100svh] w-full overflow-hidden">
           {/* Windowed Per-Slide Cross-Dissolve Layers (renders active +/- 1 simultaneously for seamless fade!) */}
           {CHRONOLOGICAL_DISCOGRAPHY.map((album, idx) => {
             if (Math.abs(idx - activeIndex) > 1) return null;
