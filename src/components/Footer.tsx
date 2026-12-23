@@ -8,91 +8,79 @@ const MASTHEAD_CHARS = ['R', 'E', 'L', 'S', '\u00A0', 'B'];
 
 export function Footer({ lang }: { lang: Lang }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const curtainRef = useRef<HTMLDivElement>(null);
-  const mastheadRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
 
-  const { scrollYProgress: curtainProgress } = useScroll({
-    target: curtainRef,
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
     offset: ['start end', 'end end'],
   });
 
-  const { scrollYProgress: mastheadProgress } = useScroll({
-    target: mastheadRef,
-    offset: ['start end', 'end 95%'],
-  });
-
   const imageScale = useTransform(
-    curtainProgress,
+    scrollYProgress,
     [0, 1],
     prefersReducedMotion ? [1, 1] : [1.1, 1]
   );
 
   const imageOpacity = useTransform(
-    curtainProgress,
-    [0, 0.72, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.35, 0.94, 1]
+    scrollYProgress,
+    [0, 0.55, 1],
+    prefersReducedMotion ? [0.85, 0.85, 0.85] : [0.35, 0.82, 0.9]
   );
 
   const mastheadY = useTransform(
-    mastheadProgress,
-    [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['28%', '0%']
+    scrollYProgress,
+    [0.2, 1],
+    prefersReducedMotion ? ['0%', '0%'] : ['24%', '0%']
   );
 
   const mastheadOpacity = useTransform(
-    mastheadProgress,
-    [0, 0.55, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.2, 0.85, 1]
+    scrollYProgress,
+    [0.2, 0.7, 1],
+    prefersReducedMotion ? [1, 1, 1] : [0.25, 0.9, 1]
   );
 
   return (
     <footer
+      ref={footerRef}
       data-theme="dark"
-      className="relative z-10 bg-[#050505] text-[#ffffff] overflow-x-clip"
+      className="relative z-10 bg-[#050505] text-[#ffffff] overflow-hidden min-h-[88svh] sm:min-h-[96svh] flex flex-col justify-between"
     >
-      {/* Emotional Peak-End Closing Curtain — Real Concert Photo ("gracias x venir / os amo <3") */}
-      <div
-        ref={curtainRef}
-        className="relative w-full min-h-[64svh] sm:min-h-[76svh] overflow-hidden bg-[#050505]"
+      {/* Full-Bleed Emotional Concert Photograph ("gracias x venir / os amo <3") Integrated Directly Into Footer */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scale: imageScale, opacity: imageOpacity }}
+        className="pointer-events-none absolute inset-0 will-change-transform"
       >
-        <motion.div
-          style={{ scale: imageScale, opacity: imageOpacity }}
-          className="absolute inset-0 will-change-transform"
-        >
-          <img
-            src="/images/user/rels-gracias-closing.jpg"
-            alt={
-              lang === 'es'
-                ? 'Pantalla de cierre en concierto de Rels B con el mensaje gracias x venir os amo <3'
-                : 'Rels B closing concert screen reading gracias x venir os amo <3'
-            }
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-[48%_56%]"
-          />
-        </motion.div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-40"
-          style={{
-            background:
-              'linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0.65) 45%, transparent 100%)',
-          }}
+        <img
+          src="/images/user/rels-gracias-closing.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-[42%_44%]"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-52"
-          style={{
-            background:
-              'linear-gradient(to top, #050505 0%, rgba(5, 5, 5, 0.8) 44%, transparent 100%)',
-          }}
-        />
-      </div>
+      </motion.div>
 
-      {/* NOTHIN'-Style Ultra-Minimal Monochrome Footer: Social Stack + Colossal Edge-to-Edge RELS B */}
-      <div className="w-full px-4 sm:px-7 lg:px-10 pt-16 sm:pt-24 pb-6 sm:pb-10 flex flex-col justify-between min-h-[58svh] sm:min-h-[68svh]">
-        {/* Right-Aligned Pure Social Network Names Only */}
+      {/* Atmospheric Monochrome Vignettes preserving "gracias x venir / os amo <3" while ensuring crisp contrast for links & RELS B */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.25) 26%, rgba(5, 5, 5, 0.34) 56%, rgba(5, 5, 5, 0.88) 82%, #050505 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(5, 5, 5, 0.16) 0%, transparent 48%, rgba(5, 5, 5, 0.74) 100%)',
+        }}
+      />
+
+      {/* Foreground NOTHIN'-Style Footer Composition: Social Stack Top-Right + Colossal Edge-to-Edge RELS B Bottom */}
+      <div className="relative z-10 w-full flex-1 px-4 sm:px-7 lg:px-10 pt-20 sm:pt-28 pb-6 sm:pb-10 flex flex-col justify-between">
+        {/* Right-Aligned Social Network Names Only */}
         <div className="flex justify-end pr-0 sm:pr-6 lg:pr-20">
           <nav
             aria-label={lang === 'es' ? 'Redes sociales de Rels B' : 'Rels B social links'}
@@ -114,11 +102,8 @@ export function Footer({ lang }: { lang: Lang }) {
           </nav>
         </div>
 
-        {/* Colossal Edge-to-Edge Full-Width Interactive RELS B Wordmark */}
-        <div
-          ref={mastheadRef}
-          className="mt-16 sm:mt-24 overflow-hidden w-full"
-        >
+        {/* Colossal Edge-to-Edge Full-Width Interactive RELS B Wordmark (Syne) */}
+        <div className="mt-24 sm:mt-32 overflow-hidden w-full">
           <motion.div
             style={{ y: mastheadY, opacity: mastheadOpacity }}
             className="w-full flex items-end justify-between select-none will-change-transform"
