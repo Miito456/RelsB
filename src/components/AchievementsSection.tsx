@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useReducedMotion,
@@ -10,133 +9,15 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { MapPin } from 'lucide-react';
-import { MonochromeTourAtlas, type AtlasStop } from './MonochromeTourAtlas';
 import {
   ACHIEVEMENTS,
-  TOUR_MILESTONES,
   UI_COPY,
   type AchievementItem,
   type Lang,
-  type TourMilestone,
 } from '../data/artistData';
-
-type RegionFilter = 'all' | TourMilestone['region'];
-
-const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-interface TourGeoVisual {
-  lon: number;
-  lat: number;
-  coords: string;
-  image: string;
-  objectPosition: string;
-  shortLabel: { es: string; en: string };
-}
-
-const TOUR_GEO_VISUALS: Record<string, TourGeoVisual> = {
-  'madrid-metropolitano-2026': {
-    lon: -3.5995,
-    lat: 40.4362,
-    coords: '40.4362° N, 3.5995° W',
-    image: '/images/user/rels-concert-fire-hero.jpg',
-    objectPosition: 'center 32%',
-    shortLabel: { es: 'Madrid — Metropolitano', en: 'Madrid — Metropolitano' },
-  },
-  'mallorca-son-moix-2025': {
-    lon: 2.63,
-    lat: 39.59,
-    coords: '39.5900° N, 2.6300° E',
-    image: '/images/user/rels-mallorca-smiley.jpg',
-    objectPosition: 'center 28%',
-    shortLabel: { es: 'Palma de Mallorca', en: 'Palma de Mallorca' },
-  },
-  'madrid-movistar-2025': {
-    lon: -3.6717,
-    lat: 40.424,
-    coords: '40.4240° N, 3.6717° W',
-    image: '/images/user/rels-backstage-crown.jpg',
-    objectPosition: 'center 24%',
-    shortLabel: { es: 'Madrid — Arena', en: 'Madrid — Arena' },
-  },
-  'barcelona-sant-jordi-2025': {
-    lon: 2.1526,
-    lat: 41.3634,
-    coords: '41.3634° N, 2.1526° E',
-    image: '/images/user/rels-concert-hero.jpg',
-    objectPosition: 'center 42%',
-    shortLabel: { es: 'Barcelona', en: 'Barcelona' },
-  },
-  'cdmx-palacio-2025': {
-    lon: -99.0996,
-    lat: 19.4051,
-    coords: '19.4051° N, 99.0996° W',
-    image: '/images/user/rels-anewstar-stage.jpg',
-    objectPosition: 'center 52%',
-    shortLabel: { es: 'CDMX — 6 noches', en: 'Mexico City — 6 nights' },
-  },
-  'cdmx-foro-sol-2023': {
-    lon: -99.0956,
-    lat: 19.4044,
-    coords: '19.4044° N, 99.0956° W',
-    image: '/images/user/rels-forosol-press.jpg',
-    objectPosition: 'center 22%',
-    shortLabel: { es: 'CDMX — Foro Sol', en: 'CDMX — Foro Sol' },
-  },
-  'sudamerica-2025': {
-    lon: -58.4478,
-    lat: -34.5944,
-    coords: '34.5944° S, 58.4478° W',
-    image: '/images/user/rels-concert-hero.jpg',
-    objectPosition: 'center 50%',
-    shortLabel: { es: 'Sudamérica', en: 'South America' },
-  },
-  'internacional-2025-2026': {
-    lon: -118.2437,
-    lat: 34.0522,
-    coords: '34.0522° N, 118.2437° W',
-    image: '/images/user/rels-anewstar-stage.jpg',
-    objectPosition: 'center 45%',
-    shortLabel: { es: 'América y Europa', en: 'Americas & Europe' },
-  },
-};
 
 function formatGroupedNumber(value: number, lang: Lang): string {
   return Math.round(value).toLocaleString(lang === 'es' ? 'es-ES' : 'en-US');
-}
-
-function localizeTourLocation(milestone: TourMilestone, lang: Lang): string {
-  if (lang === 'es') {
-    return `${milestone.city}, ${milestone.country}`;
-  }
-  const cityMap: Record<string, string> = {
-    'Ciudad de México': 'Mexico City',
-    Sudamérica: 'South America',
-    'América y Europa': 'Americas & Europe',
-  };
-  const countryMap: Record<string, string> = {
-    España: 'Spain',
-    México: 'Mexico',
-    'Argentina, Chile y Colombia': 'Argentina, Chile & Colombia',
-    Internacional: 'International',
-  };
-  const city = cityMap[milestone.city] ?? milestone.city;
-  const country = countryMap[milestone.country] ?? milestone.country;
-  return `${city}, ${country}`;
-}
-
-function localizeTourName(tourName: string, lang: Lang): string {
-  if (lang === 'es') return tourName;
-  return tourName
-    .replace(' — Clausura', ' — Finale')
-    .replace(' — Inicio', ' — Opening')
-    .replace(' — Hito histórico', ' — Historic milestone');
-}
-
-function localizeVenue(venue: string, lang: Lang): string {
-  if (lang === 'es') return venue;
-  return venue
-    .replace('Buenos Aires, Santiago y Bogotá', 'Buenos Aires, Santiago & Bogotá')
-    .replace('Lima, Quito y EE. UU.', 'Lima, Quito & United States');
 }
 
 // Per-achievement Neue Montreal-inspired typographic specimen & scroll-scrubbed counter config
@@ -466,31 +347,12 @@ function KineticAchievementRow({
 
 export function AchievementsSection({ lang }: { lang: Lang }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
-  const [selectedMilestoneId, setSelectedMilestoneId] = useState<string>(TOUR_MILESTONES[0].id);
   const stageRef = useRef<HTMLDivElement>(null);
-  const micStudyRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
   });
-
-  const { scrollYProgress: micProgress } = useScroll({
-    target: micStudyRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const micSilhouetteY = useTransform(
-    micProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [24, -24]
-  );
-  const micSilhouetteScale = useTransform(
-    micProgress,
-    [0, 0.5, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.96, 1.02, 1]
-  );
 
   // Scroll-scrubbed theater aperture reveal on "A NEW ★ STAR" live stadium photo
   const stageClipPath = useTransform(
@@ -533,60 +395,6 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
     scrollYProgress,
     [0.08, 0.85],
     prefersReducedMotion ? [0, 0] : [18, -14]
-  );
-
-  const regionTabs: { id: RegionFilter; label: string }[] = useMemo(
-    () => [
-      { id: 'all', label: lang === 'es' ? 'Todas' : 'All' },
-      { id: 'España', label: lang === 'es' ? 'España' : 'Spain' },
-      { id: 'México', label: lang === 'es' ? 'México' : 'Mexico' },
-      {
-        id: 'Latinoamérica',
-        label: lang === 'es' ? 'Latinoamérica' : 'Latin America',
-      },
-      {
-        id: 'Internacional',
-        label: lang === 'es' ? 'Internacional' : 'International',
-      },
-    ],
-    [lang]
-  );
-
-  const filteredMilestones = useMemo(() => {
-    if (regionFilter === 'all') return TOUR_MILESTONES;
-    return TOUR_MILESTONES.filter((item) => item.region === regionFilter);
-  }, [regionFilter]);
-
-  useEffect(() => {
-    if (!filteredMilestones.some((m) => m.id === selectedMilestoneId)) {
-      const first = filteredMilestones[0];
-      if (first) setSelectedMilestoneId(first.id);
-    }
-  }, [filteredMilestones, selectedMilestoneId]);
-
-  const activeMilestone =
-    filteredMilestones.find((m) => m.id === selectedMilestoneId) ??
-    filteredMilestones[0] ??
-    TOUR_MILESTONES[0];
-
-  const activeGeo =
-    TOUR_GEO_VISUALS[activeMilestone.id] ?? TOUR_GEO_VISUALS['madrid-metropolitano-2026'];
-
-  const atlasStops: AtlasStop[] = useMemo(
-    () =>
-      filteredMilestones.map((m) => {
-        const geo = TOUR_GEO_VISUALS[m.id] ?? TOUR_GEO_VISUALS['madrid-metropolitano-2026'];
-        return {
-          id: m.id,
-          lon: geo.lon,
-          lat: geo.lat,
-          coordsLabel: geo.coords,
-          shortLabel: geo.shortLabel,
-          venueLabel: localizeVenue(m.venue, lang),
-          locationLabel: localizeTourLocation(m, lang),
-        };
-      }),
-    [filteredMilestones, lang]
   );
 
   return (
@@ -654,57 +462,8 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
           </motion.div>
         </figure>
 
-        {/* Subtle Monochrome Stage Silhouette Interlude (mix-blend-multiply ink print on white canvas) */}
-        <div
-          ref={micStudyRef}
-          className="mt-16 lg:mt-24 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-14 items-center"
-        >
-          <div className="min-w-0 max-w-xl">
-            <p
-              className="m-0 font-serif-editorial italic leading-[1.18] tracking-[-0.015em] text-[var(--page-ink)]"
-              style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.65rem)' }}
-            >
-              {lang === 'es'
-                ? 'Una sola voz al micrófono, multiplicada por decenas de miles de gargantas en cada estadio.'
-                : 'One voice at the microphone, multiplied by tens of thousands across every arena.'}
-            </p>
-            <p className="m-0 mt-3 text-sm text-[var(--page-ink-muted)]">
-              {lang === 'es'
-                ? 'Desliza para ver cómo crecen las cifras verificadas de su trayectoria.'
-                : 'Scroll to watch the verified milestones of his career unfold.'}
-            </p>
-          </div>
-
-          <motion.figure
-            style={{ y: micSilhouetteY, scale: micSilhouetteScale }}
-            className="m-0 w-[210px] sm:w-[255px] lg:w-[295px] mx-auto md:mx-0 shrink-0 will-change-transform"
-          >
-            <div
-              className="overflow-hidden"
-              style={{
-                maskImage:
-                  'linear-gradient(to top, transparent 0%, black 16%, black 92%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to top, transparent 0%, black 16%, black 92%, transparent 100%)',
-              }}
-            >
-              <img
-                src="/images/user/rels-silhouette-mic.png"
-                alt={
-                  lang === 'es'
-                    ? 'Silueta monocromática de Rels B de pie frente al micrófono'
-                    : 'Monochrome silhouette of Rels B standing at the microphone'
-                }
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto block mix-blend-multiply grayscale contrast-125 select-none"
-              />
-            </div>
-          </motion.figure>
-        </div>
-
         {/* Neue Montreal-Inspired Swiss Kinetic Achievements Ledger (Variable Fonts + Scroll Counters 0 -> N) */}
-        <div className="mt-10 lg:mt-14 border-t border-[var(--page-border-strong)]">
+        <div className="mt-16 lg:mt-24 border-t border-[var(--page-border-strong)]">
           {ACHIEVEMENTS.map((item, idx) => (
             <KineticAchievementRow
               key={item.id}
@@ -714,194 +473,6 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
               prefersReduced={prefersReducedMotion}
             />
           ))}
-        </div>
-
-        {/* Interactive Swiss Monochrome "Mapa de Noches Memorables" */}
-        <div className="mt-20 lg:mt-28 pt-14 border-t border-[var(--page-border-strong)]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10">
-            <div className="min-w-0">
-              <h3
-                className="m-0 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--page-ink)] min-w-0 break-words"
-                style={{ overflowWrap: 'break-word' }}
-              >
-                {UI_COPY.achievements.tourLedgerHeading[lang]}
-              </h3>
-              <p className="m-0 mt-2.5 text-sm sm:text-base text-[var(--page-ink-secondary)] max-w-xl">
-                {lang === 'es'
-                  ? 'Selecciona una parada o explora los puntos del mapa para recorrer la ruta desde Palma de Mallorca hasta los grandes estadios de España y América.'
-                  : 'Select a stop or tap any coordinate pin to trace the route from Palma de Mallorca to iconic stadiums across Spain and the Americas.'}
-              </p>
-            </div>
-
-            {/* Pure Monochrome Architectural Underline Region Tabs */}
-            <div
-              role="tablist"
-              aria-label={
-                lang === 'es'
-                  ? 'Filtrar conciertos por región'
-                  : 'Filter concert milestones by region'
-              }
-              className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 border-b border-[var(--page-border)]"
-            >
-              {regionTabs.map((tab) => {
-                const isActive = regionFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setRegionFilter(tab.id)}
-                    className={`relative min-h-[44px] py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--page-ink)] ${
-                      isActive
-                        ? 'text-[var(--page-ink)]'
-                        : 'text-[var(--page-ink-muted)] hover:text-[var(--page-ink)]'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="tour-region-underline"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 420, damping: 34 }
-                        }
-                        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--page-ink)]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 2-Column Monochrome Atlas Layout (Sticky Dotted World Atlas + Live Concert Photo | Interactive Stop Ledger) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-10 lg:gap-14 items-start">
-            <div className="lg:sticky lg:top-28 flex flex-col gap-6 min-w-0">
-              {/* Precision Dotted Halftone Transatlantic World Atlas */}
-              <MonochromeTourAtlas
-                stops={atlasStops}
-                activeStopId={activeMilestone.id}
-                onSelectStop={setSelectedMilestoneId}
-                lang={lang}
-                prefersReducedMotion={prefersReducedMotion}
-              />
-
-              {/* Borderless Cross-Fading Real Concert Photo */}
-              <figure className="m-0">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--page-border)] bg-[var(--bg-obsidian)]">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={activeMilestone.id}
-                      src={activeGeo.image}
-                      alt={`${localizeVenue(activeMilestone.venue, lang)} — ${localizeTourLocation(activeMilestone, lang)}`}
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-                      transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EASE_EXPO }}
-                      className="w-full h-full object-cover"
-                      style={{ objectPosition: activeGeo.objectPosition }}
-                    />
-                  </AnimatePresence>
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
-                    style={{
-                      background:
-                        'linear-gradient(to top, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.48) 55%, transparent 100%)',
-                    }}
-                  />
-
-                  <figcaption className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="m-0 font-display font-bold text-base sm:text-lg text-[var(--ink-primary)] truncate">
-                        {localizeVenue(activeMilestone.venue, lang)}
-                      </p>
-                      <p className="m-0 text-xs text-[var(--ink-secondary)] truncate">
-                        {localizeTourLocation(activeMilestone, lang)}
-                      </p>
-                    </div>
-                    <span className="text-xs tabular-nums text-[var(--ink-primary)] shrink-0">
-                      {activeMilestone.dateLabel[lang]}
-                    </span>
-                  </figcaption>
-                </div>
-              </figure>
-            </div>
-
-            {/* Right Column: Interactive Pure Monochrome Hairline Stop Index */}
-            <div className="border-t border-[var(--page-border-strong)] min-w-0">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {filteredMilestones.map((milestone) => {
-                  const isSelected = milestone.id === activeMilestone.id;
-                  return (
-                    <motion.button
-                      key={milestone.id}
-                      type="button"
-                      layout={!prefersReducedMotion}
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : 0.32,
-                        ease: EASE_EXPO,
-                      }}
-                      onClick={() => setSelectedMilestoneId(milestone.id)}
-                      onMouseEnter={() => setSelectedMilestoneId(milestone.id)}
-                      onFocus={() => setSelectedMilestoneId(milestone.id)}
-                      aria-pressed={isSelected}
-                      className={`w-full text-left py-5 sm:py-6 px-3 sm:px-4 border-b border-[var(--page-border)] transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
-                        isSelected
-                          ? 'bg-[var(--page-ink)] text-[var(--page-bg)]'
-                          : 'bg-transparent text-[var(--page-ink)] hover:bg-[var(--page-surface)]'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span
-                          className={`tabular-nums text-xs font-semibold ${
-                            isSelected ? 'opacity-80' : 'text-[var(--page-ink-muted)]'
-                          }`}
-                        >
-                          {milestone.dateLabel[lang]}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-xs ${
-                            isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
-                          }`}
-                        >
-                          <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                          <span>{localizeTourLocation(milestone, lang)}</span>
-                        </span>
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="m-0 font-display font-bold text-lg sm:text-xl leading-snug break-words">
-                          {localizeVenue(milestone.venue, lang)}
-                        </p>
-                        <p
-                          className={`m-0 mt-0.5 font-serif-editorial italic text-base leading-snug ${
-                            isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
-                          }`}
-                        >
-                          {localizeTourName(milestone.tourName, lang)}
-                        </p>
-                      </div>
-
-                      <p
-                        className={`m-0 text-sm leading-relaxed ${
-                          isSelected ? 'opacity-85' : 'text-[var(--page-ink-secondary)]'
-                        }`}
-                      >
-                        {milestone.highlight[lang]}
-                      </p>
-                    </motion.button>
-                  );
-                })}
-              </AnimatePresence>
-            </div>
-          </div>
         </div>
       </div>
     </section>
