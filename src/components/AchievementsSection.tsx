@@ -176,11 +176,13 @@ function ScrollScrubbedText({
 function KineticAchievementRow({
   item,
   index,
+  isLast,
   lang,
   prefersReduced,
 }: {
   item: AchievementItem;
   index: number;
+  isLast: boolean;
   lang: Lang;
   prefersReduced: boolean;
 }) {
@@ -248,7 +250,7 @@ function KineticAchievementRow({
   return (
     <article
       ref={rowRef}
-      className="py-12 sm:py-16 lg:py-20 border-b border-white/20 overflow-x-clip"
+      className={`py-12 sm:py-16 lg:py-20 ${isLast ? '' : 'border-b border-white/12'} overflow-x-clip`}
     >
       {/* Top Monumental Variable-Weight Scroll Counter Band */}
       <div
@@ -347,13 +349,7 @@ function KineticAchievementRow({
 
 export function AchievementsSection({ lang }: { lang: Lang }) {
   const prefersReducedMotion = false;
-  const stageRef = useRef<HTMLDivElement>(null);
-  const ledgerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ['start end', 'end start'],
-  });
+  const ledgerRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress: ledgerProgress } = useScroll({
     target: ledgerRef,
@@ -364,177 +360,95 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   const stageVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [1, 0]);
   const crowdVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [0, 1]);
 
-  // Scroll-scrubbed theater aperture reveal on "A NEW ★ STAR" live stadium photo
-  const stageClipPath = useTransform(
-    scrollYProgress,
-    [0.04, 0.34],
-    prefersReducedMotion
-      ? ['inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)']
-      : ['inset(8% 5% 8% 5%)', 'inset(0% 0% 0% 0%)']
+  // Kinetic Neue Montreal variable weight & horizontal drift for the unified section heading
+  const headingX = useTransform(
+    ledgerProgress,
+    [0, 0.22],
+    prefersReducedMotion ? [0, 0] : [-18, 20]
   );
 
-  const stageScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [1, 1] : [1.1, 1.01]
-  );
-
-  const stageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['-4%', '4%']
-  );
-
-  const overlayHeadingX = useTransform(
-    scrollYProgress,
-    [0.08, 0.85],
-    prefersReducedMotion ? [0, 0] : [-28, 24]
-  );
-
-  const overlayHeadingWeight = useTransform(
-    scrollYProgress,
-    [0.06, 0.45],
+  const headingWeight = useTransform(
+    ledgerProgress,
+    [0, 0.16],
     prefersReducedMotion ? [800, 800] : [400, 800]
   );
-  const overlayHeadingVariation = useTransform(
-    overlayHeadingWeight,
+  const headingVariation = useTransform(
+    headingWeight,
     (w) => `'wght' ${Math.round(w)}`
-  );
-
-  const overlayIntroX = useTransform(
-    scrollYProgress,
-    [0.08, 0.85],
-    prefersReducedMotion ? [0, 0] : [18, -14]
   );
 
   return (
     <section
       id="hazanas"
-      data-theme="light"
-      data-nav-theme="light"
-      className="relative bg-transparent text-[var(--page-ink)] py-20 lg:py-28"
+      ref={ledgerRef}
+      data-theme="dark"
+      data-nav-theme="dark"
+      className="relative bg-[#050505] text-[#ffffff]"
     >
-      <div className="site-container relative z-10">
-        {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo */}
-        <figure ref={stageRef} className="m-0">
-          <motion.div
-            style={{ clipPath: stageClipPath }}
-            className="group relative w-full overflow-hidden min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] border border-[var(--page-border)] bg-[var(--bg-obsidian)] will-change-transform"
-          >
-            <motion.div
-              style={{ scale: stageScale, y: stageY }}
-              className="absolute -inset-y-8 inset-x-0 will-change-transform"
-            >
-              <ScrollAwareLoopVideo
-                src="/videos/achievements-stage-loop.mp4"
-                poster="/videos/achievements-stage-poster.jpg"
-                ariaLabel={
-                  lang === 'es'
-                    ? 'Video en directo del A New Star World Tour de Rels B'
-                    : 'Live video from Rels B A New Star World Tour'
-                }
-                className={`w-full h-full object-cover object-center ${
-                  prefersReducedMotion
-                    ? ''
-                    : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
-                }`}
-              />
-            </motion.div>
+      {/* Pinned Full-Bleed Dual Concert Video Backdrop */}
+      <div
+        aria-hidden="true"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden pointer-events-none"
+      >
+        <motion.div
+          style={{ opacity: stageVideoOpacity }}
+          className="absolute inset-0 will-change-[opacity]"
+        >
+          <ScrollAwareLoopVideo
+            src="/videos/achievements-stage-loop.mp4"
+            poster="/videos/achievements-stage-poster.jpg"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
 
-            {/* Pure Black legibility scrim */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(to top, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.72) 34%, rgba(5,5,5,0.18) 64%, transparent 100%)',
-              }}
-            />
+        <motion.div
+          style={{ opacity: crowdVideoOpacity }}
+          className="absolute inset-0 will-change-[opacity]"
+        >
+          <ScrollAwareLoopVideo
+            src="/videos/achievements-crowd-loop.mp4"
+            poster="/videos/achievements-crowd-poster.jpg"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
 
-            {/* Overlay Display Heading with Variable Weight & Horizontal Drift */}
-            <div className="relative z-10 flex flex-col justify-end min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] p-6 sm:p-10 lg:p-14">
-              <div className="max-w-3xl min-w-0 overflow-hidden">
-                <motion.h2
-                  style={{
-                    x: overlayHeadingX,
-                    fontVariationSettings: overlayHeadingVariation,
-                    fontSize: 'clamp(2.2rem, 5vw, 4.35rem)',
-                    overflowWrap: 'break-word',
-                  }}
-                  className="font-display tracking-[-0.03em] leading-[1.0] text-[var(--ink-primary)] min-w-0 break-words will-change-transform"
-                >
-                  {UI_COPY.achievements.heading[lang]}
-                </motion.h2>
-                <motion.p
-                  style={{ x: overlayIntroX }}
-                  className="mt-4 max-w-2xl text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed will-change-transform"
-                >
-                  {UI_COPY.achievements.intro[lang]}
-                </motion.p>
-              </div>
-            </div>
-          </motion.div>
-        </figure>
-
-        {/* Full-Bleed Dual-Video Cinema Backdrop Behind Scrolling Achievements Ledger */}
+        {/* Seamless dark cinema vignette melting invisibly into Discografía above and Colaboraciones below */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #050505 0%, rgba(5,5,5,0.58) 16%, rgba(5,5,5,0.6) 84%, #050505 100%)',
+          }}
+        />
       </div>
 
-      <div
-        id="hazanas-cinema"
-        ref={ledgerRef}
-        data-nav-theme="dark"
-        className="relative mt-16 lg:mt-24 bg-[#050505] text-[#ffffff]"
-      >
-        {/* Pinned Full-Color Dual Concert Video Layer */}
-        <div
-          aria-hidden="true"
-          className="sticky top-0 h-[100svh] w-full overflow-hidden pointer-events-none"
-        >
-          <motion.div
-            style={{ opacity: stageVideoOpacity }}
-            className="absolute inset-0 will-change-[opacity]"
-          >
-            <ScrollAwareLoopVideo
-              src="/videos/achievements-stage-loop.mp4"
-              poster="/videos/achievements-stage-poster.jpg"
-              className="w-full h-full object-cover object-center"
-            />
-          </motion.div>
-
-          <motion.div
-            style={{ opacity: crowdVideoOpacity }}
-            className="absolute inset-0 will-change-[opacity]"
-          >
-            <ScrollAwareLoopVideo
-              src="/videos/achievements-crowd-loop.mp4"
-              poster="/videos/achievements-crowd-poster.jpg"
-              className="w-full h-full object-cover object-center"
-            />
-          </motion.div>
-
-          {/* Clean dark cinema scrim guaranteeing >10:1 AAA contrast on white kinetic figures */}
-          <div
-            className="absolute inset-0"
+      {/* Unified Scrolling Foreground: Monumental Heading + 6 Kinetic Achievement Counters */}
+      <div className="relative z-10 -mt-[100svh] pt-28 sm:pt-36 lg:pt-40 pb-24 site-container overflow-x-clip">
+        <div className="max-w-4xl min-w-0">
+          <motion.h2
             style={{
-              background:
-                'linear-gradient(180deg, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.6) 18%, rgba(5,5,5,0.62) 82%, rgba(5,5,5,0.86) 100%)',
+              x: headingX,
+              fontVariationSettings: headingVariation,
+              fontSize: 'clamp(2.35rem, 5.4vw, 4.75rem)',
+              overflowWrap: 'break-word',
             }}
-          />
+            className="m-0 font-display tracking-[-0.032em] leading-[0.98] text-[#ffffff] min-w-0 break-words will-change-transform"
+          >
+            {UI_COPY.achievements.heading[lang]}
+          </motion.h2>
         </div>
 
-        {/* Scrolling Achievements Ledger Overlaid Cleanly Above the Pinned Videos */}
-        <div className="relative z-10 -mt-[100svh] pt-16 pb-24 site-container">
-          <div className="border-t border-white/20">
-            {ACHIEVEMENTS.map((item, idx) => (
-              <KineticAchievementRow
-                key={item.id}
-                item={item}
-                index={idx}
-                lang={lang}
-                prefersReduced={prefersReducedMotion}
-              />
-            ))}
-          </div>
+        <div className="mt-14 sm:mt-20">
+          {ACHIEVEMENTS.map((item, idx) => (
+            <KineticAchievementRow
+              key={item.id}
+              item={item}
+              index={idx}
+              isLast={idx === ACHIEVEMENTS.length - 1}
+              lang={lang}
+              prefersReduced={prefersReducedMotion}
+            />
+          ))}
         </div>
       </div>
     </section>

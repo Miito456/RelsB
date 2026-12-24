@@ -751,10 +751,7 @@ export function DiscographyChronology({
       className="relative bg-transparent"
     >
       {/* Editorial Intro Header */}
-      <div
-        className="site-container relative z-10 pt-20 pb-12 lg:pt-24 lg:pb-14 border-b"
-        style={{ borderColor: 'var(--page-border)' }}
-      >
+      <div className="site-container relative z-10 pt-20 pb-12 lg:pt-24 lg:pb-14">
         <div className="min-w-0">
           <p className="font-serif-editorial italic text-xl sm:text-2xl tabular-nums text-[var(--page-ink-secondary)]">
             2014 — 2026

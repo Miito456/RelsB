@@ -67,21 +67,17 @@ export function Navbar({
   const navBg = !scrolled
     ? 'transparent'
     : isLightSection
-      ? 'rgba(255, 255, 255, 0.94)'
-      : 'rgba(5, 5, 5, 0.92)';
-  const navBorder = !scrolled
-    ? 'transparent'
-    : isLightSection
-      ? 'var(--border-dark-subtle)'
-      : 'var(--border-subtle)';
+      ? 'rgba(255, 255, 255, 0.14)'
+      : 'rgba(5, 5, 5, 0.16)';
 
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 era-morph"
       style={{
         backgroundColor: navBg,
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        borderBottom: `1px solid ${navBorder}`,
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(10px)' : 'none',
+        borderBottom: 'none',
       }}
     >
       <motion.div
@@ -93,7 +89,12 @@ export function Navbar({
         }}
       />
 
-      <div className="site-container flex items-center justify-between py-3.5">
+      <div
+        className="site-container flex items-center justify-between py-3.5"
+        style={{
+          textShadow: isLightSection ? 'none' : '0 1px 12px rgba(5, 5, 5, 0.55)',
+        }}
+      >
         <div className="flex items-center gap-3 min-w-0">
           <a
             href="#inicio"
@@ -231,10 +232,11 @@ export function Navbar({
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             aria-label={lang === 'es' ? 'Menú móvil' : 'Mobile menu'}
-            className="lg:hidden border-t era-morph"
+            className="lg:hidden border-t border-white/10 era-morph"
             style={{
-              backgroundColor: 'var(--bg-obsidian)',
-              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'rgba(5, 5, 5, 0.92)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
             }}
           >
             <div className="site-container py-5 flex flex-col gap-2">

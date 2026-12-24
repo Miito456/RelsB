@@ -19,10 +19,7 @@ export function ForbesQuoteSection({ lang }: { lang: Lang }) {
       style={{ color: '#050505' }}
     >
       <div className="site-container relative z-10">
-        <div
-          className="pt-10 lg:pt-14 pb-10 lg:pb-14 border-t border-b grid grid-cols-1 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] gap-10 lg:gap-16 items-center"
-          style={{ borderColor: 'var(--page-border)' }}
-        >
+        <div className="py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] gap-10 lg:gap-16 items-center">
           {/* Real Forbes Spain Cover Photo with Kinetic Aperture & Magnetic Hover */}
           <figure className="m-0 min-w-0 w-full max-w-[400px]">
             <KineticImageFrame

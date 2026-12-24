@@ -358,34 +358,15 @@ export default function App() {
           />
         </SectionBubbleReveal>
 
-        {/* ACT III -> IV CUT: Dark (#050505) -> Light (#ffffff) Organic Bubble Reveal */}
-        <SectionBubbleReveal
-          fromTheme="dark"
-          theme="light"
-          originX="64%"
-          originY="2%"
-          gooey
-          parallaxScale={0.96}
-        >
-          <AchievementsSection lang={lang} />
-        </SectionBubbleReveal>
+        {/* ACT III -> IV -> V: Seamless dark cinema flow (Discografía -> Hazañas -> Colaboraciones) */}
+        <AchievementsSection lang={lang} />
 
-        {/* ACT IV -> V CUT: Light (#ffffff) -> Dark (#050505) Organic Bubble Reveal */}
-        <SectionBubbleReveal
-          fromTheme="light"
-          theme="dark"
-          originX="50%"
-          originY="2%"
-          gooey
-          parallaxScale={0.96}
-        >
-          <CollaboratorsSection
-            lang={lang}
-            playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
-            playProgress={player.progress}
-            onPlayTrack={handlePlayEssentialTrack}
-          />
-        </SectionBubbleReveal>
+        <CollaboratorsSection
+          lang={lang}
+          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+          playProgress={player.progress}
+          onPlayTrack={handlePlayEssentialTrack}
+        />
 
         {/* ACT V -> VI CUT: Dark (#050505) -> Light (#ffffff) Forbes Editorial Closing Quote */}
         <SectionBubbleReveal

@@ -137,6 +137,7 @@
   position: relative;
   overflow-x: clip;
   isolation: isolate;
+  margin-top: -1px;
 }
 
 .bubble-reveal-clip {
