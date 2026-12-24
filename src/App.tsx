@@ -28,12 +28,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SECTION_IDS = [
   'inicio',
+  'tour',
+  'tienda',
   'biografia',
   'discografia',
   'hazanas',
   'colaboraciones',
-  'tour',
-  'tienda',
   'forbes',
   'cierre',
 ];
@@ -327,7 +327,31 @@ export default function App() {
         {/* ACT I (DARK #050505): Full-bleed HD concert opening */}
         <ConcertHeroSection lang={lang} />
 
-        {/* ACT I -> II CUT: Dark (#050505) -> Light (#ffffff) Organic Bubble Reveal */}
+        {/* ACT I -> II CUT: Dark (#050505) -> Light (#ffffff) Official Tour Schedule */}
+        <SectionBubbleReveal
+          fromTheme="dark"
+          theme="light"
+          originX="50%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <TourSection lang={lang} />
+        </SectionBubbleReveal>
+
+        {/* ACT II -> III CUT: Light (#ffffff) -> Dark (#050505) Official Flakk Team Store */}
+        <SectionBubbleReveal
+          fromTheme="light"
+          theme="dark"
+          originX="40%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <ShopSection lang={lang} />
+        </SectionBubbleReveal>
+
+        {/* ACT III -> IV CUT: Dark (#050505) -> Light (#ffffff) Biography */}
         <SectionBubbleReveal
           fromTheme="dark"
           theme="light"
@@ -339,7 +363,7 @@ export default function App() {
           <BiographySection lang={lang} />
         </SectionBubbleReveal>
 
-        {/* ACT II -> III CUT: Light (#ffffff) -> Dark (#050505) Organic Bubble Reveal */}
+        {/* ACT IV -> V CUT: Light (#ffffff) -> Dark (#050505) Discography Chronology */}
         <SectionBubbleReveal
           fromTheme="light"
           theme="dark"
@@ -362,7 +386,7 @@ export default function App() {
           />
         </SectionBubbleReveal>
 
-        {/* ACT III -> IV -> V: Seamless dark cinema flow (Discografía -> Hazañas -> Colaboraciones) */}
+        {/* Seamless dark cinema flow: Discografía -> Hazañas -> Colaboraciones */}
         <AchievementsSection lang={lang} />
 
         <CollaboratorsSection
@@ -371,30 +395,6 @@ export default function App() {
           playProgress={player.progress}
           onPlayTrack={handlePlayEssentialTrack}
         />
-
-        {/* ACT V -> VI CUT: Dark (#050505) -> Light (#ffffff) Official Tour Schedule */}
-        <SectionBubbleReveal
-          fromTheme="dark"
-          theme="light"
-          originX="60%"
-          originY="2%"
-          gooey
-          parallaxScale={0.96}
-        >
-          <TourSection lang={lang} />
-        </SectionBubbleReveal>
-
-        {/* ACT VI -> VII CUT: Light (#ffffff) -> Dark (#050505) Official Flakk Team Store */}
-        <SectionBubbleReveal
-          fromTheme="light"
-          theme="dark"
-          originX="40%"
-          originY="2%"
-          gooey
-          parallaxScale={0.96}
-        >
-          <ShopSection lang={lang} />
-        </SectionBubbleReveal>
 
         {/* ACT VII -> VIII CUT: Dark (#050505) -> Light (#ffffff) Forbes Editorial Closing Quote */}
         <SectionBubbleReveal

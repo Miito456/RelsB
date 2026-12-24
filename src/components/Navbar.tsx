@@ -15,12 +15,12 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
+  { id: 'tour', key: 'tour' as const },
+  { id: 'tienda', key: 'shop' as const },
   { id: 'biografia', key: 'origins' as const },
   { id: 'discografia', key: 'chronology' as const },
   { id: 'hazanas', key: 'achievements' as const },
   { id: 'colaboraciones', key: 'collaborators' as const },
-  { id: 'tour', key: 'tour' as const },
-  { id: 'tienda', key: 'shop' as const },
 ];
 
 export function Navbar({
