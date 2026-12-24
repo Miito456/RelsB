@@ -19,6 +19,8 @@ const NAV_ITEMS = [
   { id: 'discografia', key: 'chronology' as const },
   { id: 'hazanas', key: 'achievements' as const },
   { id: 'colaboraciones', key: 'collaborators' as const },
+  { id: 'tour', key: 'tour' as const },
+  { id: 'tienda', key: 'shop' as const },
 ];
 
 export function Navbar({
@@ -132,10 +134,10 @@ export function Navbar({
           )}
         </div>
 
-        {/* Clean 4-Chapter Desktop Navigation */}
+        {/* Clean 6-Chapter Desktop Navigation */}
         <nav
           aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}
-          className="hidden lg:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-6 xl:gap-8"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;

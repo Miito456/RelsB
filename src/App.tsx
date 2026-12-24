@@ -17,6 +17,8 @@ import { BiographySection } from './components/BiographySection';
 import { DiscographyChronology } from './components/DiscographyChronology';
 import { AchievementsSection } from './components/AchievementsSection';
 import { CollaboratorsSection } from './components/CollaboratorsSection';
+import { TourSection } from './components/TourSection';
+import { ShopSection } from './components/ShopSection';
 import { ForbesQuoteSection } from './components/ForbesQuoteSection';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
@@ -30,6 +32,8 @@ const SECTION_IDS = [
   'discografia',
   'hazanas',
   'colaboraciones',
+  'tour',
+  'tienda',
   'forbes',
   'cierre',
 ];
@@ -368,7 +372,31 @@ export default function App() {
           onPlayTrack={handlePlayEssentialTrack}
         />
 
-        {/* ACT V -> VI CUT: Dark (#050505) -> Light (#ffffff) Forbes Editorial Closing Quote */}
+        {/* ACT V -> VI CUT: Dark (#050505) -> Light (#ffffff) Official Tour Schedule */}
+        <SectionBubbleReveal
+          fromTheme="dark"
+          theme="light"
+          originX="60%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <TourSection lang={lang} />
+        </SectionBubbleReveal>
+
+        {/* ACT VI -> VII CUT: Light (#ffffff) -> Dark (#050505) Official Flakk Team Store */}
+        <SectionBubbleReveal
+          fromTheme="light"
+          theme="dark"
+          originX="40%"
+          originY="2%"
+          gooey
+          parallaxScale={0.96}
+        >
+          <ShopSection lang={lang} />
+        </SectionBubbleReveal>
+
+        {/* ACT VII -> VIII CUT: Dark (#050505) -> Light (#ffffff) Forbes Editorial Closing Quote */}
         <SectionBubbleReveal
           fromTheme="dark"
           theme="light"

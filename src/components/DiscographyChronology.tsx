@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { Loader2, Pause, Play, RotateCw, Volume2 } from 'lucide-react';
+import { Loader2, Pause, Play, RotateCw, ShoppingBag, Volume2 } from 'lucide-react';
 
 function SpotifyIcon({ className }: { className?: string }) {
   return (
@@ -27,6 +27,7 @@ function YouTubeIcon({ className }: { className?: string }) {
 }
 import {
   CHRONOLOGICAL_DISCOGRAPHY,
+  OFFICIAL_SHOP_ITEMS,
   UI_COPY,
   type AlbumItem,
   type Lang,
@@ -619,6 +620,32 @@ function AlbumSlide({
               >
                 <YouTubeIcon className="w-5 h-5" />
               </a>
+
+              {(() => {
+                const vinyl = OFFICIAL_SHOP_ITEMS.find((s) => s.albumId === album.id);
+                if (!vinyl) return null;
+                return (
+                  <a
+                    href={vinyl.buyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={
+                      lang === 'es'
+                        ? `Comprar vinilo oficial — ${album.title}`
+                        : `Buy official vinyl — ${album.title}`
+                    }
+                    title={
+                      lang === 'es'
+                        ? `Comprar vinilo — ${album.title}`
+                        : `Buy vinyl — ${album.title}`
+                    }
+                    className="w-12 h-12 rounded-full inline-flex items-center justify-center border border-white/25 text-[var(--ink-primary)] hover:border-white hover:bg-white/10 transition-colors duration-200"
+                  >
+                    <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+                );
+              })()}
             </div>
           </div>
         </div>
