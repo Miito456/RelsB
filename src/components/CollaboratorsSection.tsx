@@ -17,7 +17,6 @@ import {
 } from '../data/artistData';
 import {
   MaskedKineticHeading,
-  ScrollAppearText,
 } from './EditorialMotion';
 import { ScrollAwareLoopVideo } from './ScrollAwareLoopVideo';
 
@@ -287,11 +286,6 @@ export function CollaboratorsSection({
                 overflowWrap: 'break-word',
               }}
             />
-            <ScrollAppearText shiftY={18}>
-              <p className="mt-4 text-base sm:text-lg text-[var(--page-ink-secondary)] leading-relaxed">
-                {UI_COPY.collaborators.intro[lang]}
-              </p>
-            </ScrollAppearText>
           </div>
 
           <div
