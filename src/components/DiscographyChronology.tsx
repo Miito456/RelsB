@@ -591,20 +591,25 @@ function AlbumSlide({
                 )}
               </button>
 
-              <a
-                href={`https://open.spotify.com/search/${encodeURIComponent(album.spotifyQuery)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={isActive ? 0 : -1}
-                aria-label={`Spotify — ${album.title}`}
-                title={`Spotify — ${album.title}`}
-                className="w-12 h-12 rounded-full inline-flex items-center justify-center border border-white/25 text-[var(--ink-primary)] hover:border-white hover:bg-white/10 transition-colors duration-200"
-              >
-                <SpotifyIcon className="w-5 h-5" />
-              </a>
+              {!album.hideSpotify && (
+                <a
+                  href={`https://open.spotify.com/search/${encodeURIComponent(album.spotifyQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isActive ? 0 : -1}
+                  aria-label={`Spotify — ${album.title}`}
+                  title={`Spotify — ${album.title}`}
+                  className="w-12 h-12 rounded-full inline-flex items-center justify-center border border-white/25 text-[var(--ink-primary)] hover:border-white hover:bg-white/10 transition-colors duration-200"
+                >
+                  <SpotifyIcon className="w-5 h-5" />
+                </a>
+              )}
 
               <a
-                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(album.youtubeQuery)}`}
+                href={
+                  album.youtubeUrl ??
+                  `https://www.youtube.com/results?search_query=${encodeURIComponent(album.youtubeQuery)}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={isActive ? 0 : -1}

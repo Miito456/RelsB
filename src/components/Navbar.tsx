@@ -41,7 +41,11 @@ export function Navbar({
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => {
+      const isScrolled = window.scrollY > 80;
+      setScrolled(isScrolled);
+      if (!isScrolled) setMobileOpen(false);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -64,20 +68,25 @@ export function Navbar({
 
   const fgPrimary = isLightSection ? 'var(--ink-dark)' : 'var(--ink-primary)';
   const fgSecondary = isLightSection ? 'var(--ink-dark-secondary)' : 'var(--ink-secondary)';
-  const navBg = !scrolled
-    ? 'transparent'
-    : isLightSection
-      ? 'rgba(255, 255, 255, 0.14)'
-      : 'rgba(5, 5, 5, 0.16)';
+  const navBg = isLightSection
+    ? 'rgba(255, 255, 255, 0.14)'
+    : 'rgba(5, 5, 5, 0.16)';
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 era-morph"
+      aria-hidden={!scrolled}
+      className="fixed top-0 left-0 right-0 z-50"
       style={{
         backgroundColor: navBg,
         backdropFilter: scrolled ? 'blur(10px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(10px)' : 'none',
         borderBottom: 'none',
+        transform: scrolled ? 'translateY(0)' : 'translateY(-100%)',
+        opacity: scrolled ? 1 : 0,
+        pointerEvents: scrolled ? 'auto' : 'none',
+        transitionProperty: 'transform, opacity, background-color, color',
+        transitionDuration: '420ms',
+        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
       <motion.div

@@ -651,31 +651,41 @@ export const ALBUM_TRACKLISTS: Record<string, AlbumTrackEntry[]> = {
                              "previewUrl":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/51/09/cf51099e-db8a-2237-3e73-f7d514746af2/mzaf_885569363631312084.plus.aac.p.m4a"
                          }
                      ],
-    "change-or-die":  [
-                          {
-                              "title":  "Intro",
-                              "duration":  "1:54",
-                              "previewUrl":  ""
-                          },
-                          {
-                              "title":  "Rock You",
-                              "duration":  "3:12",
-                              "previewUrl":  ""
-                          },
-                          {
-                              "title":  "21 Gramos",
-                              "duration":  "3:28",
-                              "previewUrl":  ""
-                          },
-                          {
-                              "title":  "FishBowl (ft. Cráneo)",
-                              "duration":  "3:05",
-                              "previewUrl":  ""
-                          },
-                          {
-                              "title":  "Change or Die (ft. Nelo)",
-                              "duration":  "3:41",
-                              "previewUrl":  ""
-                          }
-                      ]
+        "change-or-die": [
+        {
+            "title": "Intro",
+            "duration": "1:01",
+            "previewUrl": "/audio/change-or-die-01.m4a"
+        },
+        {
+            "title": "Rock You",
+            "duration": "3:17",
+            "previewUrl": "/audio/change-or-die-02.m4a"
+        },
+        {
+            "title": "21 Gramos",
+            "duration": "3:01",
+            "previewUrl": "/audio/change-or-die-03.m4a"
+        },
+        {
+            "title": "On Air (con DJ Flamb)",
+            "duration": "2:39",
+            "previewUrl": "/audio/change-or-die-04.m4a"
+        },
+        {
+            "title": "C'mon Kid",
+            "duration": "3:33",
+            "previewUrl": "/audio/change-or-die-05.m4a"
+        },
+        {
+            "title": "FishBowl (ft. Cráneo)",
+            "duration": "3:02",
+            "previewUrl": "/audio/change-or-die-06.m4a"
+        },
+        {
+            "title": "Change or Die (ft. Nelo)",
+            "duration": "2:53",
+            "previewUrl": "/audio/change-or-die-07.m4a"
+        }
+    ]
 };

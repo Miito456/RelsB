@@ -37,6 +37,8 @@ export interface AlbumItem {
   collaborators: string[];
   spotifyQuery: string;
   youtubeQuery: string;
+  youtubeUrl?: string;
+  hideSpotify?: boolean;
 }
 
 export interface CareerEra {
@@ -744,14 +746,26 @@ export const DISCOGRAPHY: AlbumItem[] = [
     mood: 'boomBap',
     moodLabel: { es: 'Rap lo-fi y boom bap noventero', en: 'Lo-fi rap and 90s boom bap' },
     coverImage: '/images/albums/change-or-die.jpg',
+    previewTrack: 'Rock You',
+    previewUrl: '/audio/change-or-die-02.m4a',
     summary: {
       es: 'Su carta de presentación formal al micrófono tras sus años iniciales como productor en Palma de Mallorca. Boom bap crudo que encendió su camino en la escena underground.',
       en: 'His formal debut behind the mic after early years producing in Palma de Mallorca—raw 90s boom bap that sparked his underground rise.',
     },
-    keyTracks: ['Intro', 'Rock You', '21 Gramos', 'FishBowl (ft. Cráneo)', 'Change or Die (ft. Nelo)'],
-    collaborators: ['Cráneo', 'Nelo'],
+    keyTracks: [
+      'Intro',
+      'Rock You',
+      '21 Gramos',
+      'On Air (con DJ Flamb)',
+      "C'mon Kid",
+      'FishBowl (ft. Cráneo)',
+      'Change or Die (ft. Nelo)',
+    ],
+    collaborators: ['Cráneo', 'Nelo', 'DJ Flamb'],
     spotifyQuery: 'Rels B Change or Die',
     youtubeQuery: 'Rels B Change or Die',
+    youtubeUrl: 'https://www.youtube.com/watch?v=p4XzejKkCmE',
+    hideSpotify: true,
   },
 ];
 

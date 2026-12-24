@@ -4,6 +4,7 @@ import {
   motion,
   useScroll,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import { ArrowUpRight, Music2, Pause, Play } from 'lucide-react';
 import {
@@ -114,6 +115,70 @@ const ESSENTIAL_TRACK_DOSSIER: Record<string, TrackDossier> = {
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+interface FloatingClipSpec {
+  id: string;
+  src: string;
+  poster: string;
+  posClass: string;
+  widthClass: string;
+  aspectClass: string;
+  yRange: [number, number];
+  rotateRange: [number, number];
+}
+
+// 21-clip dense ambient collage spanning 1% -> 89% across left, center-offset & right lanes
+const COLLAB_FLOATING_VIDEOS: FloatingClipSpec[] = [
+  { id: 'tt-01', src: '/videos/collab-tt-01.mp4', poster: '/videos/collab-tt-01-poster.jpg', posClass: 'top-[1%] left-[1%] lg:left-[2%]', widthClass: 'w-[125px] sm:w-[150px] lg:w-[175px]', aspectClass: 'aspect-[9/16]', yRange: [-55, 70], rotateRange: [-2.2, 1.4] },
+  { id: 'studio', src: '/videos/collab-studio-loop.mp4', poster: '/videos/collab-studio-poster.jpg', posClass: 'top-[2%] right-[2%] lg:right-[3%]', widthClass: 'w-[180px] sm:w-[235px] lg:w-[285px]', aspectClass: 'aspect-[4/3]', yRange: [-70, 85], rotateRange: [-1.4, 1.6] },
+  { id: 'tt-02', src: '/videos/collab-tt-02.mp4', poster: '/videos/collab-tt-02-poster.jpg', posClass: 'top-[6%] left-[30%] lg:left-[34%]', widthClass: 'w-[115px] sm:w-[140px] lg:w-[165px]', aspectClass: 'aspect-[9/16]', yRange: [60, -80], rotateRange: [1.6, -1.8] },
+  { id: 'tt-03', src: '/videos/collab-tt-03.mp4', poster: '/videos/collab-tt-03-poster.jpg', posClass: 'top-[11%] right-[18%] lg:right-[22%]', widthClass: 'w-[120px] sm:w-[148px] lg:w-[175px]', aspectClass: 'aspect-[9/16]', yRange: [-45, 75], rotateRange: [2.0, -1.2] },
+  { id: 'tt-04', src: '/videos/collab-tt-04.mp4', poster: '/videos/collab-tt-04-poster.jpg', posClass: 'top-[16%] left-[6%] lg:left-[10%]', widthClass: 'w-[130px] sm:w-[160px] lg:w-[190px]', aspectClass: 'aspect-[9/16]', yRange: [70, -60], rotateRange: [-1.8, 1.8] },
+  { id: 'tt-05', src: '/videos/collab-tt-05.mp4', poster: '/videos/collab-tt-05-poster.jpg', posClass: 'top-[21%] right-[1%] lg:right-[2%]', widthClass: 'w-[135px] sm:w-[165px] lg:w-[195px]', aspectClass: 'aspect-[9/16]', yRange: [-65, 80], rotateRange: [1.5, -2.0] },
+  { id: 'tt-06', src: '/videos/collab-tt-06.mp4', poster: '/videos/collab-tt-06-poster.jpg', posClass: 'top-[25%] left-[44%] lg:left-[47%]', widthClass: 'w-[115px] sm:w-[145px] lg:w-[170px]', aspectClass: 'aspect-[9/16]', yRange: [55, -75], rotateRange: [-2.0, 1.2] },
+  { id: 'tt-07', src: '/videos/collab-tt-07.mp4', poster: '/videos/collab-tt-07-poster.jpg', posClass: 'top-[30%] left-[1%] lg:left-[3%]', widthClass: 'w-[145px] sm:w-[180px] lg:w-[215px]', aspectClass: 'aspect-square', yRange: [-60, 65], rotateRange: [1.2, -1.6] },
+  { id: 'tt-08', src: '/videos/collab-tt-08.mp4', poster: '/videos/collab-tt-08-poster.jpg', posClass: 'top-[34%] right-[15%] lg:right-[20%]', widthClass: 'w-[125px] sm:w-[155px] lg:w-[182px]', aspectClass: 'aspect-[9/16]', yRange: [80, -70], rotateRange: [-1.5, 2.0] },
+  { id: 'live', src: '/videos/collab-live-loop.mp4', poster: '/videos/collab-live-poster.jpg', posClass: 'top-[40%] left-[12%] lg:left-[18%]', widthClass: 'w-[185px] sm:w-[240px] lg:w-[290px]', aspectClass: 'aspect-video', yRange: [75, -90], rotateRange: [1.6, -1.3] },
+  { id: 'tt-09', src: '/videos/collab-tt-09.mp4', poster: '/videos/collab-tt-09-poster.jpg', posClass: 'top-[44%] right-[2%] lg:right-[4%]', widthClass: 'w-[130px] sm:w-[160px] lg:w-[190px]', aspectClass: 'aspect-[9/16]', yRange: [-75, 65], rotateRange: [-2.1, 1.4] },
+  { id: 'tt-10', src: '/videos/collab-tt-10.mp4', poster: '/videos/collab-tt-10-poster.jpg', posClass: 'top-[49%] left-[2%] lg:left-[4%]', widthClass: 'w-[122px] sm:w-[150px] lg:w-[178px]', aspectClass: 'aspect-[9/16]', yRange: [65, -80], rotateRange: [1.9, -1.5] },
+  { id: 'tt-11', src: '/videos/collab-tt-11.mp4', poster: '/videos/collab-tt-11-poster.jpg', posClass: 'top-[53%] left-[38%] lg:left-[42%]', widthClass: 'w-[120px] sm:w-[148px] lg:w-[172px]', aspectClass: 'aspect-[9/16]', yRange: [-60, 85], rotateRange: [-1.4, 2.0] },
+  { id: 'tt-12', src: '/videos/collab-tt-12.mp4', poster: '/videos/collab-tt-12-poster.jpg', posClass: 'top-[58%] right-[12%] lg:right-[16%]', widthClass: 'w-[135px] sm:w-[170px] lg:w-[205px]', aspectClass: 'aspect-[4/5]', yRange: [70, -65], rotateRange: [1.5, -1.8] },
+  { id: 'tt-13', src: '/videos/collab-tt-13.mp4', poster: '/videos/collab-tt-13-poster.jpg', posClass: 'top-[62%] left-[8%] lg:left-[12%]', widthClass: 'w-[138px] sm:w-[172px] lg:w-[205px]', aspectClass: 'aspect-[3/4]', yRange: [-70, 60], rotateRange: [-1.9, 1.3] },
+  { id: 'tt-14', src: '/videos/collab-tt-14.mp4', poster: '/videos/collab-tt-14-poster.jpg', posClass: 'top-[67%] right-[1%] lg:right-[3%]', widthClass: 'w-[128px] sm:w-[158px] lg:w-[186px]', aspectClass: 'aspect-[9/16]', yRange: [60, -75], rotateRange: [1.4, -2.0] },
+  { id: 'tt-15', src: '/videos/collab-tt-15.mp4', poster: '/videos/collab-tt-15-poster.jpg', posClass: 'top-[71%] left-[32%] lg:left-[38%]', widthClass: 'w-[118px] sm:w-[145px] lg:w-[170px]', aspectClass: 'aspect-[9/16]', yRange: [-55, 80], rotateRange: [-1.6, 1.6] },
+  { id: 'tt-16', src: '/videos/collab-tt-16.mp4', poster: '/videos/collab-tt-16-poster.jpg', posClass: 'top-[76%] left-[2%] lg:left-[4%]', widthClass: 'w-[126px] sm:w-[155px] lg:w-[184px]', aspectClass: 'aspect-[9/16]', yRange: [75, -60], rotateRange: [2.0, -1.2] },
+  { id: 'tt-17', src: '/videos/collab-tt-17.mp4', poster: '/videos/collab-tt-17-poster.jpg', posClass: 'top-[80%] right-[18%] lg:right-[24%]', widthClass: 'w-[124px] sm:w-[152px] lg:w-[180px]', aspectClass: 'aspect-[9/16]', yRange: [-65, 70], rotateRange: [-1.5, 1.9] },
+  { id: 'crowd', src: '/videos/achievements-crowd-loop.mp4', poster: '/videos/achievements-crowd-poster.jpg', posClass: 'top-[85%] left-[12%] lg:left-[20%]', widthClass: 'w-[180px] sm:w-[235px] lg:w-[285px]', aspectClass: 'aspect-video', yRange: [-55, 70], rotateRange: [-1.2, 1.5] },
+  { id: 'tt-18', src: '/videos/collab-tt-18.mp4', poster: '/videos/collab-tt-18-poster.jpg', posClass: 'top-[87%] right-[2%] lg:right-[4%]', widthClass: 'w-[130px] sm:w-[162px] lg:w-[192px]', aspectClass: 'aspect-[9/16]', yRange: [55, -75], rotateRange: [1.6, -1.7] },
+];
+
+function FloatingCollabClip({
+  clip,
+  scrollYProgress,
+}: {
+  clip: FloatingClipSpec;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const y = useTransform(scrollYProgress, [0, 1], clip.yRange);
+  const rotate = useTransform(scrollYProgress, [0, 1], clip.rotateRange);
+
+  return (
+    <motion.div
+      style={{ y, rotate }}
+      className={`absolute ${clip.posClass} ${clip.widthClass} ${clip.aspectClass} rounded-[8px] overflow-hidden opacity-[0.4] lg:opacity-[0.5] will-change-transform`}
+    >
+      <ScrollAwareLoopVideo
+        src={clip.src}
+        poster={clip.poster}
+        className="w-full h-full object-cover object-center"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ boxShadow: 'inset 0 0 32px rgba(5, 5, 5, 0.7)' }}
+      />
+    </motion.div>
+  );
+}
+
 export function CollaboratorsSection({
   lang,
   playingTrackId,
@@ -128,16 +193,6 @@ export function CollaboratorsSection({
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-
-  // Independent scroll parallax for the 3 floating ambient videos behind Colaboraciones
-  const clip1Y = useTransform(scrollYProgress, [0, 1], [-70, 85]);
-  const clip1Rotate = useTransform(scrollYProgress, [0, 1], [-1.5, 1.5]);
-
-  const clip2Y = useTransform(scrollYProgress, [0, 1], [75, -95]);
-  const clip2Rotate = useTransform(scrollYProgress, [0, 1], [1.8, -1.4]);
-
-  const clip3Y = useTransform(scrollYProgress, [0, 1], [-55, 75]);
-  const clip3Rotate = useTransform(scrollYProgress, [0, 1], [-1.2, 1.6]);
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = useMemo(
     () => [
@@ -190,70 +245,33 @@ export function CollaboratorsSection({
       data-nav-theme="dark"
       className="relative bg-[#050505] text-[var(--page-ink)] py-24 lg:py-36 overflow-x-clip"
     >
-      {/* Floating Ambient Parallax Video Layer (pure atmosphere behind z-10 foreground) */}
+      {/* Dense Floating Ambient Parallax Video Collage (21 live collaboration loops behind z-10 content) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* 1. Upper-right — Sunlit Mallorca studio beatmaking */}
-        <motion.div
-          style={{ y: clip1Y, rotate: clip1Rotate }}
-          className="absolute top-[4%] right-[2%] lg:right-[4%] w-[200px] sm:w-[270px] lg:w-[340px] aspect-[4/3] rounded-[8px] overflow-hidden opacity-35 sm:opacity-40 lg:opacity-[0.48] will-change-transform"
-        >
-          <ScrollAwareLoopVideo
-            src="/videos/collab-studio-loop.mp4"
-            poster="/videos/collab-studio-poster.jpg"
-            className="w-full h-full object-cover object-center"
+        {COLLAB_FLOATING_VIDEOS.map((clip) => (
+          <FloatingCollabClip
+            key={clip.id}
+            clip={clip}
+            scrollYProgress={scrollYProgress}
           />
-          <div
-            className="absolute inset-0"
-            style={{ boxShadow: 'inset 0 0 36px rgba(5, 5, 5, 0.65)' }}
-          />
-        </motion.div>
+        ))}
 
-        {/* 2. Mid-left — Arena Monterrey live performance */}
-        <motion.div
-          style={{ y: clip2Y, rotate: clip2Rotate }}
-          className="absolute top-[38%] left-[2%] lg:left-[3%] w-[210px] sm:w-[280px] lg:w-[350px] aspect-video rounded-[8px] overflow-hidden opacity-35 sm:opacity-40 lg:opacity-[0.48] will-change-transform"
-        >
-          <ScrollAwareLoopVideo
-            src="/videos/collab-live-loop.mp4"
-            poster="/videos/collab-live-poster.jpg"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ boxShadow: 'inset 0 0 36px rgba(5, 5, 5, 0.65)' }}
-          />
-        </motion.div>
-
-        {/* 3. Lower-right — Stadium crowd lights */}
-        <motion.div
-          style={{ y: clip3Y, rotate: clip3Rotate }}
-          className="absolute bottom-[10%] right-[3%] lg:right-[5%] w-[200px] sm:w-[270px] lg:w-[340px] aspect-video rounded-[8px] overflow-hidden opacity-35 sm:opacity-40 lg:opacity-[0.48] will-change-transform"
-        >
-          <ScrollAwareLoopVideo
-            src="/videos/achievements-crowd-loop.mp4"
-            poster="/videos/achievements-crowd-poster.jpg"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ boxShadow: 'inset 0 0 36px rgba(5, 5, 5, 0.65)' }}
-          />
-        </motion.div>
-
-        {/* Subtle full-section darkening wash guaranteeing >10:1 text legibility */}
+        {/* Smooth dark readability wash guaranteeing crisp WCAG AA/AAA foreground legibility across the collage */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.22) 22%, rgba(5,5,5,0.24) 78%, rgba(5,5,5,0.6) 100%)',
+              'linear-gradient(180deg, rgba(5,5,5,0.74) 0%, rgba(5,5,5,0.58) 14%, rgba(5,5,5,0.58) 86%, rgba(5,5,5,0.78) 100%)',
           }}
         />
       </div>
 
-      <div className="site-container relative z-10">
+      <div
+        className="site-container relative z-10"
+        style={{ textShadow: '0 2px 16px rgba(5, 5, 5, 0.85)' }}
+      >
         {/* Header + Understated Underline Category Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10">
           <div className="max-w-2xl min-w-0 py-1">
@@ -343,7 +361,7 @@ export function CollaboratorsSection({
                 >
                   {/* Name with full-row inversion */}
                   <div className="flex items-center gap-4 min-w-0">
-                    <span className="tabular-nums text-xs font-medium text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300 shrink-0">
+                    <span className="tabular-nums text-xs font-medium text-[#d4d4d4] group-hover:text-[var(--page-bg)]/75 transition-colors duration-300 shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h3
@@ -361,7 +379,7 @@ export function CollaboratorsSection({
                     <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-snug">
                       {collab.role[lang]}
                     </p>
-                    <p className="m-0 mt-1 text-xs text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300">
+                    <p className="m-0 mt-1 text-xs text-[#cfcfcf] group-hover:text-[var(--page-bg)]/70 transition-colors duration-300">
                       {localizeCategory(collab.category)}
                     </p>
                   </div>
@@ -603,9 +621,7 @@ export function CollaboratorsSection({
                   <span
                     className="hidden lg:block tabular-nums font-display text-sm font-semibold"
                     style={{
-                      color: isPlaying
-                        ? 'var(--page-ink)'
-                        : 'var(--page-ink-muted)',
+                      color: isPlaying ? '#ffffff' : '#d4d4d4',
                     }}
                   >
                     {indexLabel}
@@ -658,7 +674,7 @@ export function CollaboratorsSection({
                   {/* Track title & optional featuring */}
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="lg:hidden tabular-nums font-display text-xs font-semibold text-[var(--page-ink-muted)] shrink-0">
+                      <span className="lg:hidden tabular-nums font-display text-xs font-semibold text-[#d4d4d4] shrink-0">
                         {indexLabel}
                       </span>
                       <p className="m-0 font-display text-lg sm:text-xl font-bold text-[var(--page-ink)] leading-snug truncate">
