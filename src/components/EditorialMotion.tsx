@@ -7,8 +7,6 @@ import {
   useTransform,
 } from 'framer-motion';
 
-const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 /**
  * Crisp single-line vertical slot rolling hover text.
  * Uses the exact same typeface/metrics on primary & clone so there is zero width jump or accent clipping.
@@ -76,8 +74,8 @@ export function ScrollAppearText({
 }
 
 /**
- * Masked word-by-word kinetic heading that slides out of its baseline mask
- * when entering the viewport and gently fades/drifts when exiting.
+ * Scroll-driven editorial kinetic heading that glides cleanly into place
+ * via parent containerRef scrollProgress (never trapped invisible by overflow-hidden + whileInView).
  */
 export function MaskedKineticHeading({
   text,
@@ -90,56 +88,35 @@ export function MaskedKineticHeading({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const prefersReduced = false;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 96%', 'end 10%'],
+    offset: ['start 95%', 'end 10%'],
   });
 
-  const exitOpacity = useTransform(
+  const opacity = useTransform(
     scrollYProgress,
-    [0, 0.16, 0.82, 1],
-    prefersReduced ? [1, 1, 1, 1] : [0.35, 1, 1, 0.18]
+    [0, 0.22, 0.84, 1],
+    [0.2, 1, 1, 0.35]
   );
 
-  const driftY = useTransform(
+  const y = useTransform(
     scrollYProgress,
-    [0, 1],
-    prefersReduced ? [0, 0] : [0, -14]
+    [0, 0.24, 0.84, 1],
+    [28, 0, 0, -14]
   );
 
-  const words = text.split(' ');
   const Tag = as;
 
   return (
     <motion.div
       ref={containerRef}
-      style={{ opacity: exitOpacity, y: driftY }}
+      style={{ opacity, y }}
       className="will-change-transform"
     >
       <Tag className={className} style={style}>
-        {words.map((word, idx) => (
-          <span
-            key={`${word}-${idx}`}
-            className="inline-block overflow-hidden align-bottom py-[0.06em] -my-[0.06em] mr-[0.26em] last:mr-0"
-          >
-            <motion.span
-              className="inline-block will-change-transform"
-              initial={prefersReduced ? false : { y: '108%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.68,
-                delay: prefersReduced ? 0 : Math.min(idx * 0.032, 0.36),
-                ease: EASE_EXPO,
-              }}
-            >
-              {word}
-            </motion.span>
-          </span>
-        ))}
+        {text}
       </Tag>
     </motion.div>
   );

@@ -97,7 +97,6 @@ function AlbumSlide({
   // Subtle 3D "peek / invite to click" tilt window as each album scrolls into center stage
   const peekMidA = start + SLICE * 0.28;
   const peekMidB = start + SLICE * 0.56;
-  const peekEnd = start + SLICE * 0.82;
 
   // 1. Pure GPU Cross-Dissolve Opacity
   const slideOpacity = useTransform(
@@ -136,11 +135,11 @@ function AlbumSlide({
           : ['28px', '0px', '0px', '-24px']
   );
 
-  // 4. Tactile Scroll-Driven 3D Edge-Peek Invitation (teases the back sleeve so the user wants to click!)
+  // 4. Single smooth outward-to-inward 3D entrance settle (no double bounce!)
   const scrollPeekDeg = useTransform(
     scrollYProgress,
-    [start, peekMidA, peekMidB, peekEnd, end],
-    prefersReduced ? [0, 0, 0, 0, 0] : [0, -20, 8, -10, 0]
+    [start, start + SLICE * 0.34],
+    prefersReduced ? [0, 0] : [-18, 0]
   );
 
   // Subtle specular sheen sliding across the LP cover during scroll peek
@@ -747,6 +746,7 @@ export function DiscographyChronology({
     <section
       id="discografia"
       data-theme="dark"
+      data-nav-theme="dark"
       aria-label={UI_COPY.chronology.heading[lang]}
       className="relative bg-transparent"
     >

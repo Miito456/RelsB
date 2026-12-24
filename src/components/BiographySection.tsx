@@ -22,98 +22,77 @@ export function BiographySection({ lang }: { lang: Lang }) {
 
   // -------------------------------------------------------------------------
   // NOTHIN'-INSPIRED SCROLL CHOREOGRAPHY (Desktop >= 1024px)
-  // Phase 1 (0.00 -> 0.16): Giant centered monochrome portrait + opening overlay phrase
-  // Phase 2 (0.12 -> 0.56): Giant photo smoothly shrinks (scale 1.82 -> 1) & docks to right column (x -69% -> 0%)
-  // Phase 3 (0.40 -> 0.72): Left column opens cleanly & unveils Biography heading, hairline & text
-  // Phase 4 (0.72 -> 1.00): Serene editorial reading hold before Discografía bubble reveal
+  // Phase 1 (0.00 -> 0.42): Giant pure monochrome portrait shrinks & docks right
+  // Phase 2 (0.24 -> 0.56): Biography heading, hairline & text reveal cleanly left
+  // Phase 3 (0.56 -> 1.00): Generous calm reading hold (~145svh) before Discografía
   // -------------------------------------------------------------------------
 
-  // Portrait transform: giant centered -> crisp docked right-column portrait
   const portraitScale = useTransform(
     scrollYProgress,
-    [0.08, 0.56],
-    shouldReduceMotion ? [1, 1] : [1.58, 1]
+    [0.05, 0.42],
+    shouldReduceMotion ? [1, 1] : [1.55, 1]
   );
 
   const portraitX = useTransform(
     scrollYProgress,
-    [0.08, 0.56],
+    [0.05, 0.42],
     shouldReduceMotion ? ['0%', '0%'] : ['-69%', '0%']
   );
 
   const portraitRadius = useTransform(
     scrollYProgress,
-    [0.14, 0.54],
+    [0.1, 0.4],
     shouldReduceMotion ? ['4px', '4px'] : ['0px', '4px']
   );
 
-  // Inner image gentle counter-scale so Rels B's face stays centered throughout shrink
   const innerImgScale = useTransform(
     scrollYProgress,
-    [0.08, 0.56],
+    [0.05, 0.42],
     shouldReduceMotion ? [1, 1] : [1.06, 1]
   );
 
-  // Opening manifesto overlay on the giant photo (fades & lifts as photo starts shrinking)
-  const openingOverlayOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.14, 0.28],
-    shouldReduceMotion ? [0, 0, 0] : [1, 0.92, 0]
-  );
-  const openingOverlayY = useTransform(
-    scrollYProgress,
-    [0, 0.28],
-    shouldReduceMotion ? ['0px', '0px'] : ['0px', '-38px']
-  );
-  const openingScrimOpacity = useTransform(
-    scrollYProgress,
-    [0.12, 0.42],
-    shouldReduceMotion ? [0, 0] : [1, 0]
-  );
-
-  // Newly opened Left Biography Column reveals smoothly once the portrait docks to the right
   const bioHeadingOpacity = useTransform(
     scrollYProgress,
-    [0.36, 0.56],
+    [0.24, 0.42],
     shouldReduceMotion ? [1, 1] : [0, 1]
   );
   const bioHeadingY = useTransform(
     scrollYProgress,
-    [0.36, 0.58],
-    shouldReduceMotion ? ['0px', '0px'] : ['42px', '0px']
+    [0.24, 0.42],
+    shouldReduceMotion ? ['0px', '0px'] : ['38px', '0px']
   );
 
   const bioRuleScaleX = useTransform(
     scrollYProgress,
-    [0.44, 0.64],
+    [0.3, 0.48],
     shouldReduceMotion ? [1, 1] : [0, 1]
   );
 
   const bioLeadOpacity = useTransform(
     scrollYProgress,
-    [0.46, 0.66],
+    [0.34, 0.5],
     shouldReduceMotion ? [1, 1] : [0, 1]
   );
   const bioLeadY = useTransform(
     scrollYProgress,
-    [0.46, 0.68],
-    shouldReduceMotion ? ['0px', '0px'] : ['36px', '0px']
+    [0.34, 0.5],
+    shouldReduceMotion ? ['0px', '0px'] : ['32px', '0px']
   );
 
   const bioBodyOpacity = useTransform(
     scrollYProgress,
-    [0.54, 0.74],
+    [0.4, 0.56],
     shouldReduceMotion ? [1, 1] : [0, 1]
   );
   const bioBodyY = useTransform(
     scrollYProgress,
-    [0.54, 0.74],
-    shouldReduceMotion ? ['0px', '0px'] : ['32px', '0px']
+    [0.4, 0.56],
+    shouldReduceMotion ? ['0px', '0px'] : ['28px', '0px']
   );
 
   const captionOpacity = useTransform(
     scrollYProgress,
-    [0.54, 0.72],
+    [0.4, 0.56],
     shouldReduceMotion ? [1, 1] : [0, 1]
   );
 
@@ -134,16 +113,15 @@ export function BiographySection({ lang }: { lang: Lang }) {
     <section
       id="biografia"
       data-theme="light"
+      data-nav-theme="light"
       className="relative bg-transparent"
       style={{ color: 'var(--page-ink)' }}
     >
-      {/* =====================================================================
-          DESKTOP (>= lg): Sticky NOTHIN'-Style Giant Portrait -> Shrink & Dock -> Biography Reveal
-         ===================================================================== */}
+      {/* DESKTOP (>= lg): Sticky Giant Portrait -> Shrink & Dock -> Generous Biography Reading Hold */}
       <div
         ref={desktopTrackRef}
         className="hidden lg:block relative"
-        style={{ height: shouldReduceMotion ? 'auto' : '255svh' }}
+        style={{ height: shouldReduceMotion ? 'auto' : '330svh' }}
       >
         <div
           className={
@@ -201,7 +179,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
               </motion.p>
             </div>
 
-            {/* RIGHT COLUMN: Giant Full-Screen Centered Portrait Shrinking & Docking Smoothly Into Place */}
+            {/* RIGHT COLUMN: Pure Giant Full-Screen Centered Portrait Shrinking & Docking Smoothly */}
             <figure className="m-0 w-[42%] max-w-[520px] shrink-0 flex flex-col">
               <motion.div
                 ref={portraitFrameRef}
@@ -229,40 +207,26 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     }
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full object-cover object-[50%_18%] ${shouldReduceMotion
-                      ? ''
-                      : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
-                      }`}
+                    className={`w-full h-full object-cover object-[50%_18%] ${
+                      shouldReduceMotion
+                        ? ''
+                        : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
+                    }`}
                   />
                 </motion.div>
-
-                {/* Opening Full-Frame Gradient (dissolves cleanly as photo shrinks) */}
-                {!shouldReduceMotion && (
-                  <motion.div
-                    aria-hidden="true"
-                    style={{ opacity: openingScrimOpacity }}
-                    className="pointer-events-none absolute inset-0"
-                  >
-                    <div
-                      className="w-full h-full"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(5,5,5,0.12) 0%, rgba(5,5,5,0.06) 46%, rgba(5,5,5,0.74) 100%)',
-                      }}
-                    />
-                  </motion.div>
-                )}
 
                 {/* Subtle architectural corner marks appearing on hover */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/80 transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'
-                    }`}
+                  className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/80 transition-opacity duration-300 ${
+                    hovered ? 'opacity-100' : 'opacity-0'
+                  }`}
                 />
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/80 transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'
-                    }`}
+                  className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/80 transition-opacity duration-300 ${
+                    hovered ? 'opacity-100' : 'opacity-0'
+                  }`}
                 />
 
                 {/* Cursor-following monochrome pill on hover */}
@@ -297,42 +261,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
               </motion.figcaption>
             </figure>
           </div>
-
-          {/* Opening Manifesto Overlay anchored directly inside sticky 100svh viewport */}
-          {!shouldReduceMotion && (
-            <motion.div
-              aria-hidden="true"
-              style={{
-                opacity: openingOverlayOpacity,
-                y: openingOverlayY,
-              }}
-              className="pointer-events-none absolute inset-x-0 bottom-12 z-30 flex flex-col items-center text-center px-6 will-change-transform"
-            >
-              <div className="inline-flex flex-col items-center px-7 py-4 rounded-[4px] bg-[#050505]/88 backdrop-blur-md border border-white/15">
-                <p
-                  className="m-0 font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-[#ffffff]"
-                  style={{
-                    fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)',
-                  }}
-                >
-                  {lang === 'es' ? 'Daniel Heredia Vidal.' : 'Daniel Heredia Vidal.'}
-                </p>
-                <p
-                  className="m-0 mt-1.5 font-serif-editorial italic leading-tight text-[#e5e5e5]"
-                  style={{
-                    fontSize: 'clamp(1.4rem, 2.5vw, 2.25rem)',
-                  }}
-                >
-                </p>
-              </div>
-            </motion.div>
-          )}
         </div>
       </div>
 
-      {/* =====================================================================
-          MOBILE & TABLET (< lg): Clean Responsive Portrait Reveal + Biography
-         ===================================================================== */}
+      {/* MOBILE & TABLET (< lg): Clean Responsive Portrait Reveal + Biography */}
       <div className="lg:hidden site-container relative z-10 py-20 sm:py-28 flex flex-col gap-10">
         <figure className="m-0 min-w-0 w-full">
           <KineticImageFrame

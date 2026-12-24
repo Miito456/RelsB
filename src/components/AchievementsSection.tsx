@@ -248,7 +248,7 @@ function KineticAchievementRow({
   return (
     <article
       ref={rowRef}
-      className="py-12 sm:py-16 lg:py-20 border-b border-[var(--page-border)] overflow-x-clip"
+      className="py-12 sm:py-16 lg:py-20 border-b border-white/20 overflow-x-clip"
     >
       {/* Top Monumental Variable-Weight Scroll Counter Band */}
       <div
@@ -267,7 +267,7 @@ function KineticAchievementRow({
           }}
           className={`${fontClass} ${
             specimen.italic ? 'italic' : ''
-          } m-0 tabular-nums leading-[0.9] text-[var(--page-ink)] will-change-transform select-none flex flex-wrap items-baseline gap-x-4 gap-y-1 ${
+          } m-0 tabular-nums leading-[0.9] text-[#ffffff] will-change-transform select-none flex flex-wrap items-baseline gap-x-4 gap-y-1 ${
             isRightAligned ? 'lg:justify-end' : 'lg:justify-start'
           }`}
         >
@@ -284,7 +284,7 @@ function KineticAchievementRow({
 
           {specimen.unitSuffix && (
             <span
-              className="font-serif-editorial italic font-normal tracking-[-0.015em] text-[var(--page-ink-secondary)]"
+              className="font-serif-editorial italic font-normal tracking-[-0.015em] text-[#d4d4d4]"
               style={{ fontSize: 'clamp(1.35rem, 3.2vw, 2.75rem)' }}
             >
               {specimen.unitSuffix[lang]}
@@ -293,7 +293,7 @@ function KineticAchievementRow({
         </motion.div>
 
         {specimen.secondaryCounter && (
-          <p className="m-0 tabular-nums text-sm sm:text-base font-semibold text-[var(--page-ink-secondary)] tracking-[-0.01em]">
+          <p className="m-0 tabular-nums text-sm sm:text-base font-semibold text-[#d4d4d4] tracking-[-0.01em]">
             <ScrollScrubbedText
               progress={smoothProgress}
               from={specimen.secondaryCounter.from}
@@ -317,7 +317,7 @@ function KineticAchievementRow({
           <h3
             className={`m-0 ${
               index % 3 === 1 ? 'font-serif-editorial italic font-normal' : 'font-display font-bold'
-            } tracking-[-0.02em] leading-[1.12] text-[var(--page-ink)] min-w-0 break-words`}
+            } tracking-[-0.02em] leading-[1.12] text-[#ffffff] min-w-0 break-words`}
             style={{
               fontSize: index % 3 === 1 ? 'clamp(1.65rem, 2.8vw, 2.35rem)' : 'clamp(1.3rem, 2.2vw, 1.75rem)',
               overflowWrap: 'break-word',
@@ -326,18 +326,18 @@ function KineticAchievementRow({
             {item.title[lang]}
           </h3>
 
-          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[var(--page-ink-muted)]">
+          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-[#a8a8a8]">
             <span className="inline-flex items-center gap-1.5 min-w-0">
-              <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink)]" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#ffffff]" aria-hidden="true" />
               <span>{item.location[lang]}</span>
             </span>
-            <span className="tabular-nums font-semibold text-[var(--page-ink)]">
+            <span className="tabular-nums font-semibold text-[#ffffff]">
               {item.year}
             </span>
           </div>
         </div>
 
-        <p className="m-0 text-sm sm:text-base text-[var(--page-ink-secondary)] leading-relaxed min-w-0 max-w-2xl">
+        <p className="m-0 text-sm sm:text-base text-[#d4d4d4] leading-relaxed min-w-0 max-w-2xl">
           {item.detail[lang]}
         </p>
       </motion.div>
@@ -348,11 +348,21 @@ function KineticAchievementRow({
 export function AchievementsSection({ lang }: { lang: Lang }) {
   const prefersReducedMotion = false;
   const stageRef = useRef<HTMLDivElement>(null);
+  const ledgerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
   });
+
+  const { scrollYProgress: ledgerProgress } = useScroll({
+    target: ledgerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  // Smooth cross-fade between two full-color concert videos as the user scrolls through the milestones
+  const stageVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [1, 0]);
+  const crowdVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [0, 1]);
 
   // Scroll-scrubbed theater aperture reveal on "A NEW ★ STAR" live stadium photo
   const stageClipPath = useTransform(
@@ -401,7 +411,8 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
     <section
       id="hazanas"
       data-theme="light"
-      className="relative bg-transparent text-[var(--page-ink)] py-24 lg:py-36"
+      data-nav-theme="light"
+      className="relative bg-transparent text-[var(--page-ink)] py-20 lg:py-28"
     >
       <div className="site-container relative z-10">
         {/* Opening Monumental Stage Frame — Real A NEW ★ STAR Live Stadium Photo */}
@@ -465,17 +476,65 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
           </motion.div>
         </figure>
 
-        {/* Neue Montreal-Inspired Swiss Kinetic Achievements Ledger (Variable Fonts + Scroll Counters 0 -> N) */}
-        <div className="mt-16 lg:mt-24 border-t border-[var(--page-border-strong)]">
-          {ACHIEVEMENTS.map((item, idx) => (
-            <KineticAchievementRow
-              key={item.id}
-              item={item}
-              index={idx}
-              lang={lang}
-              prefersReduced={prefersReducedMotion}
+        {/* Full-Bleed Dual-Video Cinema Backdrop Behind Scrolling Achievements Ledger */}
+      </div>
+
+      <div
+        id="hazanas-cinema"
+        ref={ledgerRef}
+        data-nav-theme="dark"
+        className="relative mt-16 lg:mt-24 bg-[#050505] text-[#ffffff]"
+      >
+        {/* Pinned Full-Color Dual Concert Video Layer */}
+        <div
+          aria-hidden="true"
+          className="sticky top-0 h-[100svh] w-full overflow-hidden pointer-events-none"
+        >
+          <motion.div
+            style={{ opacity: stageVideoOpacity }}
+            className="absolute inset-0 will-change-[opacity]"
+          >
+            <ScrollAwareLoopVideo
+              src="/videos/achievements-stage-loop.mp4"
+              poster="/videos/achievements-stage-poster.jpg"
+              className="w-full h-full object-cover object-center"
             />
-          ))}
+          </motion.div>
+
+          <motion.div
+            style={{ opacity: crowdVideoOpacity }}
+            className="absolute inset-0 will-change-[opacity]"
+          >
+            <ScrollAwareLoopVideo
+              src="/videos/achievements-crowd-loop.mp4"
+              poster="/videos/achievements-crowd-poster.jpg"
+              className="w-full h-full object-cover object-center"
+            />
+          </motion.div>
+
+          {/* Clean dark cinema scrim guaranteeing >10:1 AAA contrast on white kinetic figures */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.6) 18%, rgba(5,5,5,0.62) 82%, rgba(5,5,5,0.86) 100%)',
+            }}
+          />
+        </div>
+
+        {/* Scrolling Achievements Ledger Overlaid Cleanly Above the Pinned Videos */}
+        <div className="relative z-10 -mt-[100svh] pt-16 pb-24 site-container">
+          <div className="border-t border-white/20">
+            {ACHIEVEMENTS.map((item, idx) => (
+              <KineticAchievementRow
+                key={item.id}
+                item={item}
+                index={idx}
+                lang={lang}
+                prefersReduced={prefersReducedMotion}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

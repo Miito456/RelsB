@@ -75,6 +75,7 @@ export function CollaboratorsSection({
     <section
       id="colaboraciones"
       data-theme="dark"
+      data-nav-theme="dark"
       className="relative bg-transparent text-[var(--page-ink)] py-24 lg:py-36"
     >
       <div className="site-container relative z-10">

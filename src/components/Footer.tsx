@@ -41,8 +41,10 @@ export function Footer({ lang }: { lang: Lang }) {
 
   return (
     <footer
+      id="cierre"
       ref={footerRef}
       data-theme="dark"
+      data-nav-theme="dark"
       className="relative z-10 bg-[#050505] text-[#ffffff] overflow-hidden min-h-[88svh] sm:min-h-[96svh] flex flex-col justify-between"
     >
       {/* Full-Bleed Emotional Concert Photograph ("gracias x venir / os amo <3") Framed Above RELS B */}

@@ -13,9 +13,10 @@ export function ForbesQuoteSection({ lang }: { lang: Lang }) {
     <section
       id="forbes"
       data-theme="light"
+      data-nav-theme="light"
       aria-label="Forbes"
       className="relative py-24 sm:py-32 lg:py-40 bg-transparent"
-      style={{ color: 'var(--page-ink)' }}
+      style={{ color: '#050505' }}
     >
       <div className="site-container relative z-10">
         <div
@@ -56,14 +57,14 @@ export function ForbesQuoteSection({ lang }: { lang: Lang }) {
               className="font-serif-editorial m-0 leading-[1.12] tracking-[-0.015em]"
               style={{
                 fontSize: 'clamp(1.95rem, 3.8vw, 3.4rem)',
-                color: 'var(--page-ink)',
+                color: '#050505',
               }}
             />
 
             <ScrollAppearText shiftY={16}>
               <figcaption
                 className="text-sm sm:text-base font-medium leading-relaxed"
-                style={{ color: 'var(--page-ink-secondary)' }}
+                style={{ color: 'var(--ink-dark-secondary)' }}
               >
                 {forbesQuote.source[lang]}
               </figcaption>

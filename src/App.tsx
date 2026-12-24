@@ -31,6 +31,7 @@ const SECTION_IDS = [
   'hazanas',
   'colaboraciones',
   'forbes',
+  'cierre',
 ];
 
 export default function App() {
@@ -50,10 +51,9 @@ export default function App() {
     );
   }, [activeAlbumId]);
 
-  const isLightSection =
-    activeSection === 'biografia' ||
-    activeSection === 'hazanas' ||
-    activeSection === 'forbes';
+  const [navIsLight, setNavIsLight] = useState<boolean>(false);
+
+  const isLightSection = navIsLight;
 
   // Sync <html lang>
   useEffect(() => {
@@ -162,29 +162,57 @@ export default function App() {
     };
   }, []);
 
-  // Track active act via IntersectionObserver
+  // Deterministic rAF-throttled scroll tracker for exact header theme & active section sync
+  // (immune to ultra-tall pinned tracks like #discografia where IntersectionObserver ratio stays ~0.03)
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    let rafId: number | null = null;
+
+    const updateHeaderState = () => {
+      rafId = null;
+
+      // 1. Find active section spanning viewport probe line y = 64
+      let nextSection = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 64 && rect.bottom > 64) {
+          nextSection = id;
+          break;
         }
-      },
-      {
-        rootMargin: '-18% 0px -55% 0px',
-        threshold: [0.02, 0.15, 0.4],
       }
-    );
+      setActiveSection((prev) => (prev !== nextSection ? nextSection : prev));
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      // 2. Find innermost element with data-nav-theme spanning header centerline y = 36
+      const themedEls = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-nav-theme="light"], [data-nav-theme="dark"]')
+      );
+      let resolvedTheme: 'light' | 'dark' = 'dark';
+      for (const el of themedEls) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 36 && rect.bottom > 36) {
+          resolvedTheme = el.dataset.navTheme === 'light' ? 'light' : 'dark';
+        }
+      }
+      const nextIsLight = resolvedTheme === 'light';
+      setNavIsLight((prev) => (prev !== nextIsLight ? nextIsLight : prev));
+    };
 
-    return () => observer.disconnect();
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateHeaderState);
+      }
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   const handleActiveAlbumChange = useCallback((album: AlbumItem) => {
