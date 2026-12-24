@@ -3,7 +3,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -635,7 +634,7 @@ export function DiscographyChronology({
   onStopSound,
   onUnlockDeckAudio,
 }: DiscographyChronologyProps) {
-  const prefersReduced = Boolean(useReducedMotion());
+  const prefersReduced = false;
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const smoothedBarsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(0.16));

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
 } from 'framer-motion';
 import { ArrowUpRight, Music2, Pause, Play } from 'lucide-react';
 import {
@@ -35,7 +34,7 @@ export function CollaboratorsSection({
   playProgress,
   onPlayTrack,
 }: CollaboratorsSectionProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = false;
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = useMemo(

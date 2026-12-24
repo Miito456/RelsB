@@ -72,15 +72,6 @@ export function SectionBubbleReveal({
     const innerEl = innerRef.current;
     if (!shell || !clipEl || !innerEl) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      clipEl.dataset.open = 'true';
-      innerEl.dataset.open = 'true';
-      clipEl.style.setProperty('--r', '150%');
-      if (gooeyStageRef.current) gooeyStageRef.current.style.opacity = '0';
-      return;
-    }
-
     const applyProgress = (rawProgress: number) => {
       const p = clamp01(rawProgress);
 

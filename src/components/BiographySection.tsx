@@ -2,7 +2,6 @@ import { useRef, useState, type MouseEvent } from 'react';
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -11,7 +10,7 @@ import { UI_COPY, type Lang } from '../data/artistData';
 import { KineticImageFrame, MaskedKineticHeading, ScrollAppearText } from './EditorialMotion';
 
 export function BiographySection({ lang }: { lang: Lang }) {
-  const shouldReduceMotion = Boolean(useReducedMotion());
+  const shouldReduceMotion = false;
   const desktopTrackRef = useRef<HTMLDivElement>(null);
   const portraitFrameRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
@@ -33,7 +32,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
   const portraitScale = useTransform(
     scrollYProgress,
     [0.08, 0.56],
-    shouldReduceMotion ? [1, 1] : [1.82, 1]
+    shouldReduceMotion ? [1, 1] : [1.58, 1]
   );
 
   const portraitX = useTransform(
@@ -64,7 +63,7 @@ export function BiographySection({ lang }: { lang: Lang }) {
   const openingOverlayY = useTransform(
     scrollYProgress,
     [0, 0.28],
-    shouldReduceMotion ? ['0px', '0px'] : ['0px', '-34px']
+    shouldReduceMotion ? ['0px', '0px'] : ['0px', '-38px']
   );
   const openingScrimOpacity = useTransform(
     scrollYProgress,
@@ -238,41 +237,21 @@ export function BiographySection({ lang }: { lang: Lang }) {
                   />
                 </motion.div>
 
-                {/* Opening Full-Frame Gradient + Manifesto Title (dissolves cleanly as photo shrinks) */}
+                {/* Opening Full-Frame Gradient (dissolves cleanly as photo shrinks) */}
                 {!shouldReduceMotion && (
-                  <>
-                    <motion.div
-                      aria-hidden="true"
-                      style={{ opacity: openingScrimOpacity }}
-                      className="pointer-events-none absolute inset-0"
-                    >
-                      <div
-                        className="w-full h-full"
-                        style={{
-                          background:
-                            'linear-gradient(180deg, rgba(5,5,5,0.12) 0%, rgba(5,5,5,0.06) 46%, rgba(5,5,5,0.74) 100%)',
-                        }}
-                      />
-                    </motion.div>
-
-                    <motion.div
-                      aria-hidden="true"
+                  <motion.div
+                    aria-hidden="true"
+                    style={{ opacity: openingScrimOpacity }}
+                    className="pointer-events-none absolute inset-0"
+                  >
+                    <div
+                      className="w-full h-full"
                       style={{
-                        opacity: openingOverlayOpacity,
-                        y: openingOverlayY,
+                        background:
+                          'linear-gradient(180deg, rgba(5,5,5,0.12) 0%, rgba(5,5,5,0.06) 46%, rgba(5,5,5,0.74) 100%)',
                       }}
-                      className="pointer-events-none absolute inset-x-0 bottom-0 p-7 flex flex-col gap-1 will-change-transform"
-                    >
-                      <p className="m-0 font-display font-extrabold text-[1.45rem] leading-[1.04] tracking-[-0.03em] text-[#ffffff]">
-                        {lang === 'es' ? 'Daniel Heredia Vidal.' : 'Daniel Heredia Vidal.'}
-                      </p>
-                      <p className="m-0 font-serif-editorial italic text-[1.15rem] leading-tight text-[#e5e5e5]">
-                        {lang === 'es'
-                          ? 'De Son Gotleu al mundo.'
-                          : 'From Son Gotleu to the world.'}
-                      </p>
-                    </motion.div>
-                  </>
+                    />
+                  </motion.div>
                 )}
 
                 {/* Subtle architectural corner marks appearing on hover */}
@@ -321,6 +300,39 @@ export function BiographySection({ lang }: { lang: Lang }) {
               </motion.figcaption>
             </figure>
           </div>
+
+          {/* Opening Manifesto Overlay anchored directly inside sticky 100svh viewport */}
+          {!shouldReduceMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{
+                opacity: openingOverlayOpacity,
+                y: openingOverlayY,
+              }}
+              className="pointer-events-none absolute inset-x-0 bottom-12 z-30 flex flex-col items-center text-center px-6 will-change-transform"
+            >
+              <div className="inline-flex flex-col items-center px-7 py-4 rounded-[4px] bg-[#050505]/88 backdrop-blur-md border border-white/15">
+                <p
+                  className="m-0 font-display font-extrabold leading-[1.02] tracking-[-0.03em] text-[#ffffff]"
+                  style={{
+                    fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)',
+                  }}
+                >
+                  {lang === 'es' ? 'Daniel Heredia Vidal.' : 'Daniel Heredia Vidal.'}
+                </p>
+                <p
+                  className="m-0 mt-1.5 font-serif-editorial italic leading-tight text-[#e5e5e5]"
+                  style={{
+                    fontSize: 'clamp(1.4rem, 2.5vw, 2.25rem)',
+                  }}
+                >
+                  {lang === 'es'
+                    ? 'De Son Gotleu al mundo.'
+                    : 'From Son Gotleu to the world.'}
+                </p>
+              </div>
+            </motion.div>
+          )}
         </div>
       </div>
 

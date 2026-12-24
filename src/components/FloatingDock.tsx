@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Loader2, Pause, Play } from 'lucide-react';
 import type { AlbumItem, Lang } from '../data/artistData';
 import type { PlayerSnapshot } from '../utils/audioPlayer';
@@ -18,7 +18,7 @@ export function FloatingDock({
   player,
   onTogglePlay,
 }: FloatingDockProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = false;
 
   const cover = player.track?.coverImage ?? activeAlbum.coverImage;
   const title = player.track?.title ?? activeAlbum.previewTrack ?? activeAlbum.title;

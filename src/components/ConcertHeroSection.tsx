@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { UI_COPY, type Lang } from '../data/artistData';
 
@@ -8,7 +8,7 @@ interface ConcertHeroSectionProps {
 }
 
 export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = false;
   const trackRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({

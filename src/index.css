@@ -348,47 +348,7 @@ button:focus-visible .roll-slot-clone {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .roll-slot-primary,
-  .roll-slot-clone,
-  .arrow-shoot-a,
-  .arrow-shoot-b,
-  .row-invert-sweep::before {
-    transition-duration: 0ms !important;
-  }
-
-  .group:hover .roll-slot-primary,
-  .group:hover .roll-slot-clone,
-  .group:hover .arrow-shoot-a,
-  .group:hover .arrow-shoot-b {
-    transform: none !important;
-  }
-
-  .bubble-reveal-clip {
-    clip-path: none !important;
-  }
-
-  .bubble-reveal-inner {
-    transform: none !important;
-  }
-
-  .bubble-gooey-stage {
-    display: none !important;
-  }
-
   .vinyl-spinning {
     animation: none;
-  }
-
-  .interactive-lift:hover,
-  .interactive-lift:active {
-    transform: none;
-  }
-
-  .era-morph {
-    transition-duration: 0ms;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 }

@@ -2,7 +2,6 @@ import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -45,7 +44,7 @@ export function ScrollAppearText({
   className?: string;
   shiftY?: number;
 }) {
-  const prefersReduced = Boolean(useReducedMotion());
+  const prefersReduced = false;
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -91,7 +90,7 @@ export function MaskedKineticHeading({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const prefersReduced = Boolean(useReducedMotion());
+  const prefersReduced = false;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -166,7 +165,7 @@ export function KineticImageFrame({
   hoverLabel?: string;
   className?: string;
 }) {
-  const prefersReduced = Boolean(useReducedMotion());
+  const prefersReduced = false;
   const frameRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
 

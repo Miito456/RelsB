@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -346,7 +345,7 @@ function KineticAchievementRow({
 }
 
 export function AchievementsSection({ lang }: { lang: Lang }) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = false;
   const stageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({

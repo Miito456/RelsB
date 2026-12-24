@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { OFFICIAL_LINKS, type Lang } from '../data/artistData';
 import { RollingText } from './EditorialMotion';
 
@@ -7,7 +7,7 @@ const SOCIAL_LINKS = OFFICIAL_LINKS.filter((link) => link.id !== 'official-web')
 const MASTHEAD_CHARS = ['R', 'E', 'L', 'S', '\u00A0', 'B'];
 
 export function Footer({ lang }: { lang: Lang }) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = false;
   const footerRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
