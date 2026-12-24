@@ -8,6 +8,7 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { MapPin } from 'lucide-react';
+import { MaskedKineticHeading } from './EditorialMotion';
 import { ScrollAwareLoopVideo } from './ScrollAwareLoopVideo';
 import {
   ACHIEVEMENTS,
@@ -360,23 +361,6 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
   const stageVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [1, 0]);
   const crowdVideoOpacity = useTransform(ledgerProgress, [0.42, 0.58], [0, 1]);
 
-  // Kinetic Neue Montreal variable weight & horizontal drift for the unified section heading
-  const headingX = useTransform(
-    ledgerProgress,
-    [0, 0.22],
-    prefersReducedMotion ? [0, 0] : [-18, 20]
-  );
-
-  const headingWeight = useTransform(
-    ledgerProgress,
-    [0, 0.16],
-    prefersReducedMotion ? [800, 800] : [400, 800]
-  );
-  const headingVariation = useTransform(
-    headingWeight,
-    (w) => `'wght' ${Math.round(w)}`
-  );
-
   return (
     <section
       id="hazanas"
@@ -425,17 +409,15 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
       {/* Unified Scrolling Foreground: Monumental Heading + 6 Kinetic Achievement Counters */}
       <div className="relative z-10 -mt-[100svh] pt-28 sm:pt-36 lg:pt-40 pb-24 site-container overflow-x-clip">
         <div className="max-w-4xl min-w-0">
-          <motion.h2
+          <MaskedKineticHeading
+            as="h2"
+            text={UI_COPY.achievements.heading[lang]}
+            className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[#ffffff] min-w-0 break-words"
             style={{
-              x: headingX,
-              fontVariationSettings: headingVariation,
-              fontSize: 'clamp(2.35rem, 5.4vw, 4.75rem)',
+              fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
               overflowWrap: 'break-word',
             }}
-            className="m-0 font-display tracking-[-0.032em] leading-[0.98] text-[#ffffff] min-w-0 break-words will-change-transform"
-          >
-            {UI_COPY.achievements.heading[lang]}
-          </motion.h2>
+          />
         </div>
 
         <div className="mt-14 sm:mt-20">
