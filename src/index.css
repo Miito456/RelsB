@@ -162,15 +162,15 @@
   will-change: auto;
 }
 
-/* Lightweight edge-scoped SVG gooey droplet strip (only visible while bubble cut is active) */
+/* Lightweight edge-scoped SVG gooey droplet strip (behind clipped content so it never covers section media) */
 .bubble-gooey-stage {
   position: absolute;
-  top: -72px;
+  top: 0;
   left: 0;
   right: 0;
   height: 360px;
   pointer-events: none;
-  z-index: 3;
+  z-index: 1;
   overflow: hidden;
   will-change: opacity;
 }

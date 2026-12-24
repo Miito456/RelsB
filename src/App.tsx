@@ -31,8 +31,8 @@ const SECTION_IDS = [
   'tour',
   'tienda',
   'biografia',
-  'discografia',
   'hazanas',
+  'discografia',
   'colaboraciones',
   'forbes',
   'cierre',
@@ -363,7 +363,7 @@ export default function App() {
           <BiographySection lang={lang} />
         </SectionBubbleReveal>
 
-        {/* ACT IV -> V CUT: Light (#ffffff) -> Dark (#050505) Discography Chronology */}
+        {/* ACT IV -> V CUT: Light (#ffffff) -> Dark (#050505) Achievements */}
         <SectionBubbleReveal
           fromTheme="light"
           theme="dark"
@@ -372,22 +372,22 @@ export default function App() {
           gooey
           parallaxScale={0.96}
         >
-          <DiscographyChronology
-            lang={lang}
-            activeAlbum={activeAlbum}
-            onActiveAlbumChange={handleActiveAlbumChange}
-            playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
-            audioStatus={player.status}
-            deckMuted={deckMuted}
-            onPlayAlbum={handlePlayAlbum}
-            onPlayTrackFromAlbum={handlePlayTrackFromAlbum}
-            onStopSound={handleStopSound}
-            onUnlockDeckAudio={handleUnlockDeckAudio}
-          />
+          <AchievementsSection lang={lang} />
         </SectionBubbleReveal>
 
-        {/* Seamless dark cinema flow: Discografía -> Hazañas -> Colaboraciones */}
-        <AchievementsSection lang={lang} />
+        {/* Seamless dark cinema flow: Hazañas -> Discografía -> Colaboraciones */}
+        <DiscographyChronology
+          lang={lang}
+          activeAlbum={activeAlbum}
+          onActiveAlbumChange={handleActiveAlbumChange}
+          playingTrackId={player.isPlaying ? (player.track?.id ?? null) : null}
+          audioStatus={player.status}
+          deckMuted={deckMuted}
+          onPlayAlbum={handlePlayAlbum}
+          onPlayTrackFromAlbum={handlePlayTrackFromAlbum}
+          onStopSound={handleStopSound}
+          onUnlockDeckAudio={handleUnlockDeckAudio}
+        />
 
         <CollaboratorsSection
           lang={lang}
