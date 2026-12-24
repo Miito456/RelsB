@@ -229,11 +229,10 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     }
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full object-cover object-[50%_18%] ${
-                      shouldReduceMotion
-                        ? ''
-                        : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
-                    }`}
+                    className={`w-full h-full object-cover object-[50%_18%] ${shouldReduceMotion
+                      ? ''
+                      : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
+                      }`}
                   />
                 </motion.div>
 
@@ -257,15 +256,13 @@ export function BiographySection({ lang }: { lang: Lang }) {
                 {/* Subtle architectural corner marks appearing on hover */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/80 transition-opacity duration-300 ${
-                    hovered ? 'opacity-100' : 'opacity-0'
-                  }`}
+                  className={`pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/80 transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'
+                    }`}
                 />
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/80 transition-opacity duration-300 ${
-                    hovered ? 'opacity-100' : 'opacity-0'
-                  }`}
+                  className={`pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/80 transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'
+                    }`}
                 />
 
                 {/* Cursor-following monochrome pill on hover */}
@@ -326,9 +323,6 @@ export function BiographySection({ lang }: { lang: Lang }) {
                     fontSize: 'clamp(1.4rem, 2.5vw, 2.25rem)',
                   }}
                 >
-                  {lang === 'es'
-                    ? 'De Son Gotleu al mundo.'
-                    : 'From Son Gotleu to the world.'}
                 </p>
               </div>
             </motion.div>

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { UI_COPY, type Lang } from '../data/artistData';
+import { ScrollAwareLoopVideo } from './ScrollAwareLoopVideo';
 
 interface ConcertHeroSectionProps {
   lang: Lang;
@@ -72,16 +73,17 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
             filter: photoBlur,
           }}
         >
-          <img
-            src="/images/user/rels-concert-fire-hero.jpg"
-            alt=""
-            className="w-full h-full object-cover object-[center_34%]"
+          <ScrollAwareLoopVideo
+            src="/videos/hero-live-loop.mp4"
+            poster="/videos/hero-live-poster.jpg"
+            priority
+            className="w-full h-full object-cover object-center"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(5,5,5,0.46) 0%, rgba(5,5,5,0.1) 34%, rgba(5,5,5,0.34) 64%, rgba(5,5,5,0.88) 100%)',
+                'linear-gradient(180deg, rgba(5,5,5,0.74) 0%, rgba(5,5,5,0.34) 22%, rgba(5,5,5,0.08) 44%, rgba(5,5,5,0.34) 68%, rgba(5,5,5,0.9) 100%)',
             }}
           />
         </motion.div>

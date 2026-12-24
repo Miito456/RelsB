@@ -135,8 +135,8 @@ export const UI_COPY = {
   },
   biography: {
     heading: {
-      es: 'Daniel Heredia Vidal: del cuarto de beats a la voz del Mediterráneo',
-      en: 'Daniel Heredia Vidal: from bedroom beatmaker to the Mediterranean voice',
+      es: 'Daniel Heredia Vidal',
+      en: 'Daniel Heredia Vidal',
     },
     lead: {
       es: 'Nacido el 18 de octubre de 1993 en Palma de Mallorca, Daniel Heredia —Rels B, Skinny Flakk— creció en Son Gotleu, se independizó muy joven y trabajó como camarero y albañil mientras producía instrumentales bajo el alias de Rels Beats.',

@@ -8,6 +8,7 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { MapPin } from 'lucide-react';
+import { ScrollAwareLoopVideo } from './ScrollAwareLoopVideo';
 import {
   ACHIEVEMENTS,
   UI_COPY,
@@ -413,16 +414,15 @@ export function AchievementsSection({ lang }: { lang: Lang }) {
               style={{ scale: stageScale, y: stageY }}
               className="absolute -inset-y-8 inset-x-0 will-change-transform"
             >
-              <img
-                src="/images/user/rels-anewstar-stage.jpg"
-                alt={
+              <ScrollAwareLoopVideo
+                src="/videos/achievements-stage-loop.mp4"
+                poster="/videos/achievements-stage-poster.jpg"
+                ariaLabel={
                   lang === 'es'
-                    ? 'Escenario monumental del A New Star World Tour de Rels B iluminando el estadio'
-                    : 'Monumental A New Star World Tour stadium stage of Rels B'
+                    ? 'Video en directo del A New Star World Tour de Rels B'
+                    : 'Live video from Rels B A New Star World Tour'
                 }
-                loading="lazy"
-                decoding="async"
-                className={`w-full h-full object-cover object-[50%_56%] ${
+                className={`w-full h-full object-cover object-center ${
                   prefersReducedMotion
                     ? ''
                     : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
