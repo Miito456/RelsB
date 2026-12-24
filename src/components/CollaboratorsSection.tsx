@@ -154,9 +154,11 @@ const COLLAB_FLOATING_VIDEOS: FloatingClipSpec[] = [
 function FloatingCollabClip({
   clip,
   scrollYProgress,
+  hideOnMobile = false,
 }: {
   clip: FloatingClipSpec;
   scrollYProgress: MotionValue<number>;
+  hideOnMobile?: boolean;
 }) {
   const y = useTransform(scrollYProgress, [0, 1], clip.yRange);
   const rotate = useTransform(scrollYProgress, [0, 1], clip.rotateRange);
@@ -164,7 +166,7 @@ function FloatingCollabClip({
   return (
     <motion.div
       style={{ y, rotate }}
-      className={`absolute ${clip.posClass} ${clip.widthClass} ${clip.aspectClass} rounded-[8px] overflow-hidden opacity-[0.4] lg:opacity-[0.5] will-change-transform`}
+      className={`${hideOnMobile ? 'hidden md:block ' : ''}absolute ${clip.posClass} ${clip.widthClass} ${clip.aspectClass} rounded-[8px] overflow-hidden opacity-[0.4] lg:opacity-[0.5] will-change-transform`}
     >
       <ScrollAwareLoopVideo
         src={clip.src}
@@ -250,11 +252,12 @@ export function CollaboratorsSection({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {COLLAB_FLOATING_VIDEOS.map((clip) => (
+        {COLLAB_FLOATING_VIDEOS.map((clip, idx) => (
           <FloatingCollabClip
             key={clip.id}
             clip={clip}
             scrollYProgress={scrollYProgress}
+            hideOnMobile={idx % 2 === 1}
           />
         ))}
 

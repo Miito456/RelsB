@@ -42,7 +42,7 @@ export function FloatingDock({
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-4 right-4 z-50 max-w-[calc(100%-2rem)] sm:max-w-sm rounded-2xl p-2.5 pr-3 border backdrop-blur-md"
+          className="fixed bottom-16 lg:bottom-4 right-4 z-50 max-w-[calc(100%-2rem)] sm:max-w-sm rounded-2xl p-2.5 pr-3 border backdrop-blur-md"
           style={{
             backgroundColor: 'rgba(10, 10, 10, 0.92)',
             borderColor: 'var(--border-strong)',

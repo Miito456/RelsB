@@ -277,15 +277,15 @@ function AlbumSlide({
       {/* Unboxed Editorial Stage Foreground */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 site-container py-16 lg:pr-24 will-change-transform"
+        className="relative z-10 site-container pt-16 pb-20 sm:py-16 lg:pr-24 will-change-transform"
       >
         <div
-          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] gap-8 lg:gap-14 items-center ${
+          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] gap-5 sm:gap-8 lg:gap-14 items-center ${
             isOdd ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''
           }`}
         >
           {/* Direct-Click 3D 180-Degree Flipping LP Sleeve with Scroll Peek Invitation */}
-          <div className="min-w-0 flex flex-col gap-4 w-full max-w-[340px] sm:max-w-[440px] mx-auto lg:mx-0">
+          <div className="min-w-0 flex flex-col gap-3 sm:gap-4 w-full max-w-[235px] sm:max-w-[340px] lg:max-w-[440px] mx-auto lg:mx-0">
             <div
               role="button"
               tabIndex={isActive ? 0 : -1}
@@ -396,10 +396,10 @@ function AlbumSlide({
                     </span>
                   </div>
 
-                  {/* Full Verified Tracklist (2 columns when >8 tracks so all songs fit cleanly with no scroll trap!) */}
+                  {/* Full Verified Tracklist (2 columns when >8 tracks with clean scroll fallback on tiny screens) */}
                   <ol
-                    className={`list-none p-0 my-3 flex-1 content-start grid gap-x-4 ${
-                      useTwoColumns ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                    className={`list-none p-0 my-2.5 sm:my-3 flex-1 min-h-0 overflow-y-auto tracklist-scroll pr-1 content-start grid gap-x-3 sm:gap-x-4 ${
+                      useTwoColumns ? 'grid-cols-2' : 'grid-cols-1'
                     }`}
                   >
                     {tracks.map((track, tIdx) => {
@@ -443,7 +443,7 @@ function AlbumSlide({
                                   )}
                                 </span>
                                 <span
-                                  className="text-xs truncate transition-colors duration-150 group-hover:text-[var(--ink-primary)]"
+                                  className="text-[11px] sm:text-xs truncate transition-colors duration-150 group-hover:text-[var(--ink-primary)]"
                                   style={{
                                     color: isThisTrackPlaying
                                       ? 'var(--ink-primary)'
@@ -464,7 +464,7 @@ function AlbumSlide({
                                 <span className="w-4 text-xs tabular-nums text-[var(--ink-muted)] shrink-0">
                                   {String(tIdx + 1).padStart(2, '0')}
                                 </span>
-                                <span className="text-xs text-[var(--ink-secondary)] truncate">
+                                <span className="text-[11px] sm:text-xs text-[var(--ink-secondary)] truncate">
                                   {track.title}
                                 </span>
                               </span>
@@ -500,7 +500,7 @@ function AlbumSlide({
 
           {/* Kinetic Typography & Rich Editorial Dossier */}
           <div
-            className={`min-w-0 flex flex-col gap-4 sm:gap-5 ${
+            className={`min-w-0 flex flex-col gap-2.5 sm:gap-4 lg:gap-5 ${
               isOdd ? 'lg:items-end lg:text-right' : 'lg:items-start lg:text-left'
             }`}
           >
@@ -552,7 +552,7 @@ function AlbumSlide({
             </motion.div>
 
             {/* Editorial Synopsis */}
-            <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--ink-primary)]/90 max-w-2xl">
+            <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--ink-primary)]/90 max-w-2xl line-clamp-3 sm:line-clamp-none">
               {album.summary[lang]}
             </p>
 

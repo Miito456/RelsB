@@ -243,7 +243,7 @@ export function Navbar({
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             aria-label={lang === 'es' ? 'Menú móvil' : 'Mobile menu'}
-            className="lg:hidden border-t border-white/10 era-morph"
+            className="lg:hidden border-t border-white/10 era-morph max-h-[calc(100svh-64px)] overflow-y-auto"
             style={{
               backgroundColor: 'rgba(5, 5, 5, 0.92)',
               backdropFilter: 'blur(16px)',

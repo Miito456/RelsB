@@ -26,12 +26,12 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
   const photoScale = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [1, 1] : [1.01, 1.16]
+    prefersReduced ? [1, 1] : [1, 1.14]
   );
   const photoBlur = useTransform(
     scrollYProgress,
-    [0, 0.45, 0.95],
-    prefersReduced ? ['blur(0px)', 'blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(3px)', 'blur(15px)']
+    [0, 0.06, 0.48, 0.95],
+    prefersReduced ? ['none', 'none', 'none', 'none'] : ['none', 'none', 'blur(3px)', 'blur(14px)']
   );
 
   const titleOpacity = useTransform(
@@ -50,8 +50,8 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
     prefersReduced ? [1, 1] : [1, 0.93]
   );
 
-  const scrollToBio = () => {
-    const el = document.getElementById('biografia');
+  const scrollToNext = () => {
+    const el = document.getElementById('tour');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -122,7 +122,7 @@ export function ConcertHeroSection({ lang }: ConcertHeroSectionProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              onClick={scrollToBio}
+              onClick={scrollToNext}
               className="inline-flex items-center gap-3 self-start lg:self-end min-h-[44px] py-2 text-sm font-medium text-[var(--ink-primary)] border-b border-white/35 hover:border-white transition-colors duration-200 cursor-pointer shrink-0"
             >
               <span>{UI_COPY.hero.scrollHint[lang]}</span>
