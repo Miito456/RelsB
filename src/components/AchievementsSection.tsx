@@ -48,11 +48,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
     format: (v, lang) => formatGroupedNumber(v, lang),
     unitSuffix: { es: 'personas', en: 'people' },
     fontFamily: 'grotesk',
-    fontSizeClamp: 'clamp(3.6rem, 10.5vw, 8.8rem)',
+    fontSizeClamp: 'clamp(3.2rem, 10vw, 8.8rem)',
     weightRange: [150, 900],
-    scaleRange: [0.84, 1.03],
-    letterSpacingRange: ['0.06em', '-0.055em'],
-    xDriftRange: [-26, 16],
+    scaleRange: [0.84, 1.02],
+    letterSpacingRange: ['0.05em', '-0.055em'],
+    xDriftRange: [-12, 10],
   },
   'palacio-seis-noches': {
     from: 0,
@@ -66,11 +66,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
     },
     fontFamily: 'serif',
     italic: true,
-    fontSizeClamp: 'clamp(3.4rem, 8.6vw, 7.2rem)',
+    fontSizeClamp: 'clamp(3.1rem, 8.4vw, 7.2rem)',
     weightRange: [400, 400],
-    scaleRange: [0.88, 1.04],
+    scaleRange: [0.88, 1.02],
     letterSpacingRange: ['0.03em', '-0.03em'],
-    xDriftRange: [28, -18],
+    xDriftRange: [12, -10],
   },
   'metropolitano-2026': {
     from: 0,
@@ -78,11 +78,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
     format: (v, lang) => `+${formatGroupedNumber(v, lang)}`,
     unitSuffix: { es: 'Madrid · 2026', en: 'Madrid · 2026' },
     fontFamily: 'display',
-    fontSizeClamp: 'clamp(3.2rem, 9vw, 7.8rem)',
+    fontSizeClamp: 'clamp(3rem, 8.8vw, 7.8rem)',
     weightRange: [400, 800],
     scaleRange: [0.85, 1.02],
-    letterSpacingRange: ['0.08em', '-0.045em'],
-    xDriftRange: [-22, 22],
+    letterSpacingRange: ['0.06em', '-0.045em'],
+    xDriftRange: [-12, 10],
   },
   'spotify-global-no1': {
     from: 10,
@@ -96,11 +96,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
     },
     fontFamily: 'grotesk',
     italic: true,
-    fontSizeClamp: 'clamp(3.2rem, 8.2vw, 6.8rem)',
+    fontSizeClamp: 'clamp(3rem, 8vw, 6.8rem)',
     weightRange: [200, 900],
-    scaleRange: [0.86, 1.04],
-    letterSpacingRange: ['0.05em', '-0.045em'],
-    xDriftRange: [24, -14],
+    scaleRange: [0.86, 1.02],
+    letterSpacingRange: ['0.04em', '-0.045em'],
+    xDriftRange: [12, -10],
   },
   'exportacion-global': {
     from: 0,
@@ -113,11 +113,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
         `+${formatGroupedNumber(v, lang)}M ${lang === 'es' ? 'streams globales' : 'global streams'}`,
     },
     fontFamily: 'grotesk',
-    fontSizeClamp: 'clamp(3.8rem, 10vw, 8.6rem)',
+    fontSizeClamp: 'clamp(3.3rem, 9.6vw, 8.6rem)',
     weightRange: [120, 900],
-    scaleRange: [0.82, 1.03],
-    letterSpacingRange: ['0.07em', '-0.06em'],
-    xDriftRange: [-28, 18],
+    scaleRange: [0.84, 1.02],
+    letterSpacingRange: ['0.05em', '-0.06em'],
+    xDriftRange: [-12, 10],
   },
   'mallorca-son-moix': {
     from: 0,
@@ -126,11 +126,11 @@ const ACHIEVEMENT_SPECIMENS: Record<string, SpecimenConfig> = {
     unitSuffix: { es: 'Son Moix', en: 'Son Moix' },
     fontFamily: 'serif',
     italic: false,
-    fontSizeClamp: 'clamp(3.4rem, 9vw, 7.6rem)',
+    fontSizeClamp: 'clamp(3.1rem, 8.8vw, 7.6rem)',
     weightRange: [400, 400],
-    scaleRange: [0.87, 1.04],
+    scaleRange: [0.87, 1.02],
     letterSpacingRange: ['0.04em', '-0.03em'],
-    xDriftRange: [22, -22],
+    xDriftRange: [12, -10],
   },
 };
 
@@ -232,11 +232,11 @@ function KineticAchievementRow({
     prefersReduced ? [0, 0] : specimen.xDriftRange
   );
 
-  // Opposing subtle kinetic drift on title & story block
+  // Opposing subtle kinetic drift on title & story block (clamped so letters never clip)
   const titleX = useTransform(
     smoothProgress,
     [0.06, 0.85],
-    prefersReduced ? [0, 0] : index % 2 === 0 ? [18, -12] : [-18, 12]
+    prefersReduced ? [0, 0] : index % 2 === 0 ? [8, -6] : [-8, 6]
   );
 
   const fontClass =
@@ -251,7 +251,7 @@ function KineticAchievementRow({
   return (
     <article
       ref={rowRef}
-      className={`py-12 sm:py-16 lg:py-20 ${isLast ? '' : 'border-b border-white/12'} overflow-x-clip`}
+      className={`py-12 sm:py-16 lg:py-20 px-4 -mx-4 sm:px-6 sm:-mx-6 ${isLast ? '' : 'border-b border-white/12'} overflow-x-clip`}
     >
       {/* Top Monumental Variable-Weight Scroll Counter Band */}
       <div

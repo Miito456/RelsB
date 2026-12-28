@@ -277,10 +277,10 @@ function AlbumSlide({
       {/* Unboxed Editorial Stage Foreground */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 site-container pt-16 pb-20 sm:py-16 lg:pr-24 will-change-transform"
+        className="relative z-10 site-container pt-16 pb-20 sm:py-16 will-change-transform"
       >
         <div
-          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] gap-5 sm:gap-8 lg:gap-14 items-center ${
+          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] gap-5 sm:gap-8 lg:gap-14 lg:pr-24 xl:pr-28 items-center ${
             isOdd ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''
           }`}
         >

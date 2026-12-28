@@ -276,14 +276,13 @@ export function CollaboratorsSection({
       >
         {/* Header + Understated Underline Category Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10">
-          <div className="max-w-2xl min-w-0 py-1">
+          <div className="max-w-4xl min-w-0 py-1">
             <MaskedKineticHeading
               as="h2"
               text={UI_COPY.collaborators.heading[lang]}
-              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--page-ink)] min-w-0 break-words"
+              className="m-0 font-display font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--page-ink)] min-w-0"
               style={{
-                fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
-                overflowWrap: 'break-word',
+                fontSize: 'clamp(1.65rem, 4vw, 3.35rem)',
               }}
             />
           </div>

@@ -15,6 +15,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  #tour,
+  #tienda,
+  #biografia,
+  #colaboraciones,
+  #forbes {
+    scroll-margin-top: 76px;
+  }
+
   body {
     margin: 0;
     background-color: var(--page-bg);
