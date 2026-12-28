@@ -134,46 +134,46 @@ export function TourSection({ lang }: { lang: Lang }) {
                     delay: Math.min(idx * 0.03, 0.22),
                     ease: EASE_EXPO,
                   }}
-                  className={`group row-invert-sweep grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)_minmax(0,1.25fr)_auto] gap-y-2.5 md:gap-x-8 items-center py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 ${
+                  className={`group row-invert-sweep grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)_minmax(0,1.25fr)_auto] gap-x-4 gap-y-1 md:gap-x-8 md:gap-y-0 items-center py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 ${
                     isLast ? '' : 'border-b border-black/10'
                   } transition-colors duration-300`}
                 >
                   {/* Column 1: Date & Year */}
-                  <div className="min-w-0 flex items-baseline gap-3 md:flex-col md:gap-0.5">
-                    <span className="tabular-nums font-display font-bold text-base sm:text-lg text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-colors duration-300">
+                  <div className="col-start-1 md:col-start-auto min-w-0 flex items-baseline gap-3 md:flex-col md:gap-0.5">
+                    <span className="tabular-nums font-display font-bold text-base sm:text-lg text-[#050505] group-hover:text-[#ffffff] transition-colors duration-300">
                       {show.dateLabel[lang]}
                     </span>
-                    <span className="tabular-nums text-xs text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300">
+                    <span className="tabular-nums text-xs text-[#595959] group-hover:text-[#b8b8b8] transition-colors duration-300">
                       {show.year}
                     </span>
                   </div>
 
                   {/* Column 2: City & Country */}
-                  <div className="min-w-0">
+                  <div className="col-start-1 md:col-start-auto min-w-0">
                     <h3
-                      className="m-0 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] group-hover:text-[var(--page-bg)] group-hover:translate-x-1.5 transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] break-words"
+                      className="m-0 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-tight text-[#050505] group-hover:text-[#ffffff] group-hover:translate-x-1.5 transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] break-words"
                       style={{ overflowWrap: 'break-word' }}
                     >
                       {show.city}
                     </h3>
-                    <p className="m-0 mt-0.5 text-xs sm:text-sm text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/70 transition-colors duration-300">
+                    <p className="m-0 mt-0.5 text-xs sm:text-sm text-[#595959] group-hover:text-[#c8c8c8] transition-colors duration-300">
                       {show.country}
                     </p>
                   </div>
 
                   {/* Column 3: Venue */}
-                  <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-snug min-w-0">
+                  <p className="col-start-1 md:col-start-auto m-0 font-serif-editorial italic text-lg sm:text-2xl text-[#3a3a3a] group-hover:text-[#e5e5e5] transition-colors duration-300 leading-snug min-w-0">
                     {show.venue}
                   </p>
 
                   {/* Column 4: Outbound Ticket Button or Status */}
-                  <div className="pt-1 md:pt-0 md:justify-self-end">
+                  <div className="col-start-2 row-start-1 row-span-3 self-center justify-self-end md:col-start-auto md:row-start-auto md:row-span-1 shrink-0">
                     {isSoldOut ? (
-                      <span className="inline-flex items-center min-h-[40px] px-4 text-xs font-semibold uppercase tracking-[0.12em] line-through text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/65 transition-colors duration-300">
+                      <span className="inline-flex items-center min-h-[40px] px-2 sm:px-4 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] line-through text-[#595959] group-hover:text-[#b8b8b8] transition-colors duration-300">
                         Sold Out
                       </span>
                     ) : isComingSoon || !show.ticketUrl ? (
-                      <span className="inline-flex items-center min-h-[40px] px-2 font-serif-editorial italic text-base text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/80 transition-colors duration-300">
+                      <span className="inline-flex items-center min-h-[40px] px-1 sm:px-2 whitespace-nowrap font-serif-editorial italic text-sm sm:text-base text-[#3a3a3a] group-hover:text-[#d4d4d4] transition-colors duration-300">
                         {lang === 'es' ? 'Próximamente' : 'Coming soon'}
                       </span>
                     ) : (
@@ -182,7 +182,7 @@ export function TourSection({ lang }: { lang: Lang }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${actionLabel} — ${show.city}, ${show.venue}`}
-                        className="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-full border border-black/25 group-hover:border-white/40 group-hover:bg-[var(--page-bg)] text-sm font-semibold text-[var(--page-ink)] group-hover:text-[var(--page-ink)] transition-colors duration-300 interactive-lift"
+                        className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[42px] px-4 sm:px-5 whitespace-nowrap rounded-full border border-black/25 bg-transparent text-sm font-semibold text-[#050505] group-hover:border-white group-hover:bg-[#ffffff] group-hover:text-[#050505] transition-colors duration-300 interactive-lift"
                       >
                         <span>{actionLabel}</span>
                         <span className="arrow-shoot w-4 h-4">

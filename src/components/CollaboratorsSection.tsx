@@ -357,11 +357,11 @@ export function CollaboratorsSection({
                 >
                   {/* Name with full-row inversion */}
                   <div className="flex items-center gap-4 min-w-0">
-                    <span className="tabular-nums text-xs font-medium text-[#d4d4d4] group-hover:text-[var(--page-bg)]/75 transition-colors duration-300 shrink-0">
+                    <span className="tabular-nums text-xs font-medium text-[#d4d4d4] group-hover:text-[#525252] transition-colors duration-300 shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h3
-                      className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-w-0 break-words ${
+                      className={`m-0 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[#ffffff] group-hover:text-[#050505] transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-w-0 break-words ${
                         prefersReducedMotion ? '' : 'group-hover:translate-x-2'
                       }`}
                       style={{ overflowWrap: 'break-word' }}
@@ -372,17 +372,17 @@ export function CollaboratorsSection({
 
                   {/* Role in editorial italic serif + quiet category label */}
                   <div className="min-w-0">
-                    <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-snug">
+                    <p className="m-0 font-serif-editorial italic text-xl sm:text-2xl text-[#d4d4d4] group-hover:text-[#1f1f1f] transition-colors duration-300 leading-snug">
                       {collab.role[lang]}
                     </p>
-                    <p className="m-0 mt-1 text-xs text-[#cfcfcf] group-hover:text-[var(--page-bg)]/70 transition-colors duration-300">
+                    <p className="m-0 mt-1 text-xs text-[#cfcfcf] group-hover:text-[#525252] transition-colors duration-300">
                       {localizeCategory(collab.category)}
                     </p>
                   </div>
 
                   {/* Editorial Note + Featured Tracks cleanly aligned on right */}
                   <div className="min-w-0 flex flex-col gap-3.5">
-                    <p className="m-0 text-sm sm:text-[15px] text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)]/85 transition-colors duration-300 leading-relaxed">
+                    <p className="m-0 text-sm sm:text-[15px] text-[#d4d4d4] group-hover:text-[#262626] transition-colors duration-300 leading-relaxed">
                       {collab.note[lang]}
                     </p>
 
@@ -390,10 +390,10 @@ export function CollaboratorsSection({
                       {collab.featuredTracks.map((track) => (
                         <li
                           key={track}
-                          className="inline-flex items-center gap-1.5 text-sm text-[var(--page-ink)] group-hover:text-[var(--page-bg)] transition-colors duration-300 leading-snug"
+                          className="inline-flex items-center gap-1.5 text-sm text-[#ffffff] group-hover:text-[#050505] transition-colors duration-300 leading-snug"
                         >
                           <Music2
-                            className="w-3.5 h-3.5 shrink-0 text-[var(--page-ink-muted)] group-hover:text-[var(--page-bg)]/70 transition-colors duration-300"
+                            className="w-3.5 h-3.5 shrink-0 text-[#a3a3a3] group-hover:text-[#404040] transition-colors duration-300"
                             aria-hidden="true"
                           />
                           <span>{track}</span>
@@ -653,7 +653,7 @@ export function CollaboratorsSection({
                       className={`w-11 h-11 rounded-full border inline-flex items-center justify-center shrink-0 transition-[background-color,border-color,color,transform] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)] ${
                         isPlaying
                           ? 'bg-[var(--page-ink)] border-transparent text-[var(--ink-dark)]'
-                          : 'bg-transparent border-white/20 text-[var(--page-ink)] hover:border-white hover:bg-[var(--bg-obsidian)]'
+                          : 'bg-transparent border-white/25 text-[#ffffff] hover:border-white hover:bg-[#ffffff] hover:text-[#050505]'
                       }`}
                     >
                       {isPlaying ? (
@@ -714,7 +714,7 @@ export function CollaboratorsSection({
                         ? `Escuchar ${track.title} en Spotify`
                         : `Listen to ${track.title} on Spotify`
                     }
-                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-white/20 group-hover:border-white group-hover:bg-[var(--page-ink)] text-[var(--page-ink-secondary)] group-hover:text-[var(--page-bg)] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)]"
+                    className="row-start-1 col-start-3 lg:row-auto lg:col-auto justify-self-end w-11 h-11 rounded-full border border-white/25 group-hover:border-white group-hover:bg-[#ffffff] text-[#d4d4d4] group-hover:text-[#050505] inline-flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--page-ink)]"
                   >
                     <span className="arrow-shoot w-4 h-4">
                       <ArrowUpRight className="arrow-shoot-a w-4 h-4 shrink-0" aria-hidden="true" />

@@ -224,17 +224,13 @@
   transform: translate3d(0, 110%, 0);
 }
 
-a:hover .roll-slot-primary,
 a:focus-visible .roll-slot-primary,
-button:hover .roll-slot-primary,
 button:focus-visible .roll-slot-primary {
   opacity: 0;
   transform: translate3d(0, -110%, 0);
 }
 
-a:hover .roll-slot-clone,
 a:focus-visible .roll-slot-clone,
-button:hover .roll-slot-clone,
 button:focus-visible .roll-slot-clone {
   opacity: 1;
   transform: translate3d(0, 0, 0);
@@ -260,12 +256,10 @@ button:focus-visible .roll-slot-clone {
   transform: translate3d(-120%, 120%, 0);
 }
 
-.group:hover .arrow-shoot-a,
 .group:focus-visible .arrow-shoot-a {
   transform: translate3d(120%, -120%, 0);
 }
 
-.group:hover .arrow-shoot-b,
 .group:focus-visible .arrow-shoot-b {
   transform: translate3d(0, 0, 0);
 }
@@ -290,11 +284,6 @@ button:focus-visible .roll-slot-clone {
   transition-timing-function: var(--ease-expo);
 }
 
-.row-invert-sweep:hover::before,
-.row-invert-sweep:focus-within::before {
-  transform: scaleY(1);
-}
-
 /* Interactive feedback */
 .interactive-lift {
   transition-property: transform, background-color, border-color, color, opacity;
@@ -302,12 +291,43 @@ button:focus-visible .roll-slot-clone {
   transition-timing-function: var(--ease-expo);
 }
 
-.interactive-lift:hover {
-  transform: translateY(-2px);
-}
-
 .interactive-lift:active {
   transform: translateY(0) scale(0.985);
+}
+
+/* Match Tailwind CSS v4 @media (hover: hover) so touch devices never get stuck inverted hover curtains */
+@media (hover: hover) {
+  a:hover .roll-slot-primary,
+  button:hover .roll-slot-primary {
+    opacity: 0;
+    transform: translate3d(0, -110%, 0);
+  }
+
+  a:hover .roll-slot-clone,
+  button:hover .roll-slot-clone {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .group:hover .arrow-shoot-a {
+    transform: translate3d(120%, -120%, 0);
+  }
+
+  .group:hover .arrow-shoot-b {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .row-invert-sweep:hover::before {
+    transform: scaleY(1);
+  }
+
+  .row-invert-sweep:hover {
+    text-shadow: none !important;
+  }
+
+  .interactive-lift:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* True 3D Album Sleeve Flip utilities */
