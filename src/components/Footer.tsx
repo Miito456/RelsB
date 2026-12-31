@@ -81,7 +81,7 @@ export function Footer({ lang }: { lang: Lang }) {
       />
 
       {/* Foreground NOTHIN'-Style Footer Composition: Social Stack Top-Right + Colossal Edge-to-Edge RELS B Bottom */}
-      <div className="relative z-10 w-full flex-1 px-4 sm:px-7 lg:px-10 pt-20 sm:pt-28 pb-6 sm:pb-10 flex flex-col justify-between">
+      <div className="relative z-10 w-full flex-1 px-4 sm:px-7 lg:px-10 pt-20 sm:pt-28 pb-0 flex flex-col justify-between">
         {/* Right-Aligned Social Network Names Only */}
         <div className="flex justify-end pr-0 sm:pr-6 lg:pr-20">
           <nav
@@ -105,7 +105,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
 
         {/* Colossal Edge-to-Edge Full-Width Interactive RELS B Wordmark (Syne) */}
-        <div className="mt-28 sm:mt-40 overflow-hidden w-full">
+        <div className="mt-24 sm:mt-36 pt-4 overflow-hidden w-full">
           <motion.div
             style={{ y: mastheadY, opacity: mastheadOpacity }}
             className="w-full flex items-end justify-between select-none will-change-transform"
@@ -123,7 +123,7 @@ export function Footer({ lang }: { lang: Lang }) {
                       : { y: -12, scale: 1.03 }
                   }
                   transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                  className="font-display font-extrabold leading-[0.84] tracking-[-0.04em] text-[#ffffff] cursor-default inline-block will-change-transform"
+                  className="font-display font-extrabold leading-[0.70] tracking-[-0.04em] text-[#ffffff] cursor-default inline-block will-change-transform"
                   style={{
                     fontSize: 'clamp(3.6rem, 16.2vw, 15.5rem)',
                   }}
