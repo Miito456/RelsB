@@ -45,20 +45,20 @@ export function Footer({ lang }: { lang: Lang }) {
       ref={footerRef}
       data-theme="dark"
       data-nav-theme="dark"
-      className="relative z-10 bg-[#050505] text-[#ffffff] overflow-hidden min-h-[100svh] flex flex-col justify-between"
+      className="relative z-10 bg-[#050505] text-[#ffffff] overflow-hidden min-h-[88svh] sm:min-h-[96svh] flex flex-col justify-between"
     >
       {/* Full-Bleed Emotional Concert Photograph ("gracias x venir / os amo <3") Framed Above RELS B */}
       <motion.div
         aria-hidden="true"
         style={{ scale: imageScale, opacity: imageOpacity }}
-        className="pointer-events-none absolute inset-x-0 top-[14%] h-[58%] lg:top-0 lg:h-[74%] will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] sm:h-[74%] will-change-transform"
       >
         <img
           src="/images/user/rels-gracias-closing.jpg"
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain object-center lg:object-cover lg:object-[40%_72%]"
+          className="w-full h-full object-cover object-[40%_72%]"
         />
       </motion.div>
 
@@ -81,13 +81,13 @@ export function Footer({ lang }: { lang: Lang }) {
       />
 
       {/* Foreground NOTHIN'-Style Footer Composition: Social Stack Top-Right + Colossal Edge-to-Edge RELS B Bottom */}
-      <div className="relative z-10 w-full flex-1 px-4 sm:px-7 lg:px-10 pt-20 pb-6 sm:pt-28 sm:pb-10 flex flex-col justify-between">
-        {/* Social Network Names: horizontal wrap on narrow phones so text never touches "venir", vertical right stack on sm+ */}
-        <div className="flex justify-start sm:justify-end pr-0 sm:pr-6 lg:pr-20">
+      <div className="relative z-10 w-full flex-1 px-4 sm:px-7 lg:px-10 pt-20 sm:pt-28 pb-6 sm:pb-10 flex flex-col justify-between">
+        {/* Right-Aligned Social Network Names Only */}
+        <div className="flex justify-end pr-0 sm:pr-6 lg:pr-20">
           <nav
             aria-label={lang === 'es' ? 'Redes sociales de Rels B' : 'Rels B social links'}
           >
-            <ul className="list-none p-0 m-0 flex flex-row flex-wrap gap-x-5 gap-y-2 sm:flex-col sm:items-start sm:gap-2">
+            <ul className="list-none p-0 m-0 flex flex-col items-start gap-1.5 sm:gap-2">
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
